@@ -12,6 +12,7 @@ import RelacionesActivo from "../components/inventario/RelacionesActivo";
 import ActividadesActivo from "../components/inventario/ActividadesActivo";
 import FormulariosDinamicosActivo from "../components/inventario/FormulariosDinamicosActivo";
 import TaxonomiaModal from "../components/inventario/TaxonomiaModal";
+import CargaMasivaModal from "../components/inventario/CargaMasivaModal";
 import FichaActivo from "../components/inventario/FichaActivo";
 import { obtenerFincaContexto, EVENTO_CONTEXTO } from "../services/contextoService";
 
@@ -26,6 +27,7 @@ import {
   Filter,
   Database,
   Network,
+  Upload,
 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
@@ -62,6 +64,8 @@ export default function Inventario() {
   const [searchParams] = useSearchParams();
 
   const [mostrarTaxonomia, setMostrarTaxonomia] = useState(false);
+
+  const [mostrarCargaMasiva, setMostrarCargaMasiva] = useState(false);
 
   // IN-05: el inventario se consulta en la finca de trabajo del usuario.
   const [fincaContexto, setFincaContexto] = useState(() => obtenerFincaContexto());
@@ -334,6 +338,10 @@ const cancelarDesactivacion = () => {
             <Network size={18} />
             Taxonomía
           </button>
+          <button className="btnSecundarioInventario" type="button" onClick={() => setMostrarCargaMasiva(true)}>
+            <Upload size={18} />
+            Carga masiva
+          </button>
           <button
   className="btnNuevoActivo"
   type="button"
@@ -358,6 +366,8 @@ const cancelarDesactivacion = () => {
         </header>
 
         {mostrarTaxonomia && <TaxonomiaModal cerrar={() => setMostrarTaxonomia(false)} />}
+
+        {mostrarCargaMasiva && <CargaMasivaModal cerrar={() => setMostrarCargaMasiva(false)} alImportar={cargarActivos} />}
 
 
         <section className="inventarioResumen">

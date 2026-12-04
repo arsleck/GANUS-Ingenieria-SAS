@@ -1974,3 +1974,26 @@
 .ficha-documentos li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #f6f8fa; }
 .ficha-documentos em { font-style: normal; font-size: 12px; color: #5b6b7f; }
 .ficha-vacio { margin: 0; color: #5b6b7f; }
+
+/* Documentos y carga masiva (IN-06) */
+.documentos-acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.documentos-acciones select { min-height: 42px; padding: 0 12px; border: 1px solid #d7dce2; border-radius: 10px; }
+.documentos-lista li { display: flex; align-items: center; gap: 10px; }
+.documentos-lista li span { flex: 1; }
+.documentos-lista li em { font-style: normal; font-size: 12px; color: #5b6b7f; }
+.documentos-lista li button { border: 0; background: none; color: #c0392b; cursor: pointer; }
+.carga-masiva { max-width: 980px; }
+.carga-masiva__archivo { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.carga-masiva__mapeo { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.carga-masiva__mapeo label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.carga-masiva__mapeo select { min-height: 38px; padding: 0 8px; border: 1px solid #d7dce2; border-radius: 8px; }
+.carga-masiva__nota { margin: 14px 0 8px; font-size: 13px; color: #5b6b7f; }
+.carga-masiva__tabla { max-height: 320px; overflow: auto; border: 1px solid #e3e8ee; border-radius: 12px; }
+.carga-masiva__tabla table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.carga-masiva__tabla th, .carga-masiva__tabla td { padding: 8px 10px; border-bottom: 1px solid #eef1f4; text-align: left; }
+.carga-masiva__tabla th { position: sticky; top: 0; background: #f6f8fa; }
+.carga-masiva__tabla tr.con-error { background: #fff6f5; }
+.carga-ok, .carga-error { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.carga-ok { color: #3f6b12; }
+.carga-error { color: #c0392b; }
+.carga-masiva__omitidos { margin: 0; padding-left: 18px; color: #c0392b; font-size: 13px; }

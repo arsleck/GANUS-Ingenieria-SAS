@@ -12,6 +12,10 @@ import { obtenerTaxonomia } from "../../services/taxonomiaService";
 
 const tiposIdentificador = TIPOS_IDENTIFICADOR;
 
+const CATEGORIAS_DOCUMENTO = ["Registro ICA", "Certificado sanitario", "Factura de compra", "Fotografía", "Guía de movilización", "Otro"];
+
+const LIMITE_DOCUMENTO = 1024 * 1024;
+
 
 const formularioInicial = {
 
@@ -129,11 +133,23 @@ const [error, setError] = useState("");
   const actualizarIdentificador = (id, field, value) => setFormulario((current) => ({ ...current, identificadores: (current.identificadores || []).map((item) => item.id === id ? { ...item, [field]: value } : item) }));
   const eliminarIdentificador = (id) => setFormulario((current) => ({ ...current, identificadores: (current.identificadores || []).filter((item) => item.id !== id) }));
 
-  const manejarDocumentos = (event) => {
+  // IN-06: los documentos se guardan con su contenido para poder
+  // consultarlos luego. Se limita el tamaño por el almacenamiento local.
+  const [categoriaDocumento, setCategoriaDocumento] = useState("Registro ICA");
+  const manejarDocumentos = async (event) => {
     const files = Array.from(event.target.files || []);
-    const nuevos = files.map((file) => ({ id: crypto.randomUUID(), nombre: file.name, tipo: file.type || "application/octet-stream", fecha: new Date().toISOString() }));
-    setDocumentos((current) => [...current, ...nuevos]);
+    event.target.value = "";
+    const grandes = files.filter((file) => file.size > LIMITE_DOCUMENTO);
+    if (grandes.length) setError(`Se omitieron archivos de más de 1 MB: ${grandes.map((file) => file.name).join(", ")}.`);
+    const nuevos = await Promise.all(files.filter((file) => file.size <= LIMITE_DOCUMENTO).map((file) => new Promise((resolve) => {
+      const lector = new FileReader();
+      lector.onload = () => resolve({ id: crypto.randomUUID(), nombre: file.name, tipo: file.type || "application/octet-stream", tamano: file.size, categoria: categoriaDocumento, fecha: new Date().toISOString(), contenido: lector.result });
+      lector.onerror = () => resolve(null);
+      lector.readAsDataURL(file);
+    })));
+    setDocumentos((current) => [...current, ...nuevos.filter(Boolean)]);
   };
+  const quitarDocumento = (id) => setDocumentos((current) => current.filter((doc) => doc.id !== id));
 
 
 
@@ -603,8 +619,19 @@ const [error, setError] = useState("");
 
           <div className="formularioActivoSeccion">
             <div className="formularioActivoSeccionTitulo"><span>06</span><div><h3>Documentos del activo</h3><p>Registre documentos asociados como ICA, certificados y fotografías.</p></div></div>
-            <label className="documentos-upload"><Paperclip size={17} /> Adjuntar documentos<input type="file" multiple onChange={manejarDocumentos} /></label>
-            {documentos.length > 0 && <ul className="documentos-lista">{documentos.map((doc) => <li key={doc.id}>{doc.nombre}</li>)}</ul>}
+            <div className="documentos-acciones">
+              <select value={categoriaDocumento} onChange={(event) => setCategoriaDocumento(event.target.value)} aria-label="Tipo de documento">
+                {CATEGORIAS_DOCUMENTO.map((item) => <option key={item}>{item}</option>)}
+              </select>
+              <label className="documentos-upload"><Paperclip size={17} /> Adjuntar documentos<input type="file" multiple onChange={manejarDocumentos} /></label>
+            </div>
+            {documentos.length > 0 && <ul className="documentos-lista">{documentos.map((doc) => (
+              <li key={doc.id}>
+                <span>{doc.nombre}</span>
+                <em>{doc.categoria || "General"}{doc.tamano ? ` · ${Math.ceil(doc.tamano / 1024)} KB` : ""}</em>
+                <button type="button" onClick={() => quitarDocumento(doc.id)} aria-label={`Quitar ${doc.nombre}`}><Trash2 size={15} /></button>
+              </li>
+            ))}</ul>}
           </div>
 
           {
