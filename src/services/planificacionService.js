@@ -60,6 +60,42 @@ export const fechaLocal = (fecha = new Date()) => {
 
 const hoyIso = () => fechaLocal().slice(0, 10);
 
+/** Lunes de la semana de la fecha dada. */
+export function inicioDeSemana(fecha = new Date()) {
+  const lunes = new Date(fecha);
+  lunes.setHours(0, 0, 0, 0);
+  lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+  return lunes;
+}
+
+/** Tarea vacía con fechas por defecto: hoy 08:00 a 18:00. */
+export function tareaNueva(finca, cambios = {}) {
+  const inicio = new Date();
+  inicio.setHours(8, 0, 0, 0);
+  const fin = new Date(inicio);
+  fin.setHours(18);
+  return {
+    tipo: "Unitaria",
+    nombre: "",
+    formularioId: "",
+    recursoId: "",
+    descripcion: "",
+    fechaInicio: fechaLocal(inicio),
+    fechaFin: fechaLocal(fin),
+    prioridad: "Media",
+    procesoId: "",
+    actividadId: "",
+    segmentoId: "",
+    activoId: "",
+    condiciones: { modo: MODOS_SELECCION.TODOS, porcentaje: 20, filtros: [] },
+    periodicidad: { activa: false, cadaDias: 30, repeticiones: "" },
+    finca,
+    origenAlertaId: null,
+    ...cambios,
+  };
+}
+
+
 /* ---------------------------------------------------------
  * Segmentación
  * --------------------------------------------------------- */
