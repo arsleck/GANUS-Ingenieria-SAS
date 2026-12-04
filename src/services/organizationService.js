@@ -341,6 +341,10 @@ export function crearUsuario(datosFormulario) {
     const organizacion = obtenerOrganizacion();
     if (!datosFormulario.nombre?.trim() || !datosFormulario.correo?.trim()) throw new Error("Nombre y correo son obligatorios.");
     if (!rolesCatalogo.some((role) => role.nombre === datosFormulario.rol)) throw new Error("Debe seleccionar un rol predefinido.");
+    const acceso = datosFormulario.usuario?.trim();
+    if (!acceso) throw new Error("Debe definir el usuario de acceso.");
+    if (organizacion.users.some((item) => (item.usuario ?? item.nombre)?.toLowerCase() === acceso.toLowerCase())) throw new Error("El usuario de acceso ya existe.");
+    if ((datosFormulario.password ?? "").length < 6) throw new Error("La contraseña inicial debe tener al menos 6 caracteres.");
     if (datosFormulario.grupoEmpresarial && !organizacion.groups.some((group) => group.name === datosFormulario.grupoEmpresarial)) throw new Error("El Grupo Empresarial seleccionado no existe.");
     if (datosFormulario.finca) {
         const finca = organizacion.farms.find((item) => (item.nombre || item.name) === datosFormulario.finca);
@@ -352,6 +356,12 @@ export function crearUsuario(datosFormulario) {
     const usuario = {
 
     id: crypto.randomUUID(),
+
+    usuario: acceso,
+
+    password: datosFormulario.password,
+
+    debeCompletarPerfil: true,
 
     nombre: datosFormulario.nombre.trim(),
 
@@ -394,6 +404,8 @@ export function crearUsuario(datosFormulario) {
     finca:
         usuario.finca,
 
+    usuario: usuario.usuario ?? usuario.nombre,
+
     rol: usuario.rol,
 
     estado: usuario.estado,
@@ -422,6 +434,8 @@ export function obtenerUsuarios() {
 
     finca:
         usuario.finca,
+
+    usuario: usuario.usuario ?? usuario.nombre,
 
     rol: usuario.rol,
 
@@ -656,7 +670,14 @@ export function actualizarUsuario(id, datosFormulario) {
 
     usuario.correo = datosFormulario.correo.trim();
 
-    usuario.grupoEmpresarial = datosFormulario.grupoEmpresarial;
+    // El Grupo Empresarial no cambia en la edición; la finca
+    // solo puede reasignarse dentro del mismo grupo.
+    if (datosFormulario.finca) {
+        const finca = organizacion.farms.find((item) => (item.nombre || item.name) === datosFormulario.finca);
+        if (!finca) throw new Error("La finca seleccionada no existe.");
+        const grupoFinca = finca.grupoEmpresarial ?? organizacion.groups.find((group) => String(group.id) === String(finca.organizationGroupId))?.name ?? "";
+        if ((grupoFinca || "") !== (usuario.grupoEmpresarial || "")) throw new Error("La finca debe pertenecer al Grupo Empresarial del usuario.");
+    }
 
     usuario.finca = datosFormulario.finca;
 
@@ -681,6 +702,8 @@ export function actualizarUsuario(id, datosFormulario) {
 
     finca:
         usuario.finca,
+
+    usuario: usuario.usuario ?? usuario.nombre,
 
     rol: usuario.rol,
 
