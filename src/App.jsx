@@ -19,8 +19,8 @@ import FieldEngineTemplates from "./pages/FieldEngineTemplates";
 import Make from "./pages/Make";
 import Planificacion from "./pages/Planificacion";
 import SeguimientoOperativo from "./pages/SeguimientoOperativo";
+import OperativoMovil from "./pages/OperativoMovil";
 import Operacion from "./pages/Operacion";
-import Operativo from "./pages/Operativo";
 import Track from "./pages/Track";
 import Knowledge from "./pages/Knowledge";
 import Advisory from "./pages/Advisory";
@@ -74,7 +74,7 @@ export default function App() {
         <Route path="/seguimiento" element={protectedRoute(<SeguimientoOperativo />, "Seguimiento Operativo")} />
         <Route path="/make" element={protectedRoute(<Make />, "Planificación")} />
         <Route path="/operacion" element={protectedRoute(<Operacion />, "Operativo")} />
-        <Route path="/operativo" element={protectedRoute(<Operativo />, "Operativo")} />
+        <Route path="/operativo" element={protectedRoute(<OperativoMovil />, "Operativo")} />
         <Route path="/track" element={protectedRoute(<Track />, "Seguimiento Operativo")} />
         <Route path="/pesaje" element={protectedRoute(<Pesaje />, "Operativo")} />
         <Route path="/vacunaciones" element={protectedRoute(<Vacunaciones />, "Operativo")} />
