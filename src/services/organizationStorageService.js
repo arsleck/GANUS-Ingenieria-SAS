@@ -6,11 +6,11 @@ import permisos from "../data/permisos";
 
 const buildInitial = () => ({
   groups: gruposEmpresariales.map((grupo) => ({
-    id: grupo.id, code: grupo.codigo ?? `GRP-${grupo.id}`, name: grupo.nombre,
+    id: grupo.id, code: grupo.codigo ?? `GRP-${String(grupo.id).padStart(4, "0")}`, name: grupo.nombre,
     description: grupo.descripcion, farms: [], businessProfile: null,
     active: grupo.estado === "Activo", createdAt: new Date(), updatedAt: new Date(),
   })),
-  farms: [...fincas],
+  farms: fincas.map((finca) => ({ ...finca, codigo: `FIN-${String(finca.id).padStart(4, "0")}` })),
   // La entrega inicial parte con un único usuario cliente.
   // El Superusuario es un rol interno y no aparece en este catálogo.
   users: [{
@@ -72,6 +72,21 @@ const normalize = (data) => {
     admin.password = "123456";
     admin.debeCompletarPerfil = !admin.correo;
   }
+  // Group codes follow the GRP-0000 sequence.
+  data.groups.forEach((group) => {
+    const match = String(group.code ?? "").match(/^GRP-(\d+)$/);
+    if (!group.code) group.code = `GRP-${String(group.id).padStart(4, "0")}`;
+    else if (match) group.code = `GRP-${match[1].padStart(4, "0")}`;
+  });
+  // Every farm carries an automatic code (OR-01).
+  const used = data.farms.map((farm) => Number(String(farm.code ?? farm.codigo ?? "").match(/(\d+)$/)?.[1])).filter(Number.isFinite);
+  let next = (used.length ? Math.max(...used) : 0) + 1;
+  data.farms.forEach((farm) => {
+    if (!farm.code && !farm.codigo) {
+      const code = `FIN-${String(next++).padStart(4, "0")}`;
+      if ("nombre" in farm) farm.codigo = code; else farm.code = code;
+    }
+  });
   data.processes ||= []; data.activityTypes ||= []; data.businessProfiles ||= []; data.permissions ||= [];
   return data;
 };

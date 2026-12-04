@@ -30,6 +30,7 @@ import FormularioFinca from "./FormularioFinca";
 import VistaFinca from "./VistaFinca";
 
 import {
+    obtenerGrupos,
     obtenerFincas,
     crearFinca,
     actualizarFinca,
@@ -313,10 +314,10 @@ const fincasFiltradas = fincas.filter((finca) => {
                 aria-label="Filtrar fincas por Grupo Empresarial"
             >
                 <option value="">Todos los grupos</option>
-                {[...new Set(fincas.map((finca) => finca.grupoEmpresarial).filter(Boolean))].map((grupo) => (
-                    <option key={grupo} value={grupo}>{grupo}</option>
+                {obtenerGrupos().map((grupo) => (
+                    <option key={grupo.id} value={grupo.nombre}>{grupo.nombre}</option>
                 ))}
-                {fincas.some((finca) => !finca.grupoEmpresarial) && <option value="__independientes__">Fincas independientes</option>}
+                <option value="__independientes__">Fincas independientes</option>
             </select>
 
             <PrimaryButton
@@ -335,6 +336,7 @@ const fincasFiltradas = fincas.filter((finca) => {
 
 <DataTable
     columns={[
+    "Código",
     "Nombre",
     "Grupo Empresarial",
     "Municipio",
@@ -345,8 +347,9 @@ const fincasFiltradas = fincas.filter((finca) => {
 ]}
     rows={
     fincasFiltradas.map((finca) => ({
+        codigo: finca.codigo || "-",
         nombre: finca.nombre,
-        grupoEmpresarial: finca.grupoEmpresarial,
+        grupoEmpresarial: finca.grupoEmpresarial || "Independiente",
         municipio: finca.municipio,
         sector: finca.sector || "-",
         industria: finca.industria || "-",

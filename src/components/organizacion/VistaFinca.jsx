@@ -26,7 +26,7 @@ export default function VistaFinca({ finca }) {
 
         <div className="campo">
             <strong>Grupo Empresarial</strong>
-            <p>{finca.grupoEmpresarial}</p>
+            <p>{finca.grupoEmpresarial || "Finca independiente"}</p>
         </div>
 
         <div className="campo">

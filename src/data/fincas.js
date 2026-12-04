@@ -33,7 +33,7 @@ const fincasIniciales = [
 
         nombre: "Finca Santa María",
 
-        grupoEmpresarial: "AgroColombia SAS",
+        grupoEmpresarial: "Ingenierías SAS",
 
         municipio: "Madrid",
 
@@ -47,7 +47,7 @@ const fincasIniciales = [
 
         nombre: "Finca La Esperanza",
 
-        grupoEmpresarial: "Laesperanzaagro SAS",
+        grupoEmpresarial: "",
 
         municipio: "Facatativá",
 

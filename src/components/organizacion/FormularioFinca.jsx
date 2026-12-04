@@ -63,14 +63,14 @@ export default function FormularioFinca({ finca = null, onGuardar, onCancelar })
         <div className="form-section-intro">
           <span className="form-section-kicker">Contexto maestro</span>
           <h3>Definición de la finca</h3>
-          <p>La finca debe quedar vinculada a un Grupo Empresarial para mantener un contexto empresarial único en GANUS.</p>
+          <p>La finca puede pertenecer a un Grupo Empresarial o registrarse como finca independiente.</p>
         </div>
 
         <div className="campo"><label>Nombre de la finca</label><input name="nombre" value={formulario.nombre} onChange={handleChange} required /></div>
 
-        <div className="campo"><label>Grupo Empresarial *</label>
-          <select name="grupoEmpresarial" value={formulario.grupoEmpresarial} onChange={handleChange} required>
-            <option value="">Seleccione un Grupo Empresarial</option>
+        <div className="campo"><label>Grupo Empresarial (opcional)</label>
+          <select name="grupoEmpresarial" value={formulario.grupoEmpresarial} onChange={handleChange}>
+            <option value="">Sin grupo · finca independiente</option>
             {grupos.map((grupo) => <option key={grupo.id} value={grupo.nombre}>{grupo.nombre}</option>)}
           </select>
           <small className="form-helper">Contexto actual: {grupoLabel}</small>

@@ -353,6 +353,8 @@ const gruposFiltrados = grupos.filter((grupo) => {
 
             columns={[
 
+    "Código",
+
     "Nombre",
 
     "Sector",
@@ -370,6 +372,8 @@ const gruposFiltrados = grupos.filter((grupo) => {
             rows={
 
                 gruposFiltrados.map((grupo) => ({
+
+    codigo: grupo.codigo || "-",
 
     nombre: grupo.nombre,
 

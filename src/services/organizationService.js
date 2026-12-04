@@ -43,6 +43,8 @@ export function obtenerDatosOrganizacion() {
 
     id: grupo.id,
 
+    codigo: grupo.code ?? "",
+
     nombre: grupo.name,
 
     descripcion: grupo.description,
@@ -62,10 +64,10 @@ export function obtenerDatosOrganizacion() {
     estado:
         grupo.active ? "Activo" : "Inactivo",
 
-    fincas: organizacion.farms.filter(
-
-        (finca) => finca.organizationGroupId === grupo.id
-
+    fincas: organizacion.farms.filter((finca) =>
+        "organizationGroupId" in finca
+            ? finca.organizationGroupId === grupo.id
+            : finca.grupoEmpresarial === grupo.name
     ).length,
 
 }));
@@ -295,21 +297,25 @@ export function desactivarGrupoEmpresarial(id) {
 /**
  * Crea una finca.
  */
+/**
+ * Resuelve el Grupo Empresarial por nombre. Un nombre vacío
+ * significa finca independiente; un nombre inexistente es error.
+ */
+function buscarGrupoPorNombre(organizacion, nombre) {
+  const valor = nombre?.trim().toLowerCase();
+  if (!valor) return null;
+  const grupo = organizacion.groups.find((item) => item.name.trim().toLowerCase() === valor);
+  if (!grupo) throw new Error("El Grupo Empresarial seleccionado no existe.");
+  return grupo;
+}
+
 export function crearFinca(datosFormulario) {
 
   const organizacion = obtenerOrganizacion();
 
-  if (!datosFormulario.grupoEmpresarial?.trim()) {
-    throw new Error("La finca debe estar asociada a un Grupo Empresarial.");
-  }
-
-  const grupo = organizacion.groups.find(
-    (item) => item.name.trim().toLowerCase() === datosFormulario.grupoEmpresarial.trim().toLowerCase()
-  );
-
-  if (!grupo) {
-    throw new Error("El Grupo Empresarial seleccionado no existe.");
-  }
+  // OR-01: la relación con el Grupo Empresarial es opcional.
+  // Una finca puede existir de forma independiente.
+  const grupo = buscarGrupoPorNombre(organizacion, datosFormulario.grupoEmpresarial);
 
   const fincaDTO = farmToDomain(datosFormulario, grupo?.id ?? null, organizacion.farms);
 
@@ -934,6 +940,8 @@ export function obtenerGrupos() {
 
     id: grupo.id,
 
+    codigo: grupo.code ?? "",
+
     nombre: grupo.name,
 
     descripcion: grupo.description,
@@ -980,85 +988,27 @@ export function obtenerFincas() {
 
     return organizacion.farms.map((finca) => {
 
-        // ==========================================
-        // Compatibilidad con datos antiguos
-        // ==========================================
-
+        // Compatibilidad con fincas del modelo anterior
         if ("nombre" in finca) {
+            return {
+                id: finca.id,
+                codigo: finca.codigo ?? finca.code ?? "",
+                nombre: finca.nombre ?? "",
+                grupoEmpresarial: finca.grupoEmpresarial ?? "",
+                direccion: finca.direccion ?? "",
+                municipio: finca.municipio ?? "",
+                departamento: finca.departamento ?? "",
+                latitud: finca.latitud ?? "",
+                longitud: finca.longitud ?? "",
+                negocio: finca.negocio ?? "",
+                sector: finca.sector ?? "",
+                industria: finca.industria ?? "",
+                estado: finca.estado ?? "Activo",
+            };
+        }
 
-    return {
-
-        id: finca.id,
-
-        nombre: finca.nombre ?? "",
-
-        grupoEmpresarial:
-            finca.grupoEmpresarial ?? "",
-
-        direccion:
-            finca.direccion ?? "",
-
-        municipio:
-            finca.municipio ?? "",
-
-        departamento:
-            finca.departamento ?? "",
-
-        latitud:
-            finca.latitud ?? "",
-
-        longitud:
-            finca.longitud ?? "",
-
-        negocio:
-            finca.negocio ?? "",
-
-        sector:
-            finca.sector ?? "",
-
-        industria:
-            finca.industria ?? "",
-
-        estado:
-            finca.estado ?? "Activo",
-
-    };
-
-}
-
-
-        // ==========================================
-        // Nuevo modelo del Core
-        // ==========================================
-
-        const grupo = organizacion.groups.find(
-
-            (item) => item.id === finca.organizationGroupId
-
-        );
-
-        return {
-
-            id: finca.id,
-
-            nombre: finca.name ?? "",
-
-            grupoEmpresarial:
-                grupo?.name ?? "",
-
-            municipio:
-                finca.address?.municipio ?? "",
-
-            departamento:
-                finca.address?.departamento ?? "",
-
-            estado:
-                finca.active
-                    ? "Activo"
-                    : "Inactivo",
-
-        };
-
+        const grupo = organizacion.groups.find((item) => item.id === finca.organizationGroupId);
+        return farmToViewModel(finca, grupo?.name ?? "");
     });
 
 }
@@ -1088,9 +1038,7 @@ export function actualizarFinca(id, datosFormulario) {
 
     }
 
-    if (!datosFormulario.grupoEmpresarial?.trim()) {
-        throw new Error("La finca debe estar asociada a un Grupo Empresarial.");
-    }
+    const grupo = buscarGrupoPorNombre(organizacion, datosFormulario.grupoEmpresarial);
 
     // ===============================
     // Modelo antiguo
@@ -1100,7 +1048,7 @@ export function actualizarFinca(id, datosFormulario) {
 
         finca.nombre = datosFormulario.nombre.trim();
 
-finca.grupoEmpresarial = datosFormulario.grupoEmpresarial;
+finca.grupoEmpresarial = grupo?.name ?? "";
 
 finca.direccion = datosFormulario.direccion ?? "";
 
@@ -1127,14 +1075,6 @@ finca.estado = datosFormulario.estado;
     // ===============================
 
     else {
-
-        const grupo = organizacion.groups.find(
-            (item) => item.name.trim().toLowerCase() === datosFormulario.grupoEmpresarial.trim().toLowerCase()
-        );
-
-        if (!grupo) {
-            throw new Error("Grupo Empresarial no encontrado.");
-        }
 
         finca.name = datosFormulario.nombre.trim();
 
