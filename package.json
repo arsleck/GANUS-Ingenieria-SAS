@@ -1,7 +1,7 @@
 {
   "name": "ganus",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,9 @@
     "db:migrar": "node --env-file-if-exists=server/.env server/db/migrar.js",
     "test:api": "node --test server/test/",
     "api:local": "node --env-file-if-exists=server/.env server/index.js --local",
-    "test": "vitest run"
+    "test": "vitest run",
+    "apk:debug": "npm run build && npx cap sync android && cd android && gradlew assembleDebug",
+    "apk:release": "npm run build && npx cap sync android && cd android && gradlew assembleRelease"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^8.0.0",
