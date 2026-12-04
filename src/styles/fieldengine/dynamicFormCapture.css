@@ -1013,3 +1013,16 @@ grid-template-columns:1fr;
 }
 
 }
+/* Búsqueda del activo por clave (FE-05) */
+.buscador-clave { position: relative; }
+.buscador-clave label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid #d7dce2; border-radius: 12px; background: #fff; }
+.buscador-clave input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; background: transparent; }
+.buscador-clave__resultados { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 6px; list-style: none; border: 1px solid #e3e8ee; border-radius: 12px; background: #fff; box-shadow: 0 12px 28px rgba(16, 35, 63, 0.14); }
+.buscador-clave__resultados button { display: grid; width: 100%; gap: 2px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; }
+.buscador-clave__resultados button:hover { background: #f4f8ef; }
+.buscador-clave__resultados span { font-size: 12px; color: #5b6b7f; }
+.buscador-clave__vacio { padding: 8px 10px; color: #5b6b7f; font-size: 13px; }
+.buscador-clave--seleccionado { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #b9dc8c; border-radius: 12px; background: #f4f8ef; color: #3f6b12; }
+.buscador-clave--seleccionado div { display: grid; flex: 1; }
+.buscador-clave--seleccionado span { font-size: 12px; color: #5b6b7f; }
+.buscador-clave--seleccionado button { border: 0; background: none; cursor: pointer; color: inherit; }

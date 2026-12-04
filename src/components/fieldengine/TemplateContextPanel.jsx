@@ -39,6 +39,11 @@ export default function TemplateContextPanel({
       </div>
 
       <div className="fe-context-grid">
+        <label className="fe-form-field">
+          <span>Código del formulario</span>
+          <input type="text" value={template.code || "Se asigna automáticamente"} readOnly aria-readonly="true" title="Código interno generado por GANUS" />
+        </label>
+
         <label className="fe-form-field fe-form-field--wide">
           <span>Nombre de la plantilla *</span>
           <div className="fe-input-with-icon">

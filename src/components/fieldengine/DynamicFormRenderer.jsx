@@ -66,14 +66,21 @@ const isEmptyValue = (value) => {
   return false;
 };
 
+/**
+ * `valoresIniciales` recibe los datos precargados del activo
+ * identificado (FE-06). El contenedor debe cambiar la `key` del
+ * componente cuando cambia el activo para reiniciar la captura.
+ */
 export default function DynamicFormRenderer({
   template,
   catalogs,
   onSubmit,
+  valoresIniciales,
+  submitLabel,
 }) {
   const initialValues = useMemo(
-    () => getInitialValues(template),
-    [template]
+    () => ({ ...getInitialValues(template), ...(valoresIniciales || {}) }),
+    [template, valoresIniciales]
   );
 
   const [values, setValues] = useState(initialValues);
@@ -331,7 +338,7 @@ export default function DynamicFormRenderer({
           >
             <Save size={18} />
 
-            <span>Guardar registro</span>
+            <span>{submitLabel || "Guardar registro"}</span>
           </button>
         </div>
       </footer>

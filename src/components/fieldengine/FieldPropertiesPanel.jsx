@@ -1,5 +1,6 @@
 import {
   Database,
+  DownloadCloud,
   Info,
   Settings2,
 } from "lucide-react";
@@ -8,6 +9,7 @@ import {
   CAPTURE_METHODS,
   FIELD_TYPES,
 } from "../../constants/fieldEngineConstants";
+import { ATRIBUTOS_PRECARGA } from "../../services/precargaService";
 
 export default function FieldPropertiesPanel({
   selectedField,
@@ -168,6 +170,25 @@ export default function FieldPropertiesPanel({
                 ))}
               </select>
             </div>
+          </label>
+        )}
+
+        {!["separator", "title", "note"].includes(selectedField.type) && (
+          <label className="fe-form-field">
+            <span>Precargar desde el activo</span>
+            <div className="fe-input-with-icon">
+              <DownloadCloud size={16} />
+              <select
+                value={selectedField.prefillFrom || ""}
+                onChange={(event) => onChange("prefillFrom", event.target.value)}
+              >
+                <option value="">Sin precarga</option>
+                {ATRIBUTOS_PRECARGA.map((item) => (
+                  <option key={item.id} value={item.id}>{item.nombre}</option>
+                ))}
+              </select>
+            </div>
+            <small>Cuando la clave de búsqueda identifica el activo, este campo se llena automáticamente.</small>
           </label>
         )}
 

@@ -30,6 +30,10 @@ import {
   createFieldEngineResponse,
 } from "../services/fieldEngineResponseService";
 
+import BuscadorClaveActivo from "../components/fieldengine/BuscadorClaveActivo";
+import { obtenerActivos } from "../services/activosService";
+import { precargarValores } from "../services/precargaService";
+import { obtenerUsuarioSesion } from "../services/sessionManager";
 import "../styles/fieldengine/dynamicFormCapture.css";
 
 export default function DynamicFormCapture() {
@@ -43,7 +47,7 @@ const assetId = searchParams.get("assetId");
   const [saveError, setSaveError] = useState("");
   const [captureContext, setCaptureContext] = useState({
 
-    responsible: localStorage.getItem("usuario") || "Administrador",
+    responsible: obtenerUsuarioSesion()?.nombre || "Administrador",
     location: "",
     primaryAsset: assetId || "",
     secondaryAsset: "",
@@ -58,6 +62,21 @@ const assetId = searchParams.get("assetId");
     () => getPublishedTemplateById(templateId),
     [templateId]
   );
+
+  // FE-05 / FE-06: activo identificado por clave de búsqueda y
+  // valores precargados a partir de sus atributos.
+  const [activo, setActivo] = useState(() => obtenerActivos().find((item) => item.id === assetId) || null);
+  const valoresPrecargados = useMemo(() => precargarValores(template, activo), [template, activo]);
+
+  const seleccionarActivo = (item) => {
+    setActivo(item);
+    setCaptureContext((prev) => ({
+      ...prev,
+      primaryAsset: item?.id || "",
+      farm: item?.finca || prev.farm,
+      location: item?.ubicacion || prev.location,
+    }));
+  };
 
   const catalogs = useMemo(
     () => getFieldEngineCatalogs(),
@@ -373,21 +392,10 @@ const assetId = searchParams.get("assetId");
 
             <label>Activo principal</label>
 
-            <input
-                type="text"
-                placeholder="Activo principal"
-                value={captureContext.primaryAsset}
-                onChange={(e)=>
-
-                    setCaptureContext(prev=>({
-
-                        ...prev,
-
-                        primaryAsset:e.target.value
-
-                    }))
-
-                }
+            <BuscadorClaveActivo
+                claves={template?.searchKeys}
+                activo={activo}
+                onSeleccionar={seleccionarActivo}
             />
 
         </div>
@@ -468,9 +476,11 @@ const assetId = searchParams.get("assetId");
             )}
 
             <DynamicFormRenderer
+              key={activo?.id || "sin-activo"}
               template={template}
               catalogs={catalogs}
               onSubmit={handleSubmit}
+              valoresIniciales={valoresPrecargados}
             />
           </section>
 
