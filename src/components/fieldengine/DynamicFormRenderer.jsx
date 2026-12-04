@@ -77,6 +77,7 @@ export default function DynamicFormRenderer({
   onSubmit,
   valoresIniciales,
   submitLabel,
+  permitirBorrador = true,
 }) {
   const initialValues = useMemo(
     () => ({ ...getInitialValues(template), ...(valoresIniciales || {}) }),
@@ -316,6 +317,7 @@ export default function DynamicFormRenderer({
             Restablecer
           </button>
 
+          {permitirBorrador && (
           <button
     type="button"
     className="dynamic-form__draft"
@@ -331,6 +333,7 @@ export default function DynamicFormRenderer({
     </span>
 
 </button>
+          )}
 
           <button
             type="submit"
