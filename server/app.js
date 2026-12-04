@@ -25,8 +25,27 @@ const igualesSeguro = (a, b) => {
   return x.length === y.length && timingSafeEqual(x, y);
 };
 
-export function crearApp({ db, claveApi = process.env.GANUS_API_KEY } = {}) {
+/**
+ * `preparar` (opcional) se ejecuta una sola vez antes de atender la
+ * primera petición de datos; en producción aplica el esquema, así
+ * una versión nueva de la API nunca encuentra tablas desactualizadas.
+ */
+export function crearApp({ db, claveApi = process.env.GANUS_API_KEY, preparar = null } = {}) {
   const app = express();
+  let lista = null;
+  const esperarPreparacion = async (req, res, next) => {
+    if (!preparar) return next();
+    lista ||= Promise.resolve().then(preparar).catch((error) => {
+      lista = null; // se reintenta en la siguiente petición
+      throw error;
+    });
+    try {
+      await lista;
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
   app.disable("x-powered-by");
   // Las evidencias (fotos, audio) viajan dentro de los registros.
   app.use(express.json({ limit: "8mb" }));
@@ -49,6 +68,8 @@ export function crearApp({ db, claveApi = process.env.GANUS_API_KEY } = {}) {
       res.status(503).json({ ok: false, servicio: "GANUS API", baseDeDatos: "sin conexión", error: error.message });
     }
   });
+
+  app.use("/api", esperarPreparacion);
 
   app.use("/api", (req, res, next) => {
     if (!claveApi || igualesSeguro(req.get("x-ganus-clave") ?? "", claveApi)) return next();

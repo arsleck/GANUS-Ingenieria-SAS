@@ -25,7 +25,7 @@ async function conectarLocal() {
 
 try {
   const db = local ? await conectarLocal() : conectarNeon();
-  crearApp({ db }).listen(puerto, () => {
+  crearApp({ db, preparar: local ? null : () => migrar(db) }).listen(puerto, () => {
     console.log(`GANUS API (${local ? "PostgreSQL local" : "Neon"}) en http://localhost:${puerto}/api/salud`);
   });
 } catch (error) {

@@ -216,3 +216,22 @@ describe("fusión de tareas", () => {
     assert.equal(fusionarTareas(cancelada, cancelada, true).estado, "Cancelada");
   });
 });
+
+describe("preparación de la API", () => {
+  test("aplica la preparación una sola vez, antes de la primera petición de datos", async () => {
+    const pg = new PGlite();
+    const db = { consultar: async (texto, parametros = []) => (await pg.query(texto, parametros)).rows };
+    let veces = 0;
+    const app = crearApp({ db, claveApi: "", preparar: async () => { veces += 1; await migrar(db); } });
+    const servidorPrueba = await new Promise((resolver) => { const s = app.listen(0, () => resolver(s)); });
+    const url = `http://localhost:${servidorPrueba.address().port}`;
+    try {
+      const [a, b] = await Promise.all([fetch(`${url}/api/resumen`), fetch(`${url}/api/resumen`)]);
+      assert.equal(a.status, 200);
+      assert.equal(b.status, 200);
+      assert.equal(veces, 1);
+    } finally {
+      servidorPrueba.close();
+    }
+  });
+});
