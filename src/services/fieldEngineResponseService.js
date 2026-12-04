@@ -209,7 +209,6 @@ export const createFieldEngineResponse = ({
     templateName: template.name,
     templateVersion: template.version,
 
-    consumerModule: template.consumerModule,
     contextType: template.contextType,
     contextValue: template.contextValue,
 

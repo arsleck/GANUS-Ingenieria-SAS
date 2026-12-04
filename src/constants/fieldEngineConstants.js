@@ -67,14 +67,6 @@ export const CAPTURE_METHODS = [
   { id: "calculated", name: "Cálculo automático", icon: Calculator },
 ];
 
-export const CONSUMER_MODULES = [
-  { id: "inventory", name: "Inventario" },
-  { id: "make", name: "MAKE Control" },
-  { id: "operation", name: "Operativo" },
-  { id: "track", name: "Track" },
-  { id: "advisory", name: "Advisory" },
-];
-
 export const TEMPLATE_CONTEXTS = [
   { id: "farm", name: "Finca" },
   { id: "process", name: "Proceso" },
@@ -222,7 +214,6 @@ export const createTemplate = () => ({
   code: "",
   name: "Plantilla sin nombre",
   description: "",
-  consumerModule: "",
   processId: "",
   activityTypeId: "",
   assetTypeId: "",
@@ -237,6 +228,5 @@ export const createTemplate = () => ({
   sections: [],
   contextKeys: ["responsible", "eventDate", "recordCode"],
   searchKeys: ["ganusId"],
-  schedule: { enabled: false, startDate: "", frequency: 1, unit: "months", repeat: false, specificDays: [], endDate: "", maxExecutions: "" },
   history: [],
 });

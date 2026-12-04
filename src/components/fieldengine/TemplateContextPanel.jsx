@@ -1,5 +1,4 @@
-import { FileStack, Info, Layers3, ListChecks, PackageSearch, Workflow, MapPinned } from "lucide-react";
-import { CONSUMER_MODULES } from "../../constants/fieldEngineConstants";
+import { FileStack, Info, ListChecks, PackageSearch, Workflow, MapPinned } from "lucide-react";
 
 export default function TemplateContextPanel({
   template,
@@ -51,14 +50,6 @@ export default function TemplateContextPanel({
         <label className="fe-form-field fe-form-field--wide">
           <span>Descripción</span>
           <textarea value={template.description} onChange={(event) => onChange("description", event.target.value)} placeholder="Describe el propósito de la plantilla" rows="3" />
-        </label>
-
-        <label className="fe-form-field">
-          <span><Layers3 size={15} /> Módulo consumidor *</span>
-          <select value={template.consumerModule || ""} onChange={(event) => onChange("consumerModule", event.target.value)}>
-            <option value="">Selecciona un módulo</option>
-            {CONSUMER_MODULES.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
         </label>
 
         <label className="fe-form-field">

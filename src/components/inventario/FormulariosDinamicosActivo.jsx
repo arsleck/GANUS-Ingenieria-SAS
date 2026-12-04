@@ -1,126 +1,57 @@
 import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { ClipboardCheck, FileText } from "lucide-react";
 
-import {
-  ClipboardCheck,
-  ChevronRight,
-  FileText,
-} from "lucide-react";
+import { getFieldEngineResponses } from "../../services/fieldEngineResponseService";
 
-import {
-  getPublishedFieldEngineTemplates,
-} from "../../services/fieldEngineService";
-
-import {
-  getFieldEngineResponses,
-} from "../../services/fieldEngineResponseService";
-
-export default function FormulariosDinamicosActivo({
-  activo,
-}) {
-  const navigate = useNavigate();
-
-  const plantillas = useMemo(() => {
-    return getPublishedFieldEngineTemplates().filter(
-      (template) =>
-        template.consumerModule === "inventory"
-    );
-  }, []);
-
-  const respuestas = useMemo(() => {
-    return getFieldEngineResponses().filter(
-      (response) =>
-        response.context?.primaryAsset === activo.id
-    );
-  }, [activo.id]);
-
-  const obtenerTotalRegistros = (templateId) =>
-    respuestas.filter(
-      (response) =>
-        response.templateId === templateId
-    ).length;
-
-  const abrirFormulario = (template) => {
-    navigate(
-      `/field-engine/capture/${template.id}?assetId=${encodeURIComponent(
-        activo.id
-      )}`
-    );
-  };
+/**
+ * Historial de formularios capturados sobre el activo.
+ *
+ * Inventario solo consulta lo registrado: la asignación de
+ * formularios a activos se hace en Planificación y la captura
+ * en la operación de campo.
+ */
+export default function FormulariosDinamicosActivo({ activo }) {
+  const respuestas = useMemo(
+    () => getFieldEngineResponses()
+      .filter((response) => response.context?.primaryAsset === activo.id)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
+    [activo.id]
+  );
 
   return (
     <section className="formulariosDinamicosActivo">
       <div className="formulariosDinamicosActivoHeader">
         <div>
-          <span>Formularios dinámicos</span>
-
-          <p>
-            Plantillas publicadas en Field Engine
-            disponibles para registrar información sobre
-            este activo.
-          </p>
+          <span>Registros de formularios</span>
+          <p>Capturas realizadas en campo sobre este activo.</p>
         </div>
       </div>
 
-      {plantillas.length > 0 ? (
+      {respuestas.length > 0 ? (
         <div className="formulariosDinamicosActivoLista">
-          {plantillas.map((template) => {
-            const totalRegistros =
-              obtenerTotalRegistros(template.id);
-
-            return (
-              <button
-                key={template.id}
-                type="button"
-                className="formularioDinamicoActivoItem"
-                onClick={() =>
-                  abrirFormulario(template)
-                }
-              >
-                <div className="formularioDinamicoActivoIcono">
-                  <ClipboardCheck size={17} />
+          {respuestas.slice(0, 20).map((response) => (
+            <article key={response.id} className="formularioDinamicoActivoItem">
+              <div className="formularioDinamicoActivoIcono">
+                <ClipboardCheck size={17} />
+              </div>
+              <div className="formularioDinamicoActivoInformacion">
+                <div className="formularioDinamicoActivoTitulo">
+                  <strong>{response.templateName}</strong>
+                  <span>{response.context?.recordCode}</span>
                 </div>
-
-                <div className="formularioDinamicoActivoInformacion">
-                  <div className="formularioDinamicoActivoTitulo">
-                    <strong>
-                      {template.name}
-                    </strong>
-
-                    <span>Publicada</span>
-                  </div>
-
-                  <p>
-                    {template.description ||
-                      "Plantilla dinámica configurada en Field Engine."}
-                  </p>
-
-                  <small>
-                    Versión {template.version || 1}
-                    {" · "}
-                    {totalRegistros}{" "}
-                    {totalRegistros === 1
-                      ? "registro asociado"
-                      : "registros asociados"}
-                  </small>
-                </div>
-
-                <ChevronRight
-                  size={18}
-                  className="formularioDinamicoActivoFlecha"
-                />
-              </button>
-            );
-          })}
+                <small>
+                  {new Date(response.createdAt).toLocaleString("es-CO")}
+                  {response.context?.responsible ? ` · ${response.context.responsible}` : ""}
+                  {` · versión ${response.templateVersion || 1}`}
+                </small>
+              </div>
+            </article>
+          ))}
         </div>
       ) : (
         <div className="formulariosDinamicosActivoVacio">
           <FileText size={20} />
-
-          <p>
-            No existen plantillas publicadas de Field
-            Engine disponibles para Inventario.
-          </p>
+          <p>Aún no hay formularios capturados para este activo.</p>
         </div>
       )}
     </section>

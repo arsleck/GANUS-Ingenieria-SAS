@@ -354,15 +354,6 @@ export const publishFieldEngineTemplate = (templateId) => {
     throw new Error("La plantilla debe tener un nombre.");
   }
 
-  if (!currentTemplate.consumerModule) {
-    throw new Error("Debe seleccionar el módulo consumidor de la plantilla.");
-  }
-
-  const validModules = new Set(["inventory", "make", "operation", "track", "advisory"]);
-  if (!validModules.has(currentTemplate.consumerModule)) {
-    throw new Error("El módulo consumidor seleccionado no es válido.");
-  }
-
   const processes = getFieldEngineProcessTypes();
   const activities = getFieldEngineActivityTypes();
   const assetTypes = getFieldEngineAssetTypes();

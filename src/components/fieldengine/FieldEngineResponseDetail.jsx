@@ -1,4 +1,5 @@
 import { getFieldEngineTemplates } from "../../services/fieldEngineService";
+import "../../styles/fieldengine/fieldEngineResponses.css";
 
 export default function FieldEngineResponseDetail({
 
