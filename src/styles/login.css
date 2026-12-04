@@ -380,3 +380,48 @@ color:#79BE24;
 
 }
 
+
+
+/* Error de ingreso y conexión con el servidor */
+.loginError{
+margin:0 0 12px;
+padding:10px 12px;
+border-radius:10px;
+background:rgba(217,45,32,.16);
+color:#ffd7d3;
+font-size:14px;
+text-align:left;
+}
+
+.loginServidor{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+margin-top:16px;
+padding:8px 14px;
+border:1px solid rgba(255,255,255,.22);
+border-radius:999px;
+background:transparent;
+color:#d8d8d8;
+font:inherit;
+font-size:13px;
+cursor:pointer;
+}
+
+.loginServidor.ok{
+border-color:rgba(121,190,36,.6);
+color:#b8e07f;
+}
+
+.loginServidor:hover{
+color:#79BE24;
+}
+
+.loginGirar{
+animation:loginGirar .9s linear infinite;
+}
+
+@keyframes loginGirar{
+to{ transform:rotate(360deg); }
+}

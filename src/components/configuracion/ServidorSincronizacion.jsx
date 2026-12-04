@@ -12,7 +12,11 @@ import {
 
 import "./ServidorSincronizacion.css";
 
-const NOMBRES = { activos: "Activos", formularios: "Formularios", tareas: "Tareas", capturas: "Capturas", alertas: "Alertas" };
+const NOMBRES = {
+  activos: "Activos", formularios: "Formularios", tareas: "Tareas", capturas: "Capturas", alertas: "Alertas",
+  usuarios: "Usuarios", grupos: "Grupos", fincas: "Fincas", roles: "Roles", procesos: "Procesos",
+  tiposActividad: "Actividades", ciclosVida: "Ciclos de vida", perfilesNegocio: "Perfiles", reglasAlerta: "Reglas", indicadores: "Indicadores",
+};
 
 const hace = (fecha) => {
   if (!fecha) return "Nunca";
@@ -89,7 +93,7 @@ export default function ServidorSincronizacion() {
           <span>{estado.servidor ? <Cloud size={22} /> : <CloudOff size={22} />}</span>
           <div>
             <h2>Servidor y sincronización</h2>
-            <p>Comparta tareas, capturas y alertas entre el computador y los celulares de campo.</p>
+            <p>Comparta usuarios, fincas, tareas, capturas y alertas entre el computador y los celulares de campo.</p>
           </div>
         </div>
       </header>

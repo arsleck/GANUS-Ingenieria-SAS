@@ -1,5 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Cloud, CloudOff, LoaderCircle } from "lucide-react";
+
+import Modal from "../components/common/Modal";
+import ServidorSincronizacion from "../components/configuracion/ServidorSincronizacion";
+import { EVENTO_SINCRONIZACION, estadoSincronizacion } from "../services/sincronizacionService";
 
 import { login, obtenerUsuarioSesion } from "../services/sessionManager";
 import { rutaInicioPorRol } from "../services/permissionGuard";
@@ -13,6 +18,20 @@ export default function Login() {
     const [usuario, setUsuario] = useState("");
 
     const [password, setPassword] = useState("");
+
+    const [error, setError] = useState("");
+
+    const [verServidor, setVerServidor] = useState(false);
+
+    const [sync, setSync] = useState(() => estadoSincronizacion());
+
+    // Un dispositivo nuevo descarga los usuarios del cliente del
+    // servidor; el estado se muestra para saber cuándo puede ingresar.
+    useEffect(() => {
+        const actualizar = () => setSync(estadoSincronizacion());
+        window.addEventListener(EVENTO_SINCRONIZACION, actualizar);
+        return () => window.removeEventListener(EVENTO_SINCRONIZACION, actualizar);
+    }, []);
 
     // ======================================================
     // Iniciar sesión
@@ -30,9 +49,13 @@ export default function Login() {
 
         if (!autenticado) {
 
-            alert(
+            setError(
 
-                "Usuario o contraseña incorrectos."
+                sync.sincronizando
+
+                    ? "Aún se están descargando los usuarios del servidor. Intente de nuevo en unos segundos."
+
+                    : "Usuario o contraseña incorrectos."
 
             );
 
@@ -84,11 +107,13 @@ export default function Login() {
 
                             value={usuario}
 
-                            onChange={(e) =>
+                            onChange={(e) => {
 
-                                setUsuario(e.target.value)
+                                setUsuario(e.target.value);
 
-                            }
+                                setError("");
+
+                            }}
 
                         />
 
@@ -100,13 +125,17 @@ export default function Login() {
 
                             value={password}
 
-                            onChange={(e) =>
+                            onChange={(e) => {
 
-                                setPassword(e.target.value)
+                                setPassword(e.target.value);
 
-                            }
+                                setError("");
+
+                            }}
 
                         />
+
+                        {error && <p className="loginError" role="alert">{error}</p>}
 
                         <button
 
@@ -142,6 +171,28 @@ export default function Login() {
 
                     </p>
 
+                    <button
+
+                        type="button"
+
+                        className={`loginServidor ${sync.servidor && !sync.error ? "ok" : ""}`}
+
+                        onClick={() => setVerServidor(true)}
+
+                    >
+
+                        {sync.sincronizando
+
+                            ? <><LoaderCircle size={15} className="loginGirar" /> Descargando datos del servidor…</>
+
+                            : sync.servidor && !sync.error
+
+                                ? <><Cloud size={15} /> Conectado al servidor de GANUS</>
+
+                                : <><CloudOff size={15} /> {sync.servidor ? "Sin conexión con el servidor" : "Conectar con el servidor"}</>}
+
+                    </button>
+
                     <p className="textoInferior">
 
                         Controla, registra y optimiza todos los procesos de tu ganado desde un solo lugar.
@@ -151,6 +202,12 @@ export default function Login() {
                 </div>
 
             </div>
+
+            <Modal isOpen={verServidor} titulo="Servidor de GANUS" onClose={() => setVerServidor(false)}>
+
+                <ServidorSincronizacion />
+
+            </Modal>
 
         </div>
 
