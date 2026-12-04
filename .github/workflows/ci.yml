@@ -1,0 +1,81 @@
+# Integración continua de GANUS: en cada push y pull request a main
+# revisa el código, corre las pruebas, compila la web y genera el APK.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Lint, pruebas y build web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Pruebas del frontend
+        run: npm test
+
+      - name: Pruebas de la API (PostgreSQL en memoria)
+        run: npm run test:api
+
+      - name: Build web
+        run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ganus-web
+          path: dist
+          retention-days: 7
+
+  apk:
+    name: APK Android (debug)
+    needs: verificar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - run: npm ci
+
+      - name: Build web y copia al proyecto Android
+        run: |
+          npm run build
+          npx cap sync android
+
+      - name: Compilar APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GANUS-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
