@@ -18,6 +18,9 @@ import {
 import Sidebar from "../layouts/Sidebar";
 import Navbar from "../layouts/Navbar";
 
+import ServidorSincronizacion from "../components/configuracion/ServidorSincronizacion";
+import { servidorConfigurado } from "../services/sincronizacionService";
+
 import "../styles/configuracion/configuracion.css";
 
 const CONFIGURACION_INICIAL = {
@@ -347,6 +350,8 @@ useEffect(() => {
             </div>
 
             <div className="configuracion-columna">
+              <ServidorSincronizacion />
+
               <article className="configuracion-panel">
                 <EncabezadoPanel
                   icono={LockKeyhole}
@@ -378,7 +383,7 @@ useEffect(() => {
 
                     <DetalleConfiguracion
                       titulo="Tipo de entorno"
-                      valor="Persistencia local"
+                      valor={servidorConfigurado() ? "Local + servidor en la nube" : "Persistencia local"}
                     />
 
                     <DetalleConfiguracion

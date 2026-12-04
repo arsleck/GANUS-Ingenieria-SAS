@@ -1,0 +1,26 @@
+.servidor-sync__cuerpo { display: grid; gap: 14px; padding: 22px 26px; }
+.servidor-sync__estado { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #f1f4f8; color: #4a5568; }
+.servidor-sync__estado.ok { background: #ecfdf3; color: #027a48; }
+.servidor-sync__estado.error { background: #fdecec; color: #b42318; }
+.servidor-sync__estado strong { display: block; font-size: 0.9rem; }
+.servidor-sync__estado span { display: block; font-size: 0.8rem; opacity: 0.9; }
+.servidor-sync__campo { display: grid; gap: 6px; font-size: 0.82rem; font-weight: 700; color: #243b53; }
+.servidor-sync__campo input { min-height: 42px; padding: 0 12px; border: 1px solid #d8dee6; border-radius: 10px; font: inherit; font-weight: 500; }
+.servidor-sync__campo input:focus { outline: 2px solid #b8dc8f; border-color: #76b82a; }
+.servidor-sync__campo small { font-weight: 500; color: #8492a6; }
+.servidor-sync__prueba { padding: 12px 14px; border-radius: 12px; border: 1px solid #b8dc8f; background: #f7fbf2; font-size: 0.82rem; }
+.servidor-sync__prueba.error { border-color: #fecdca; background: #fffbfa; color: #b42318; }
+.servidor-sync__prueba strong { display: flex; align-items: center; gap: 6px; }
+.servidor-sync__prueba ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin: 10px 0 6px; padding: 0; }
+.servidor-sync__prueba li { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: #fff; }
+.servidor-sync__prueba small { color: #5b6b7f; }
+.servidor-sync__mensaje { margin: 0; font-size: 0.84rem; color: #243b53; }
+.servidor-sync__acciones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.servidor-sync__boton { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: #76b82a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.servidor-sync__boton.secundario { border: 1px solid #d8dee6; background: #fff; color: #173f70; }
+.servidor-sync__boton:disabled { opacity: 0.55; cursor: not-allowed; }
+.servidor-sync__dispositivo { color: #98a2b3; font-size: 0.74rem; }
+.servidor-sync .girar { animation: servidor-girar 0.9s linear infinite; }
+@keyframes servidor-girar { to { transform: rotate(360deg); } }
+html[data-ganus-theme="oscuro"] .servidor-sync__campo { color: inherit; }
+html[data-ganus-theme="oscuro"] .servidor-sync__campo input { background: transparent; color: inherit; }
