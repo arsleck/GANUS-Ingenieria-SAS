@@ -157,6 +157,15 @@ describe("fusión de tareas", () => {
     assert.deepEqual(fusionarTareas(a, b, true).historial.map((h) => h.accion), ["A", "B", "C"]);
   });
 
+  test("con capturas de otro dispositivo la tarea pasa a 'En ejecución'", () => {
+    const enCampo = { ...tarea, estado: "En ejecución", ejecuciones: { "ACT-001": {} } };
+    const editadaEnOficina = { ...tarea, prioridad: "Crítica", estado: "Disponible para campo", ejecuciones: {} };
+    const final = fusionarTareas(enCampo, editadaEnOficina, true);
+    assert.equal(final.prioridad, "Crítica");
+    assert.equal(final.estado, "En ejecución");
+    assert.deepEqual(Object.keys(final.ejecuciones), ["ACT-001"]);
+  });
+
   test("no reabre una tarea cancelada", () => {
     const cancelada = { ...tarea, estado: "Cancelada", ejecuciones: { "ACT-001": {}, "ACT-002": {} } };
     assert.equal(fusionarTareas(cancelada, cancelada, true).estado, "Cancelada");

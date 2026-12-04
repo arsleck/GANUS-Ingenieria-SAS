@@ -45,7 +45,9 @@ async function guardarRegistro(db, dispositivoId, { coleccion: nombre, id, actua
     [clave],
   );
 
-  let final = datos;
+  // Las colecciones con regla de fusión la aplican siempre, también
+  // al primer guardado, para dejar el registro consistente.
+  let final = config.fusionar && !existente ? config.fusionar(datos, datos, true) : datos;
   let fechaFinal = fechaEntrante;
   if (existente) {
     const fechaExistente = new Date(existente.fecha_actualizacion);

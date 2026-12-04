@@ -104,8 +104,9 @@ export const COLECCIONES = {
  * Dos dispositivos pueden registrar capturas de la misma tarea
  * (por ejemplo el operario en campo y el supervisor). Gana la
  * versión más reciente, pero las ejecuciones se suman: ninguna
- * captura se pierde. Si con la suma se cubre toda la población, la
- * tarea queda completada.
+ * captura se pierde. El estado se recalcula con la suma: con
+ * capturas no puede seguir "Disponible"; si cubren toda la
+ * población, la tarea queda completada.
  */
 export function fusionarTareas(existente, entrante, entranteEsMasReciente) {
   const base = entranteEsMasReciente ? entrante : existente;
@@ -117,6 +118,9 @@ export function fusionarTareas(existente, entrante, entranteEsMasReciente) {
   const fusionada = { ...base, ejecuciones, historial };
   const poblacion = fusionada.poblacion ?? [];
   const cubierta = poblacion.length > 0 && poblacion.every((id) => ejecuciones[id]);
-  if (cubierta && !["Completada", "Cancelada"].includes(fusionada.estado)) fusionada.estado = "Completada";
+  if (!["Completada", "Cancelada"].includes(fusionada.estado)) {
+    if (cubierta) fusionada.estado = "Completada";
+    else if (Object.keys(ejecuciones).length && ["Programada", "Disponible para campo"].includes(fusionada.estado)) fusionada.estado = "En ejecución";
+  }
   return fusionada;
 }
