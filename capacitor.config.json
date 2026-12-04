@@ -1,5 +1,8 @@
 {
   "appId": "com.ganus.app",
   "appName": "GANUS",
-  "webDir": "dist"
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
 }
