@@ -1,0 +1,574 @@
+
+.control-tactico-page {
+  min-height: 100vh;
+  margin-left: 260px;
+  padding: 96px 32px 48px;
+  background: var(--ganus-page-bg);
+  color: var(--ganus-text);
+  font-family: Montserrat, system-ui, sans-serif;
+}
+
+.tactico-header-action,
+.tactico-toolbar,
+.tactico-alerts,
+.tactico-kanban,
+.tactico-load,
+.tactico-summary article {
+  box-sizing: border-box;
+}
+
+.tactico-header-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: #0d396d;
+  color: #fff;
+  font: 700 13px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.tactico-header-action:hover {
+  background: #0a2f5a;
+  transform: translateY(-1px);
+}
+
+.tactico-toolbar,
+.tactico-alerts,
+.tactico-kanban,
+.tactico-load {
+  margin-top: 18px;
+  background: var(--ganus-surface);
+  border: 1px solid var(--ganus-border);
+  border-radius: 18px;
+  box-shadow: var(--ganus-shadow);
+  overflow: hidden;
+}
+
+.tactico-toolbar {
+  padding: 18px;
+}
+
+.tactico-toolbar__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tactico-eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ganus-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.tactico-toolbar__head h2 {
+  margin: 0;
+  color: var(--ganus-title);
+  font-size: 16px;
+}
+
+.tactico-reset {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 9px;
+  background: var(--ganus-surface-soft);
+  color: var(--ganus-text);
+  font: 700 11px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tactico-toolbar__filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tactico-toolbar label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tactico-toolbar label > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ganus-text);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tactico-toolbar select,
+.tactico-toolbar input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--ganus-input-bg);
+  color: var(--ganus-text);
+  font: 500 12px Montserrat, system-ui, sans-serif;
+}
+
+.tactico-toolbar select:focus,
+.tactico-toolbar input:focus {
+  border-color: #79be24;
+  box-shadow: 0 0 0 3px rgba(121, 190, 36, .14);
+}
+
+.tactico-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.tactico-summary article {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 92px;
+  padding: 15px;
+  background: var(--ganus-surface);
+  border: 1px solid var(--ganus-border);
+  border-radius: 16px;
+  box-shadow: var(--ganus-shadow);
+}
+
+.tactico-summary__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  background: rgba(121, 190, 36, .13);
+  color: #65a51b;
+}
+
+.tactico-summary__icon--alert { color: #c33b2e; background: rgba(220, 53, 69, .10); }
+.tactico-summary__icon--load { color: #0d5ea8; background: rgba(13, 94, 168, .10); }
+.tactico-summary__icon--warning { color: #a66a00; background: rgba(214, 151, 24, .13); }
+
+.tactico-summary span {
+  display: block;
+  color: var(--ganus-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tactico-summary strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--ganus-title);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.tactico-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--ganus-border);
+}
+
+.tactico-panel-title > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ganus-title);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.tactico-panel-title > span,
+.tactico-panel-title > strong {
+  color: var(--ganus-muted);
+  font-size: 11px;
+}
+
+.tactico-panel-title button {
+  border: 0;
+  background: transparent;
+  color: #4e8f16;
+  font: 800 11px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tactico-alerts__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+
+.tactico-alerts__grid article {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 12px;
+  background: var(--ganus-surface-soft);
+}
+
+.tactico-alert-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, .10);
+  color: #c33b2e;
+}
+
+.tactico-alert-content { min-width: 0; }
+
+.tactico-alert-content__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tactico-alert-content strong {
+  color: var(--ganus-title);
+  font-size: 12px;
+}
+
+.tactico-alert-content__top span {
+  flex-shrink: 0;
+  color: #bd352a;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.tactico-alert-content p {
+  margin: 5px 0 0;
+  color: var(--ganus-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.tactico-empty,
+.tactico-column__empty {
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  color: var(--ganus-muted);
+  font-size: 11px;
+}
+
+.tactico-kanban__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 14px;
+  overflow-x: auto;
+}
+
+.tactico-column {
+  min-width: 220px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 13px;
+  background: var(--ganus-surface-soft);
+  overflow: hidden;
+}
+
+.tactico-column header {
+  padding: 12px;
+  border-bottom: 1px solid var(--ganus-border);
+}
+
+.tactico-column header > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tactico-column header span {
+  color: var(--ganus-title);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tactico-column header strong {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--ganus-surface-raised);
+  color: var(--ganus-text);
+  font-size: 10px;
+}
+
+.tactico-column__body {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+}
+
+.tactico-order-card {
+  padding: 13px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 12px;
+  background: var(--ganus-surface);
+  box-shadow: 0 4px 14px rgba(15, 42, 67, .04);
+}
+
+.tactico-order-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tactico-priority {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.tactico-priority--low { background: rgba(99, 115, 132, .12); color: #667384; }
+.tactico-priority--medium { background: rgba(13, 94, 168, .10); color: #0d5ea8; }
+.tactico-priority--high { background: rgba(219, 144, 23, .12); color: #a86b00; }
+.tactico-priority--critical { background: rgba(220, 38, 38, .10); color: #c33b2e; }
+
+.tactico-order-card__topline small {
+  color: var(--ganus-muted);
+  font-size: 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tactico-order-card h3 {
+  margin: 10px 0 3px;
+  color: var(--ganus-title);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.tactico-order-card > p {
+  margin: 0 0 10px;
+  color: var(--ganus-muted);
+  font-size: 10px;
+}
+
+.tactico-order-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ganus-muted);
+  font-size: 10px;
+}
+
+.tactico-order-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tactico-order-card__resource {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--ganus-border);
+}
+
+.tactico-assignment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.tactico-assignment select,
+.tactico-assignment button {
+  min-height: 34px;
+  border-radius: 8px;
+  font: 600 10px Montserrat, system-ui, sans-serif;
+}
+
+.tactico-assignment select {
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--ganus-border);
+  background: var(--ganus-input-bg);
+  color: var(--ganus-text);
+}
+
+.tactico-assignment button {
+  padding: 0 10px;
+  border: 0;
+  background: #79be24;
+  color: #153100;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tactico-assignment button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.tactico-order-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #0b3566;
+  color: #fff;
+  font: 800 10px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tactico-order-action:hover,
+.tactico-assignment button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.tactico-load__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+
+.tactico-load__grid article {
+  padding: 13px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 12px;
+  background: var(--ganus-surface-soft);
+}
+
+.tactico-load__grid article.warning {
+  border-color: rgba(214, 151, 24, .65);
+}
+
+.tactico-load__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tactico-load__header strong {
+  display: block;
+  color: var(--ganus-title);
+  font-size: 12px;
+}
+
+.tactico-load__header span {
+  display: block;
+  margin-top: 3px;
+  color: var(--ganus-muted);
+  font-size: 10px;
+}
+
+.tactico-load__percent {
+  color: #4f9314 !important;
+  font-size: 12px !important;
+  font-weight: 900;
+}
+
+.tactico-load__percent.warning { color: #aa6a00 !important; }
+
+.tactico-load__bar {
+  height: 8px;
+  margin: 11px 0 7px;
+  background: var(--ganus-border-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tactico-load__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #79be24;
+}
+
+.tactico-load__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tactico-load__footer small,
+.tactico-load__footer span {
+  color: var(--ganus-muted);
+  font-size: 9px;
+}
+
+.tactico-load__warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: #aa6a00;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+html[data-ganus-theme="oscuro"] .tactico-order-card,
+html[data-ganus-theme="oscuro"] .tactico-summary article,
+html[data-ganus-theme="oscuro"] .tactico-alerts,
+html[data-ganus-theme="oscuro"] .tactico-toolbar,
+html[data-ganus-theme="oscuro"] .tactico-kanban,
+html[data-ganus-theme="oscuro"] .tactico-load {
+  box-shadow: none;
+}
+
+@media (max-width: 1180px) {
+  .tactico-summary { grid-template-columns: 1fr 1fr; }
+  .tactico-alerts__grid { grid-template-columns: 1fr 1fr; }
+  .tactico-load__grid { grid-template-columns: 1fr 1fr; }
+  .tactico-toolbar__filters { grid-template-columns: 1fr 1fr; }
+  .tactico-kanban__grid { grid-template-columns: repeat(5, minmax(230px, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .control-tactico-page {
+    margin-left: 0;
+    padding: 86px 16px 28px;
+  }
+}
+
+@media (max-width: 680px) {
+  .control-tactico-page { padding: 82px 12px 24px; }
+  .tactico-toolbar__head { flex-direction: column; }
+  .tactico-toolbar__filters,
+  .tactico-summary,
+  .tactico-alerts__grid,
+  .tactico-load__grid { grid-template-columns: 1fr; }
+  .tactico-header-action { width: 100%; justify-content: center; }
+  .tactico-panel-title { align-items: flex-start; }
+  .tactico-kanban__grid { grid-template-columns: repeat(5, minmax(250px, 1fr)); }
+}

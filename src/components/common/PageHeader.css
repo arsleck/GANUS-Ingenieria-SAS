@@ -1,0 +1,48 @@
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.page-header__content {
+    display: flex;
+    flex-direction: column;
+}
+
+.page-header__title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #163560;
+}
+
+.page-header__description {
+    margin-top: 8px;
+    max-width: 700px;
+    color: #6b7280;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.page-header__actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* ==========================================================
+   DARK MODE
+========================================================== */
+
+html[data-ganus-theme="oscuro"] .page-header__title{
+
+    color:#F8FAFC;
+
+}
+
+html[data-ganus-theme="oscuro"] .page-header__description{
+
+    color:#CBD5E1;
+
+}

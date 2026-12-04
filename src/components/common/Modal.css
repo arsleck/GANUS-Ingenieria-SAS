@@ -1,0 +1,183 @@
+/* =====================================================
+   Fondo oscuro del modal
+===================================================== */
+
+.modal-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    overflow-y:auto;
+
+    padding:40px 20px;
+
+    z-index:9999;
+
+    backdrop-filter:blur(3px);
+
+}
+
+/* =====================================================
+   Caja principal
+===================================================== */
+
+.modal-container{
+
+    width:700px;
+
+    max-width:95%;
+
+    max-height:calc(100vh - 80px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+    background:var(--ganus-surface);
+
+    border:1px solid var(--ganus-border);
+
+    border-radius:18px;
+
+    box-shadow:var(--ganus-shadow);
+
+    animation:aparecer .20s ease;
+
+}
+
+/* =====================================================
+   Cabecera
+===================================================== */
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:22px 28px;
+
+    border-bottom:1px solid var(--ganus-border);
+
+}
+
+.modal-header h2{
+
+    color:var(--ganus-title);
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+/* =====================================================
+   Botón cerrar
+===================================================== */
+
+.modal-close{
+
+    border:none;
+
+    background:none;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+    color:var(--ganus-muted);
+
+    transition:.25s;
+
+}
+
+.modal-close:hover{
+
+    color:#EF4444;
+
+}
+
+/* =====================================================
+   Contenido
+===================================================== */
+
+.modal-body{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:30px;
+
+    color:var(--ganus-text);
+
+}
+
+/* =====================================================
+   Animación
+===================================================== */
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*=========================================
+MODO OSCURO
+=========================================*/
+
+[data-ganus-theme="oscuro"] .modal-overlay{
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(6px);
+
+}
+
+[data-ganus-theme="oscuro"] .modal-container{
+
+    background:var(--ganus-surface);
+
+    border-color:var(--ganus-border);
+
+}
+
+[data-ganus-theme="oscuro"] .modal-header{
+
+    border-bottom-color:var(--ganus-border);
+
+}
+
+[data-ganus-theme="oscuro"] .modal-body{
+
+    color:var(--ganus-text);
+
+}

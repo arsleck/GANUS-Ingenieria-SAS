@@ -1,0 +1,613 @@
+.nuevo-principio-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(15, 39, 69, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.nuevo-principio-modal {
+  width: 100%;
+  max-width: 650px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e4ebf3;
+  border-radius: 15px;
+
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.2);
+}
+
+.nuevo-principio-header {
+  padding: 20px 22px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-bottom: 1px solid #edf1f6;
+}
+
+.nuevo-principio-heading {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.nuevo-principio-icon {
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #e9950a;
+  background: #fff5df;
+
+  border-radius: 11px;
+}
+
+.nuevo-principio-heading h2 {
+  margin: 1px 0 4px;
+
+  color: #173a67;
+
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.nuevo-principio-heading p {
+  margin: 0;
+
+  color: #7a889a;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.nuevo-principio-close {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #718096;
+  background: transparent;
+
+  border: 0;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.nuevo-principio-close:hover {
+  color: #173a67;
+  background: #f1f5f9;
+}
+
+.nuevo-principio-form {
+  padding: 22px;
+}
+
+.nuevo-principio-form label {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.nuevo-principio-form > label {
+  margin-bottom: 16px;
+}
+
+.nuevo-principio-form label span {
+  color: #385473;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nuevo-principio-form input,
+.nuevo-principio-form textarea,
+.nuevo-principio-form select {
+  width: 100%;
+
+  padding: 0 13px;
+
+  color: #385473;
+  background: #ffffff;
+
+  border: 1px solid #dce6f0;
+  border-radius: 9px;
+
+  outline: none;
+
+  box-sizing: border-box;
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.nuevo-principio-form input,
+.nuevo-principio-form select {
+  height: 40px;
+}
+
+.nuevo-principio-form textarea {
+  min-height: 96px;
+
+  padding-top: 12px;
+  padding-bottom: 12px;
+
+  resize: vertical;
+}
+
+.nuevo-principio-form input:focus,
+.nuevo-principio-form textarea:focus,
+.nuevo-principio-form select:focus {
+  border-color: #e9b54c;
+
+  box-shadow:
+    0 0 0 3px rgba(233, 149, 10, 0.09);
+}
+
+.nuevo-principio-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.nuevo-principio-footer {
+  margin-top: 22px;
+  padding-top: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  border-top: 1px solid #edf1f6;
+}
+
+.nuevo-principio-cancel,
+.nuevo-principio-save {
+  min-height: 40px;
+
+  padding: 0 15px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nuevo-principio-cancel {
+  color: #526276;
+  background: #ffffff;
+
+  border: 1px solid #dce6f0;
+}
+
+.nuevo-principio-save {
+  color: #ffffff;
+  background: #173a67;
+
+  border: 1px solid #173a67;
+}
+
+.nuevo-principio-save:hover {
+  background: #214d82;
+}
+
+@media (max-width: 620px) {
+  .nuevo-principio-overlay {
+    padding: 14px;
+  }
+
+  .nuevo-principio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nuevo-principio-footer {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .nuevo-principio-cancel,
+  .nuevo-principio-save {
+    width: 100%;
+  }
+}
+
+/* ==========================================================
+   KNOWLEDGE STUDIO - PRINCIPIOS DE NEGOCIO - MODO OSCURO
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principios-heading h1 {
+  color: #f8fafc;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-heading p {
+  color: #7fa9d8;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-back {
+  color: #dcecff;
+  background: #172b42;
+  border-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-back:hover {
+  color: #ffc45e;
+  background: #203750;
+  border-color: #7b6337;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-create {
+  background: #1f4b82;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-create:hover {
+  background: #285d9d;
+}
+
+
+/* ==========================================================
+   RESUMEN
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principios-summary-card {
+  background: #0f1f33;
+  border-color: #233b55;
+
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-summary-card span {
+  color: #dcecff;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-summary-card strong {
+  color: #70d400;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-summary-card small {
+  color: #7fa9d8;
+}
+
+
+/* ==========================================================
+   PANEL CATÁLOGO
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principios-panel {
+  background: #0f1f33;
+  border-color: #233b55;
+
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-panel-header {
+  border-bottom-color: #233b55;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-panel-header h2 {
+  color: #f8fafc;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-panel-header p {
+  color: #7fa9d8;
+}
+
+
+/* ==========================================================
+   BUSCADOR
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principios-search {
+  color: #8eb8e5;
+  background: #0b1929;
+  border-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-search:focus-within {
+  color: #ffc45e;
+  background: #102238;
+  border-color: #8f713b;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-search input {
+  color: #f8fafc;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-search input::placeholder {
+  color: #6f91b6;
+}
+
+
+/* ==========================================================
+   FILTRO
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principios-filter {
+  color: #8eb8e5;
+  background: #0b1929;
+  border-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-filter:hover,
+[data-ganus-theme="oscuro"] .knowledge-principios-filter--active {
+  color: #ffc45e;
+  background: #2d281c;
+  border-color: #8f713b;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-filter-menu {
+  background: #102238;
+  border-color: #29445f;
+
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-filter-menu button {
+  color: #b9d7f5;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-filter-menu button:hover {
+  color: #ffffff;
+  background: #1a3048;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-filter-menu button.active {
+  color: #ffc45e;
+  background: #2d281c;
+}
+
+
+/* ==========================================================
+   LISTA Y TARJETAS
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principio-card {
+  background: #0b1929;
+  border-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-card:hover {
+  background: #102238;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-title strong {
+  color: #f8fafc;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-title span {
+  color: #7fa9d8;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-content > p {
+  color: #9bc8f5;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-meta {
+  border-top-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"]
+.knowledge-principio-meta > span:not(.knowledge-principio-status) {
+  color: #7fa9d8;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-meta > span strong {
+  color: #dcecff;
+}
+
+
+/* ==========================================================
+   ESTADOS
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principio-status--vigente {
+  color: #5ee28d;
+  background: rgba(37, 168, 90, 0.16);
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-status--borrador {
+  color: #ffbf52;
+  background: rgba(233, 149, 10, 0.16);
+}
+
+
+/* ==========================================================
+   ACCIONES DE TARJETA
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principio-actions {
+  color: #8eb8e5;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-actions:hover {
+  color: #ffffff;
+  background: #172b42;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-menu {
+  background: #102238;
+  border-color: #29445f;
+
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-menu button {
+  color: #b9d7f5;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principio-menu button:hover {
+  color: #ffffff;
+  background: #1a3048;
+}
+
+[data-ganus-theme="oscuro"]
+.knowledge-principio-menu
+.knowledge-principio-menu-delete {
+  color: #ff858f;
+}
+
+[data-ganus-theme="oscuro"]
+.knowledge-principio-menu
+.knowledge-principio-menu-delete:hover {
+  color: #ffadb4;
+  background: #3a1f29;
+}
+
+
+/* ==========================================================
+   ESTADO VACÍO
+========================================================== */
+
+[data-ganus-theme="oscuro"] .knowledge-principios-empty {
+  color: #ffc45e;
+  background: #0b1929;
+  border-color: #3a536d;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-empty strong {
+  color: #f8fafc;
+}
+
+[data-ganus-theme="oscuro"] .knowledge-principios-empty span {
+  color: #7fa9d8;
+}
+
+
+/* ==========================================================
+   MODAL NUEVO / EDITAR PRINCIPIO
+========================================================== */
+
+[data-ganus-theme="oscuro"] .nuevo-principio-overlay {
+  background: rgba(2, 10, 20, 0.76);
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-modal {
+  background: #0f1f33;
+  border-color: #29445f;
+
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-header {
+  border-bottom-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-heading h2 {
+  color: #f8fafc;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-heading p {
+  color: #7fa9d8;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-close {
+  color: #8eb8e5;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-close:hover {
+  color: #ffffff;
+  background: #1a3048;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-form label span {
+  color: #b9d7f5;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-form input,
+[data-ganus-theme="oscuro"] .nuevo-principio-form textarea,
+[data-ganus-theme="oscuro"] .nuevo-principio-form select {
+  color: #f8fafc;
+  background: #0b1929;
+
+  border-color: #29445f;
+
+  color-scheme: dark;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-form input::placeholder,
+[data-ganus-theme="oscuro"] .nuevo-principio-form textarea::placeholder {
+  color: #6f91b6;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-form input:focus,
+[data-ganus-theme="oscuro"] .nuevo-principio-form textarea:focus,
+[data-ganus-theme="oscuro"] .nuevo-principio-form select:focus {
+  border-color: #d09a3b;
+
+  box-shadow:
+    0 0 0 3px rgba(233, 149, 10, 0.16);
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-footer {
+  border-top-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-cancel {
+  color: #dcecff;
+  background: #172b42;
+  border-color: #29445f;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-cancel:hover {
+  color: #ffffff;
+  background: #203750;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-save {
+  color: #ffffff;
+  background: #1f4b82;
+  border-color: #1f4b82;
+}
+
+[data-ganus-theme="oscuro"] .nuevo-principio-save:hover {
+  background: #285d9d;
+  border-color: #285d9d;
+}

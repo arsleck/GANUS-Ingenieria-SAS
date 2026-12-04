@@ -1,0 +1,83 @@
+.stat-card{
+
+    background:#FFFFFF;
+
+    border-radius:16px;
+
+    padding:24px;
+
+    box-shadow:0 4px 14px rgba(0,0,0,.08);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.stat-card__title{
+
+    margin:0;
+
+    color:#173A67;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+}
+
+.stat-card__value{
+
+    margin:0;
+
+    color:#7ABF2A;
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+.stat-card__subtitle{
+
+    margin:0;
+
+    color:#6B7280;
+
+    font-size:.9rem;
+
+}
+
+/* ==========================================================
+   DARK MODE
+========================================================== */
+
+html[data-ganus-theme="oscuro"] .stat-card{
+
+    background:#162538;
+
+    border:1px solid #2A3B52;
+
+    box-shadow:none;
+
+}
+
+html[data-ganus-theme="oscuro"] .stat-card__title{
+
+    color:#E2E8F0;
+
+}
+
+html[data-ganus-theme="oscuro"] .stat-card__value{
+
+    color:#79BE24;
+
+}
+
+html[data-ganus-theme="oscuro"] .stat-card__subtitle{
+
+    color:#94A3B8;
+
+}

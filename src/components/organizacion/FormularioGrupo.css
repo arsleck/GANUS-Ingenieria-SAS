@@ -1,0 +1,186 @@
+/* ==========================================================
+   CONTENEDOR PRINCIPAL DEL FORMULARIO
+   ========================================================== */
+
+.formulario-grupo {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+
+/* ==========================================================
+   AGRUPACIÓN DE CADA CAMPO
+   ========================================================== */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================
+   ETIQUETAS
+   ========================================================== */
+
+.campo label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b4b62;
+}
+
+/* ==========================================================
+   INPUTS
+   ========================================================== */
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d7dde5;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: 0.25s;
+  outline: none;
+  background: #fff;
+}
+
+/* ==========================================================
+   EFECTO AL SELECCIONAR UN CAMPO
+   ========================================================== */
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  border-color: #7ac70c;
+  box-shadow: 0 0 0 3px rgba(122, 199, 12, .15);
+}
+
+/* ==========================================================
+   TEXTAREA
+   ========================================================== */
+
+.campo textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* ==========================================================
+   CONTENEDOR DE BOTONES
+   ========================================================== */
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* ==========================================================
+   BOTÓN CANCELAR
+   ========================================================== */
+
+.btn-cancelar {
+  background: #ffffff;
+  color: #16325c;
+  border: 1px solid #d7dde5;
+  padding: 11px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.btn-cancelar:hover {
+  background: #f5f7fa;
+}
+
+/* ==========================================================
+   BOTÓN GUARDAR
+   ========================================================== */
+
+.btn-guardar {
+  background: #7ac70c;
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.btn-guardar:hover {
+  background: #69b109;
+}
+
+/* ==========================================================
+   RESPONSIVE FORMULARIOS ORGANIZACIÓN
+========================================================== */
+
+.formulario-grupo {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  box-sizing: border-box;
+}
+
+@media (max-width: 650px) {
+  .formulario-grupo {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .campo {
+    margin-bottom: 16px;
+  }
+
+  .campo input,
+  .campo textarea,
+  .campo select {
+    font-size: 16px;
+  }
+
+  .acciones {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .btn-cancelar,
+  .btn-guardar {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
+.seccion-formulario {
+
+    margin-top: 24px;
+
+    margin-bottom: 16px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+}.form-section-intro{margin:0 0 14px;padding:14px 16px;border:1px solid #dce7f2;border-radius:14px;background:linear-gradient(135deg,#f8fbff,#f4faf5)}
+.form-section-intro.compact{margin-top:14px}
+.form-section-intro h3{margin:3px 0 4px;color:#082b55;font-size:17px}
+.form-section-intro p{margin:0;color:#65758b;font-size:12px;line-height:1.5}
+.form-section-kicker{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#70a91f}
+.form-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-helper{display:block;margin-top:5px;color:#8391a4;font-size:11px}
+@media(max-width:680px){.form-grid-2{grid-template-columns:1fr}}

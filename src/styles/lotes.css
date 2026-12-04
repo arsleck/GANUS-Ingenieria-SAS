@@ -1,0 +1,467 @@
+
+.lotes-page {
+  min-height: 100vh;
+  margin-left: 260px;
+  padding: 96px 32px 48px;
+  background: var(--ganus-page-bg);
+  color: var(--ganus-text);
+  font-family: Montserrat, system-ui, sans-serif;
+}
+
+.lotes-primary-button,
+.lotes-table-card__head button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 11px;
+  background: #0d396d;
+  color: #fff;
+  font: 800 12px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.lotes-primary-button:hover,
+.lotes-table-card__head button:hover {
+  background: #0a2f5a;
+  transform: translateY(-1px);
+}
+
+.lotes-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 14px;
+  padding: 10px 13px;
+  border: 1px solid rgba(121, 190, 36, .35);
+  border-radius: 10px;
+  background: rgba(121, 190, 36, .10);
+  color: #4f8c14;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.lotes-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lotes-summary article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  padding: 14px;
+  background: var(--ganus-surface);
+  border: 1px solid var(--ganus-border);
+  border-radius: 16px;
+  box-shadow: var(--ganus-shadow);
+}
+
+.lotes-summary__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  background: rgba(121, 190, 36, .12);
+  color: #65a51b;
+}
+
+.lotes-summary span {
+  display: block;
+  color: var(--ganus-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lotes-summary strong {
+  display: inline-block;
+  margin-top: 3px;
+  color: var(--ganus-title);
+  font-size: 23px;
+}
+
+.lotes-summary small {
+  margin-left: 5px;
+  color: var(--ganus-muted);
+  font-size: 9px;
+}
+
+.lotes-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--ganus-surface);
+  border: 1px solid var(--ganus-border);
+  border-radius: 14px;
+  box-shadow: var(--ganus-shadow);
+}
+
+.lotes-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(520px, 100%);
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 10px;
+  background: var(--ganus-input-bg);
+  color: var(--ganus-muted);
+}
+
+.lotes-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ganus-text);
+  font: 500 11px Montserrat, system-ui, sans-serif;
+}
+
+.lotes-result-count {
+  color: var(--ganus-muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.lotes-table-card {
+  margin-top: 16px;
+  overflow: hidden;
+  background: var(--ganus-surface);
+  border: 1px solid var(--ganus-border);
+  border-radius: 18px;
+  box-shadow: var(--ganus-shadow);
+}
+
+.lotes-table-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--ganus-border);
+}
+
+.lotes-table-card__head h2 {
+  margin: 2px 0 0;
+  color: var(--ganus-title);
+  font-size: 15px;
+}
+
+.lotes-table-card__head button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 10px;
+}
+
+.lotes-eyebrow {
+  display: block;
+  color: var(--ganus-muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.lotes-table-scroll {
+  overflow-x: auto;
+}
+
+.lotes-table-scroll table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.lotes-table-scroll th,
+.lotes-table-scroll td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--ganus-border-soft);
+  font-size: 11px;
+}
+
+.lotes-table-scroll th {
+  background: var(--ganus-surface-soft);
+  color: var(--ganus-muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.lotes-table-scroll td {
+  color: var(--ganus-text);
+}
+
+.lotes-table-scroll td strong {
+  display: block;
+  color: var(--ganus-title);
+  font-size: 11px;
+}
+
+.lotes-table-scroll td small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ganus-muted);
+  font-size: 9px;
+}
+
+.lot-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(13, 94, 168, .08);
+  color: #0d5ea8;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.status-active,
+.status-inactive {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.status-active { background: rgba(121, 190, 36, .12); color: #4f8c14; }
+.status-inactive { background: rgba(111, 126, 143, .11); color: var(--ganus-muted); }
+
+.lotes-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lotes-actions button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 9px;
+  background: var(--ganus-surface);
+  color: var(--ganus-text);
+  cursor: pointer;
+}
+
+.lotes-actions button:hover {
+  border-color: #79be24;
+  color: #5c9e16;
+}
+
+.lotes-actions button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.lotes-empty {
+  padding: 46px 20px !important;
+  text-align: center !important;
+}
+
+.lotes-empty svg,
+.lotes-empty strong,
+.lotes-empty span,
+.lotes-empty button {
+  display: block;
+  margin: 0 auto 7px;
+}
+
+.lotes-empty svg { color: var(--ganus-muted); }
+.lotes-empty strong { color: var(--ganus-title); font-size: 12px; }
+.lotes-empty span { color: var(--ganus-muted); font-size: 10px; }
+
+.lotes-empty button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  margin-top: 9px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #0d396d;
+  color: #fff;
+  font: 800 10px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.lotes-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 14, 28, .62);
+  backdrop-filter: blur(4px);
+}
+
+.lotes-form {
+  width: min(680px, 100%);
+  max-height: min(820px, calc(100dvh - 40px));
+  overflow: auto;
+  padding: 0;
+  background: var(--ganus-surface);
+  border: 1px solid var(--ganus-border);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(3, 15, 31, .28);
+}
+
+.lotes-form__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid var(--ganus-border);
+}
+
+.lotes-form__header h2 {
+  margin: 4px 0 6px;
+  color: var(--ganus-title);
+  font-size: 20px;
+}
+
+.lotes-form__header p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--ganus-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lotes-form__header > button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 9px;
+  background: var(--ganus-surface-soft);
+  color: var(--ganus-text);
+  cursor: pointer;
+}
+
+.lotes-form-error {
+  margin: 16px 20px 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(220, 38, 38, .18);
+  border-radius: 10px;
+  background: rgba(220, 38, 38, .07);
+  color: #c33b2e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lotes-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 20px;
+}
+
+.lotes-form-grid label {
+  display: grid;
+  gap: 7px;
+}
+
+.lotes-form-grid label > span {
+  color: var(--ganus-text);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.lotes-form-grid input,
+.lotes-form-grid select,
+.lotes-form-grid textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 11px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--ganus-input-bg);
+  color: var(--ganus-text);
+  font: 500 11px Montserrat, system-ui, sans-serif;
+}
+
+.lotes-form-grid textarea { resize: vertical; min-height: 100px; }
+.lotes-form-grid input:focus,
+.lotes-form-grid select:focus,
+.lotes-form-grid textarea:focus {
+  border-color: #79be24;
+  box-shadow: 0 0 0 3px rgba(121, 190, 36, .14);
+}
+
+.lotes-form-grid__full { grid-column: 1 / -1; }
+
+.lotes-form__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--ganus-border);
+}
+
+.lotes-secondary-button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--ganus-border);
+  border-radius: 11px;
+  background: var(--ganus-surface-soft);
+  color: var(--ganus-text);
+  font: 800 11px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+html[data-ganus-theme="oscuro"] .lotes-summary article,
+html[data-ganus-theme="oscuro"] .lotes-toolbar,
+html[data-ganus-theme="oscuro"] .lotes-table-card {
+  box-shadow: none;
+}
+
+@media (max-width: 1180px) {
+  .lotes-summary { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .lotes-page {
+    margin-left: 0;
+    padding: 86px 16px 28px;
+  }
+}
+
+@media (max-width: 680px) {
+  .lotes-page { padding: 82px 12px 24px; }
+  .lotes-summary { grid-template-columns: 1fr 1fr; }
+  .lotes-toolbar,
+  .lotes-table-card__head { align-items: stretch; flex-direction: column; }
+  .lotes-search { width: 100%; }
+  .lotes-form-grid { grid-template-columns: 1fr; }
+  .lotes-form-grid__full { grid-column: auto; }
+  .lotes-form__footer { flex-direction: column-reverse; }
+  .lotes-form__footer button { width: 100%; }
+}
+
+@media (max-width: 430px) {
+  .lotes-summary { grid-template-columns: 1fr; }
+}
