@@ -6,34 +6,9 @@ import { crearActivo, actualizarActivo } from "../../services/activosService";
 import { obtenerFincas } from "../../services/organizationService";
 import { obtenerUsuarioSesion } from "../../services/sessionManager";
 import { obtenerLotesPorFinca } from "../../services/loteService";
+import { obtenerTaxonomia } from "../../services/taxonomiaService";
 
 
-const dominiosGANUS = [
-  "Biológico",
-  "Territorial",
-  "Infraestructura",
-  "Equipamiento",
-  "Transporte",
-  "Inventarios",
-  "Humano",
-  "Digital",
-];
-
-
-const taxonomia = {
-  "Biológico": {
-    Animal: { Bovino: ["Vaca", "Toro", "Novilla", "Ternero"], Porcino: ["Cerda", "Verraco", "Lechón"] },
-    "Lote Biológico": { Bovino: ["Grupo de bovinos"] },
-    Hato: { Bovino: ["Hato bovino"] },
-  },
-  Territorial: { Finca: { Rural: ["Finca"] }, Potrero: { Pastoreo: ["Potrero"] }, División: { Productiva: ["División"] }, Sector: { Operativo: ["Sector"] } },
-  Infraestructura: { Corral: { Ganadero: ["Corral"] }, Manga: { Manejo: ["Manga"] }, Brete: { Manejo: ["Brete"] }, "Sala de Ordeño": { Ordeño: ["Sala de Ordeño"] } },
-  Equipamiento: { Báscula: { Digital: ["Báscula"] }, Ordeñadora: { Mecánica: ["Ordeñadora"] }, Tanque: { Almacenamiento: ["Tanque"] }, Motobomba: { Bombeo: ["Motobomba"] } },
-  Transporte: { Camión: { Ganadero: ["Camión"] }, Camioneta: { Ganadero: ["Camioneta"] }, Moto: { Trabajo: ["Moto"] }, Remolque: { Ganadero: ["Remolque"] } },
-  Inventarios: { Medicamento: { Veterinario: ["Medicamento"] }, Concentrado: { Alimentación: ["Concentrado"] }, Vacuna: { Sanidad: ["Vacuna"] }, "Sal Mineralizada": { Alimentación: ["Sal Mineralizada"] } },
-  Humano: { Operario: { Campo: ["Operario"] }, Veterinario: { Sanidad: ["Veterinario"] }, Mayordomo: { Administración: ["Mayordomo"] }, Contratista: { Servicios: ["Contratista"] } },
-  Digital: { RFID: { Identificación: ["RFID"] }, LoRa: { Telemetría: ["LoRa"] }, Sensor: { Telemetría: ["Sensor"] }, Gateway: { Telemetría: ["Gateway"] } },
-};
 
 
 const tiposIdentificador = [
@@ -123,9 +98,12 @@ const [error, setError] = useState("");
   const fincas = obtenerFincas();
   const session = obtenerUsuarioSesion();
   const fincaSesion = session?.finca || fincas.find((finca) => finca.estado === "Activo")?.nombre || "";
-  const tipos = Object.keys(taxonomia[formulario.dominio] || {});
-  const subtipos = Object.keys(taxonomia[formulario.dominio]?.[formulario.categoria] || {});
-  const variantes = taxonomia[formulario.dominio]?.[formulario.categoria]?.[formulario.tipo] || [];
+  // Taxonomía parametrizable: Dominio → Categoría → Tipo → Subtipo (IN-02)
+  const taxonomia = obtenerTaxonomia();
+  const listaDominios = Object.keys(taxonomia);
+  const listaCategorias = Object.keys(taxonomia[formulario.dominio] || {});
+  const listaTipos = Object.keys(taxonomia[formulario.dominio]?.[formulario.categoria] || {});
+  const listaSubtipos = taxonomia[formulario.dominio]?.[formulario.categoria]?.[formulario.tipo] || [];
   const lotes = obtenerLotesPorFinca(formulario.finca);
   const esBiologico = formulario.dominio === "Biológico" && formulario.categoria === "Animal";
 
@@ -180,7 +158,7 @@ const [error, setError] = useState("");
     event.preventDefault();
     const fincaFinal = formulario.finca || fincaSesion;
 
-    if (!formulario.nombre.trim() || !formulario.dominio || !formulario.categoria || !formulario.identificador.trim()) {
+    if (!formulario.nombre.trim() || !formulario.dominio || !formulario.categoria || !formulario.tipo || !formulario.identificador.trim()) {
       setError("Complete los campos obligatorios del activo.");
       return;
     }
@@ -393,7 +371,7 @@ const [error, setError] = useState("");
                 >
 
                   {
-                    dominiosGANUS.map(
+                    listaDominios.map(
                       (dominio) => (
 
                         <option
@@ -417,16 +395,16 @@ const [error, setError] = useState("");
               <label>
                 Categoría *
                 <select name="categoria" value={formulario.categoria} onChange={manejarCambio}>
-                  {tipos.map((item) => <option key={item} value={item}>{item}</option>)}
+                  {listaCategorias.map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
               </label>
 
 
               <label>
-                Tipo
+                Tipo *
                 <select name="tipo" value={formulario.tipo} onChange={manejarCambio} disabled={!formulario.categoria}>
                   <option value="">Seleccione</option>
-                  {subtipos.map((item) => <option key={item} value={item}>{item}</option>)}
+                  {listaTipos.map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
               </label>
 
@@ -434,7 +412,7 @@ const [error, setError] = useState("");
                 Subtipo
                 <select name="subtipo" value={formulario.subtipo} onChange={manejarCambio} disabled={!formulario.tipo}>
                   <option value="">Seleccione</option>
-                  {variantes.map((item) => <option key={item} value={item}>{item}</option>)}
+                  {listaSubtipos.map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
               </label>
 

@@ -1943,3 +1943,18 @@
 .documentos-lista li { padding: 9px 12px; border: 1px solid var(--ganus-border, #d7dce2); border-radius: 8px; color: var(--ganus-text, inherit); }
 .fincas-grupo-filtro { min-height: 40px; padding: 0 12px; border: 1px solid var(--ganus-border, #d7dce2); border-radius: 10px; background: var(--ganus-surface, #fff); color: var(--ganus-text, inherit); }
 @media (max-width: 700px) { .formulario-identificador-row { grid-template-columns: 1fr; } }
+
+/* Acciones del encabezado y taxonomía (IN-02) */
+.inventarioHeaderAcciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.btnSecundarioInventario { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #79be24; border-radius: 12px; background: #fff; color: #3f6b12; font-weight: 700; cursor: pointer; }
+.taxonomia-modal { max-width: 860px; }
+.taxonomia-agregar { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.taxonomia-agregar input { min-height: 40px; padding: 0 10px; border: 1px solid #d7dce2; border-radius: 10px; }
+.taxonomia-mensaje { margin: 10px 0 0; color: #3f6b12; font-weight: 600; }
+.taxonomia-arbol { display: grid; gap: 8px; margin: 16px 0; max-height: 46vh; overflow-y: auto; }
+.taxonomia-arbol details { border: 1px solid #e3e8ee; border-radius: 12px; padding: 10px 14px; background: #fafcf7; }
+.taxonomia-arbol summary { font-weight: 700; cursor: pointer; }
+.taxonomia-categoria { margin: 10px 0 0 12px; }
+.taxonomia-categoria ul { margin: 6px 0 0; padding-left: 18px; }
+.taxonomia-categoria li span { font-weight: 600; margin-right: 6px; }
+.taxonomia-categoria li em { font-style: normal; color: #5b6b7f; }

@@ -11,6 +11,7 @@ import ConfirmModal from "../components/common/ConfirmModal";
 import RelacionesActivo from "../components/inventario/RelacionesActivo";
 import ActividadesActivo from "../components/inventario/ActividadesActivo";
 import FormulariosDinamicosActivo from "../components/inventario/FormulariosDinamicosActivo";
+import TaxonomiaModal from "../components/inventario/TaxonomiaModal";
 
 
 import {
@@ -22,6 +23,7 @@ import {
   Ban,
   Filter,
   Database,
+  Network,
 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
@@ -55,6 +57,8 @@ export default function Inventario() {
   useState(false);
 
   const [searchParams] = useSearchParams();
+
+  const [mostrarTaxonomia, setMostrarTaxonomia] = useState(false);
 
   const [activoADesactivar, setActivoADesactivar] =
   useState(null);
@@ -308,6 +312,11 @@ const cancelarDesactivacion = () => {
           </div>
 
 
+          <div className="inventarioHeaderAcciones">
+          <button className="btnSecundarioInventario" type="button" onClick={() => setMostrarTaxonomia(true)}>
+            <Network size={18} />
+            Taxonomía
+          </button>
           <button
   className="btnNuevoActivo"
   type="button"
@@ -327,8 +336,11 @@ const cancelarDesactivacion = () => {
             Nuevo Activo
 
           </button>
+          </div>
 
         </header>
+
+        {mostrarTaxonomia && <TaxonomiaModal cerrar={() => setMostrarTaxonomia(false)} />}
 
 
         <section className="inventarioResumen">
