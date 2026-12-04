@@ -19,7 +19,7 @@ const ITEMS = [
   { nombre: "Organización", ruta: "/organizacion", icono: Building2, permiso: "Grupo Empresarial" },
   { nombre: "Inventario", ruta: "/inventario", icono: Boxes, permiso: "Inventario" },
   { nombre: "Formularios", ruta: "/field-engine", icono: ClipboardCheck, permiso: "Formularios" },
-  { nombre: "Planificación", ruta: "/make", icono: CalendarDays, permiso: "Planificación" },
+  { nombre: "Planificación", ruta: "/planificacion", icono: CalendarDays, permiso: "Planificación" },
   { nombre: "Seguimiento Operativo", ruta: "/track", icono: ListChecks, permiso: "Seguimiento Operativo" },
   { nombre: "Configuración del sistema", ruta: "/configuracion", icono: Settings, permiso: "Configuración" },
 ];
