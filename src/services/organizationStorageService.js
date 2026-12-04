@@ -4,6 +4,7 @@ import fincas from "../data/fincas";
 import roles from "../data/roles";
 import permisos from "../data/permisos";
 import { procesosBase, actividadesBase, ciclosVidaBase } from "../data/procesosBase";
+import { formulariosPorProceso } from "../data/formulariosBase";
 
 const buildInitial = () => ({
   groups: gruposEmpresariales.map((grupo) => ({
@@ -95,7 +96,10 @@ const normalize = (data) => {
   if (!data.processes?.length) data.processes = structuredClone(procesosBase);
   if (!data.activityTypes?.length) data.activityTypes = structuredClone(actividadesBase);
   data.lifecycles ||= structuredClone(ciclosVidaBase);
-  data.processes.forEach((process) => { process.formIds ||= []; });
+  data.processes.forEach((process) => {
+    process.formIds ||= [];
+    if (!process.formIds.length && formulariosPorProceso[process.id]) process.formIds = [...formulariosPorProceso[process.id]];
+  });
   data.activityTypes.forEach((activity) => { activity.processIds ||= [activity.processId].filter(Boolean); });
   data.processes ||= []; data.activityTypes ||= []; data.businessProfiles ||= []; data.permissions ||= [];
   return data;

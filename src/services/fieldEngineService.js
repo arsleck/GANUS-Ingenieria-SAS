@@ -5,6 +5,7 @@ import {
 } from "../constants/fieldEngineConstants";
 
 import { obtenerOrganizacion } from "./organizationStorageService";
+import { catalogosBase, plantillasBase } from "../data/formulariosBase";
 import { obtenerFincas } from "./organizationService";
 
 const STORAGE_KEYS = {
@@ -12,6 +13,31 @@ const STORAGE_KEYS = {
   catalogs: "ganus_field_engine_catalogs",
   assetTypes: "ganus_field_engine_asset_types",
   activityTypes: "ganus_field_engine_activity_types",
+  seed: "ganus_field_engine_seed",
+};
+
+/** Versión de los formularios base; al cambiarla se agregan los nuevos. */
+const SEED_VERSION = "1";
+
+/**
+ * Incorpora los 14 formularios GANUS y sus catálogos de opciones.
+ * Solo agrega lo que falta: no sobrescribe plantillas o catálogos
+ * que el cliente ya haya modificado.
+ */
+const sembrarFormulariosBase = () => {
+  if (localStorage.getItem(STORAGE_KEYS.seed) === SEED_VERSION) return;
+  const leer = (key, fallback) => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  };
+  const agregarFaltantes = (actuales, base) => {
+    const ids = new Set(actuales.map((item) => item.id));
+    return [...actuales, ...structuredClone(base).filter((item) => !ids.has(item.id))];
+  };
+  const catalogos = leer(STORAGE_KEYS.catalogs, DEFAULT_CATALOGS);
+  const plantillas = leer(STORAGE_KEYS.templates, []);
+  localStorage.setItem(STORAGE_KEYS.catalogs, JSON.stringify(agregarFaltantes(Array.isArray(catalogos) ? catalogos : DEFAULT_CATALOGS, catalogosBase)));
+  localStorage.setItem(STORAGE_KEYS.templates, JSON.stringify(agregarFaltantes(Array.isArray(plantillas) ? plantillas : [], plantillasBase)));
+  localStorage.setItem(STORAGE_KEYS.seed, SEED_VERSION);
 };
 
 const DEFAULT_ASSET_TYPES = [
@@ -160,6 +186,7 @@ const writeStorage = (key, value) => {
 };
 
 export const getFieldEngineTemplates = () => {
+  sembrarFormulariosBase();
   const raw = readStorage(STORAGE_KEYS.templates, []);
   if (!Array.isArray(raw)) return [];
   const normalized = [];
@@ -172,8 +199,10 @@ export const getFieldEngineTemplates = () => {
   return normalized;
 };
 
-export const getFieldEngineCatalogs = () =>
-  readStorage(STORAGE_KEYS.catalogs, DEFAULT_CATALOGS);
+export const getFieldEngineCatalogs = () => {
+  sembrarFormulariosBase();
+  return readStorage(STORAGE_KEYS.catalogs, DEFAULT_CATALOGS);
+};
 
 export const getFieldEngineAssetTypes = () =>
   readStorage(STORAGE_KEYS.assetTypes, DEFAULT_ASSET_TYPES);
