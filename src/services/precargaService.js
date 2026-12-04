@@ -14,6 +14,8 @@
 import { obtenerActivos, identificadoresDe, calcularEdad } from "./activosService";
 
 const normalizar = (valor) => String(valor ?? "").trim().toLowerCase();
+/** Sin espacios ni guiones: "GT 00012" (dictado) coincide con "GT-00012". */
+const compactar = (valor) => normalizar(valor).replace(/[\s-]+/g, "");
 
 /**
  * Cómo resuelve cada clave de búsqueda los valores de un activo.
@@ -58,15 +60,16 @@ export function valoresDeClave(activo, claves = Object.keys(VALORES_POR_CLAVE)) 
 export function buscarPorClaves(termino, claves, { universo, limite = 8 } = {}) {
   const valor = normalizar(termino);
   if (!valor) return [];
+  const compacto = compactar(termino);
   const activos = (universo ?? obtenerActivos()).filter((activo) => activo.estado !== "Inactivo");
   const clavesUsadas = claves?.length ? claves : Object.keys(VALORES_POR_CLAVE);
 
   const exactos = [];
   const parciales = [];
   activos.forEach((activo) => {
-    const valores = valoresDeClave(activo, clavesUsadas).map(normalizar);
-    if (valores.includes(valor)) exactos.push(activo);
-    else if (valores.some((item) => item.includes(valor))) parciales.push(activo);
+    const valores = valoresDeClave(activo, clavesUsadas);
+    if (valores.some((item) => normalizar(item) === valor || compactar(item) === compacto)) exactos.push(activo);
+    else if (valores.some((item) => normalizar(item).includes(valor) || compactar(item).includes(compacto))) parciales.push(activo);
   });
   return [...exactos, ...parciales].slice(0, limite);
 }
