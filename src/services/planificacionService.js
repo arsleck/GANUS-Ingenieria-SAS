@@ -322,6 +322,47 @@ export function obtenerTareasPlanificadas() {
   return tareas.map(enriquecer);
 }
 
+/**
+ * Repeticiones futuras de las tareas periódicas hasta la fecha dada.
+ * Solo se generan como tareas reales las de los próximos días; estas
+ * proyecciones permiten ver la serie completa en el calendario
+ * mensual sin crear registros. Cada una apunta a la tarea origen.
+ */
+export function proyectarOcurrencias(tareas, hasta) {
+  const limite = fechaLocal(hasta).slice(0, 10);
+  const proyectadas = [];
+  tareas
+    .filter((tarea) => tarea.periodicidad?.activa && !tarea.serieId && !ESTADOS_CERRADOS.includes(tarea.estado))
+    .forEach((origen) => {
+      const maximo = Number(origen.periodicidad.repeticiones) || 0;
+      const dias = Math.max(Number(origen.periodicidad.cadaDias) || 0, 1);
+      const duracion = new Date(origen.fechaFin) - new Date(origen.fechaInicio);
+      const serie = tareas.filter((tarea) => tarea.id === origen.id || tarea.serieId === origen.id);
+      const ultima = serie.reduce((max, tarea) => (tarea.fechaInicio > max.fechaInicio ? tarea : max), origen);
+      let cantidad = serie.length;
+      const inicio = new Date(ultima.fechaInicio);
+      // Tope de seguridad para series sin número de repeticiones.
+      for (let vuelta = 0; vuelta < 400 && (!maximo || cantidad < maximo); vuelta += 1) {
+        inicio.setDate(inicio.getDate() + dias);
+        if (fechaLocal(inicio).slice(0, 10) > limite) break;
+        cantidad += 1;
+        proyectadas.push({
+          ...origen,
+          id: `${origen.id}-p${cantidad}`,
+          origenId: origen.id,
+          proyectada: true,
+          ocurrencia: cantidad,
+          estado: ESTADOS.PROGRAMADA,
+          vencida: false,
+          fechaInicio: fechaLocal(inicio),
+          fechaFin: fechaLocal(inicio.getTime() + duracion),
+          avance: { total: origen.avance?.total ?? 0, ejecutados: 0, porcentaje: 0 },
+        });
+      }
+    });
+  return proyectadas;
+}
+
 export const obtenerTareaPlanificada = (id) => obtenerTareasPlanificadas().find((tarea) => tarea.id === id) ?? null;
 
 /** Datos calculados para mostrar: avance, vencimiento y nombres. */

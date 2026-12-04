@@ -209,3 +209,43 @@
   .plan-grid, .plan-resumen-tarea, .plan-modos { grid-template-columns: 1fr; }
   .plan-semana { grid-template-columns: repeat(7, 140px); }
 }
+
+/* Calendario: selector de vista y vistas de día y mes */
+.plan-segmento { display: inline-flex; padding: 3px; border-radius: 10px; background: #f1f3f5; margin-right: auto; }
+.plan-segmento button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 0.8rem; font-weight: 700; color: #4a5568; cursor: pointer; }
+.plan-segmento button.activo { background: #fff; color: #082c54; box-shadow: 0 1px 3px rgba(8, 44, 84, 0.12); }
+button.plan-dia__titulo { width: 100%; border: 0; background: none; padding: 0; font: inherit; font-size: 0.78rem; cursor: pointer; }
+button.plan-dia__titulo:hover strong { color: #3f6f12; text-decoration: underline; }
+.plan-evento--proyectada { border-style: dashed; background: #fbfcfd; opacity: 0.85; }
+.plan-evento strong svg { vertical-align: -1px; }
+.plan-evento__barra { display: block; height: 6px; margin: 4px 0 2px; border-radius: 99px; background: #eef1f4; overflow: hidden; }
+.plan-evento__barra i { display: block; height: 100%; background: #76b82a; }
+
+.plan-agenda { display: grid; gap: 10px; }
+.plan-agenda__fila { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: start; }
+.plan-agenda__fila time { padding-top: 10px; font-weight: 800; color: #082c54; font-size: 0.84rem; }
+.plan-agenda .plan-evento { padding: 12px 14px; font-size: 0.8rem; }
+.plan-agenda .plan-evento strong { font-size: 0.9rem; }
+
+.plan-mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.plan-mes__cabecera { font-size: 0.74rem; font-weight: 700; color: #718096; text-transform: uppercase; text-align: center; padding-bottom: 2px; }
+.plan-mes__celda { min-height: 96px; min-width: 0; padding: 6px; border-radius: 10px; background: #fafbfc; display: flex; flex-direction: column; gap: 3px; }
+.plan-mes__celda.fuera { opacity: 0.45; }
+.plan-mes__celda.hoy { background: #f2f9ea; outline: 2px solid #b8dc8f; }
+.plan-mes__numero { align-self: flex-end; width: 26px; height: 26px; border: 0; border-radius: 50%; background: none; font: inherit; font-size: 0.8rem; font-weight: 800; color: #082c54; cursor: pointer; }
+.plan-mes__numero:hover { background: #e4f1d4; }
+.plan-chip { display: flex; align-items: center; gap: 5px; width: 100%; padding: 3px 6px; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; font: inherit; font-size: 0.7rem; color: #082c54; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.plan-chip .plan-punto { flex: 0 0 8px; width: 8px; height: 8px; }
+.plan-chip--vencida { background: #fff5f4; }
+.plan-chip--completada { background: #f0f2f5; color: #718096; }
+.plan-chip--cancelada { text-decoration: line-through; opacity: 0.5; }
+.plan-chip--borrador, .plan-chip--proyectada { border-style: dashed; }
+.plan-mes__mas { border: 0; background: none; padding: 0 4px; font: inherit; font-size: 0.7rem; font-weight: 700; color: #3f6f12; text-align: left; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .plan-calendario__barra { flex-wrap: wrap; }
+  .plan-segmento { width: 100%; margin-right: 0; }
+  .plan-segmento button { flex: 1; }
+  .plan-mes__celda { min-height: 64px; }
+  .plan-chip { font-size: 0; padding: 4px; justify-content: center; }
+}

@@ -6,7 +6,7 @@ import Sidebar from "../layouts/Sidebar";
 import Navbar from "../layouts/Navbar";
 import PageHeader from "../components/common/PageHeader";
 import AsistenteTarea from "../components/planificacion/AsistenteTarea";
-import CalendarioSemanal from "../components/planificacion/CalendarioSemanal";
+import CalendarioPlanificacion from "../components/planificacion/CalendarioPlanificacion";
 import DetalleTarea from "../components/planificacion/DetalleTarea";
 import { AlertasCampoPanel, ResumenPlanificacion } from "../components/planificacion/PanelesPlanificacion";
 
@@ -16,7 +16,6 @@ import { EVENTO_CONTEXTO, obtenerFincaContexto } from "../services/contextoServi
 import {
   ESTADOS,
   EVENTO_PLANIFICACION,
-  inicioDeSemana,
   obtenerRecursos,
   obtenerTareasPlanificadas,
   resumenPlanificacion,
@@ -25,6 +24,7 @@ import {
 
 import "../styles/planificacion.css";
 
+const CLAVE_VISTA = "ganus_planificacion_vista";
 const PRIORIDAD_ALERTA = { Crítica: "Crítica", Alta: "Alta", Media: "Media", Baja: "Baja" };
 
 /** Tarea unitaria prellenada a partir de una alerta de campo. */
@@ -46,7 +46,9 @@ const asistenteDesdeAlerta = (alerta, finca) => ({
 export default function Planificacion() {
   const [version, setVersion] = useState(0);
   const [finca, setFinca] = useState(() => obtenerFincaContexto());
-  const [semana, setSemana] = useState(() => inicioDeSemana());
+  const [fecha, setFecha] = useState(() => new Date());
+  // La vista del calendario (día, semana o mes) se recuerda entre visitas.
+  const [vista, setVista] = useState(() => localStorage.getItem(CLAVE_VISTA) || "semana");
   const [filtros, setFiltros] = useState({ recursoId: "", estado: "" });
   const [parametros, setParametros] = useSearchParams();
   // Desde el módulo de Alertas se llega con ?alerta=<id> para crear su tarea.
@@ -80,6 +82,14 @@ export default function Planificacion() {
   const visibles = tareasFinca.filter((tarea) =>
     (!filtros.recursoId || tarea.recursoId === filtros.recursoId)
     && (!filtros.estado || (filtros.estado === "Vencida" ? tarea.vencida : tarea.estado === filtros.estado)));
+
+  const cambiarVista = (nueva) => {
+    localStorage.setItem(CLAVE_VISTA, nueva);
+    setVista(nueva);
+  };
+
+  // Una repetición proyectada abre la tarea que la origina.
+  const seleccionarDelCalendario = (tarea) => setSeleccionada(tarea.proyectada ? tareasFinca.find((t) => t.id === tarea.origenId) ?? null : tarea);
 
   const generarDesdeAlerta = (alerta) => setAsistente(asistenteDesdeAlerta(alerta, finca));
 
@@ -136,7 +146,14 @@ export default function Planificacion() {
 
         <div className="plan-layout">
           <AlertasCampoPanel alertas={alertas} activos={activos} onGenerarTarea={generarDesdeAlerta} />
-          <CalendarioSemanal tareas={visibles} semana={semana} onCambiarSemana={setSemana} onSeleccionar={setSeleccionada} />
+          <CalendarioPlanificacion
+            tareas={visibles}
+            vista={vista}
+            fecha={fecha}
+            onCambiarVista={cambiarVista}
+            onCambiarFecha={setFecha}
+            onSeleccionar={seleccionarDelCalendario}
+          />
         </div>
 
         <section className="plan-card plan-tabla">
