@@ -23,6 +23,7 @@ import {
   ShieldAlert,
   ChartNoAxesCombined,
   ClipboardCheck,
+  Settings2,
   CircleCheck,
   CircleAlert,
 } from "lucide-react";
@@ -36,12 +37,29 @@ import {
   obtenerResumenDashboard,
   obtenerActividadesRecientesDashboard,
   obtenerAlertasRecientesDashboard,
-  obtenerIndicadoresDashboard,
   obtenerAdvisoryDashboard,
   obtenerKnowledgeDashboard,
 } from "../services/dashboardService/dashboardService";
 
+import Modal from "../components/common/Modal";
+import SelectorIndicadores from "../components/indicadores/SelectorIndicadores";
+import { EVENTO_INDICADORES, calcularIndicadoresNegocio } from "../services/indicadoresNegocioService";
+
 import "../styles/dashboard.css";
+
+const ICONOS_INDICADOR = {
+  inventario: Activity,
+  peso: Weight,
+  prenez: HeartPulse,
+  nacimientos: CircleCheck,
+  mortalidad: TrendingDown,
+  vacunacion: Syringe,
+  leche: ChartNoAxesCombined,
+  capturas: ClipboardCheck,
+  cumplimiento: CalendarCheck,
+  vencidas: CircleAlert,
+  alertas: AlertTriangle,
+};
 
 export default function Dashboard() {
     const navigate = useNavigate();
@@ -88,8 +106,15 @@ return {
     informacionInicial.actividadesIniciales
   );
 
-  const indicadoresDashboard =
-  obtenerIndicadoresDashboard();
+  // Indicadores del negocio definidos en el onboarding.
+  // Al guardar la configuración se fuerza un nuevo render.
+  const [, setVersionIndicadores] = useState(0);
+  const [configurandoIndicadores, setConfigurandoIndicadores] = useState(false);
+  useEffect(() => {
+    const refrescar = () => setVersionIndicadores((v) => v + 1);
+    window.addEventListener(EVENTO_INDICADORES, refrescar);
+    return () => window.removeEventListener(EVENTO_INDICADORES, refrescar);
+  }, []);
 
   const [consulta, setConsulta] = useState("");
 
@@ -141,36 +166,15 @@ const [knowledgeDashboard, setKnowledgeDashboard] = useState(
 
 }, []);
 
-  const indicadores = [
-  {
-    titulo: "Capturas en campo",
-    valor: indicadoresDashboard.capturas.toLocaleString("es-CO"),
-    unidad: "",
-    variacion: "Formularios registrados en los últimos 30 días",
-    icono: ClipboardCheck,
-  },
-  {
-    titulo: "Peso promedio",
-    valor: indicadoresDashboard.peso.toLocaleString("es-CO"),
-    unidad: "Kg",
-    variacion: `Promedio de ${indicadoresDashboard.pesados} animales con peso registrado`,
-    icono: Weight,
-  },
-  {
-    titulo: "Tasa de preñez",
-    valor: `${indicadoresDashboard.prenez}%`,
-    unidad: "",
-    variacion: `${indicadoresDashboard.gestantes} gestantes de ${indicadoresDashboard.hembras} hembras`,
-    icono: HeartPulse,
-  },
-  {
-    titulo: "Mortalidad",
-    valor: `${indicadoresDashboard.mortalidad.toFixed(1).replace(".", ",")}%`,
-    unidad: "",
-    variacion: `${indicadoresDashboard.muertes} bajas por mortalidad de ${indicadoresDashboard.animales} animales`,
-    icono: TrendingDown,
-  },
-];
+  const indicadores = calcularIndicadoresNegocio().map((indicador) => ({
+    titulo: indicador.nombre,
+    valor: indicador.valor !== null && indicador.unidad === "%" ? `${indicador.texto}%` : indicador.texto,
+    unidad: indicador.valor === null || indicador.unidad === "%" ? "" : indicador.unidad,
+    variacion: indicador.detalle,
+    meta: indicador.textoMeta,
+    estado: indicador.estado,
+    icono: ICONOS_INDICADOR[indicador.id] ?? Activity,
+  }));
 
   const alertasRecientes =
   obtenerAlertasRecientesDashboard();
@@ -612,10 +616,16 @@ const [knowledgeDashboard, setKnowledgeDashboard] = useState(
 </div>
 
                   <p>
-                    Indicadores operativos principales del
-                    negocio.
+                    Indicadores del negocio definidos en el onboarding.
                   </p>
                 </div>
+                <button
+                  type="button"
+                  className="indicadores-configurar"
+                  onClick={() => setConfigurandoIndicadores(true)}
+                >
+                  <Settings2 size={16} aria-hidden="true" /> Configurar
+                </button>
               </div>
 
                             <div className="indicadores-grid">
@@ -625,7 +635,7 @@ const [knowledgeDashboard, setKnowledgeDashboard] = useState(
                   return (
                     <article
                       key={indicador.titulo}
-                      className="indicador-card"
+                      className={`indicador-card ${indicador.estado ? `indicador-card--${indicador.estado}` : ""}`}
                     >
                       <div className="indicador-contenido">
                         <div className="indicador-card-header">
@@ -650,6 +660,12 @@ const [knowledgeDashboard, setKnowledgeDashboard] = useState(
                         <p className="indicador-variacion">
                           {indicador.variacion}
                         </p>
+
+                        {indicador.meta && (
+                          <span className="indicador-meta">
+                            {indicador.estado === "ok" ? "✓" : "!"} {indicador.meta}
+                          </span>
+                        )}
                       </div>
 
                       <div
@@ -1022,6 +1038,17 @@ const [knowledgeDashboard, setKnowledgeDashboard] = useState(
           </aside>
         </div>
       </main>
+
+      <Modal
+        isOpen={configurandoIndicadores}
+        titulo="Indicadores del negocio"
+        onClose={() => setConfigurandoIndicadores(false)}
+      >
+        <SelectorIndicadores
+          onGuardado={() => setConfigurandoIndicadores(false)}
+          onCancelar={() => setConfigurandoIndicadores(false)}
+        />
+      </Modal>
     </>
   );
 }

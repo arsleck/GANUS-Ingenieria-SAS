@@ -2468,3 +2468,13 @@ html[data-ganus-theme="oscuro"]
   }
 }
 
+
+/* Indicadores del negocio: configuración y meta */
+.inicio-seccion-titulo:has(.indicadores-configurar) { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.indicadores-configurar { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid #d8dee6; border-radius: 10px; background: #fff; font: inherit; font-size: 0.82rem; font-weight: 700; color: #082c54; cursor: pointer; white-space: nowrap; }
+.indicadores-configurar:hover { border-color: #76b82a; color: #3f6f12; }
+.indicador-meta { align-self: flex-start; margin-top: 8px; padding: 3px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; }
+.indicador-card--ok .indicador-meta { background: #ecfdf3; color: #027a48; }
+.indicador-card--alerta .indicador-meta { background: #fdecec; color: #b42318; }
+.indicador-card--alerta { border-color: #fecdca; }
+html[data-ganus-theme="oscuro"] .indicadores-configurar { background: transparent; color: inherit; }
