@@ -1,5 +1,7 @@
+import { useState } from "react";
 import {
   CalendarClock,
+  Mic,
   Check,
   FileText,
   Image,
@@ -9,6 +11,11 @@ import {
   Upload,
   Video,
 } from "lucide-react";
+
+import { escuchar, vozDisponible } from "../../services/vozService";
+import { prepararEvidencia } from "../../services/evidenciaService";
+
+const TIPOS_DICTABLES = ["short-text", "long-text", "number", "decimal"];
 
 const MOCK_USERS = [
   {
@@ -55,6 +62,40 @@ export default function DynamicFieldRenderer({
 
   const handleValueChange = (nextValue) => {
     onChange(field.key, nextValue);
+  };
+
+  const [escuchando, setEscuchando] = useState(false);
+  const [avisoMedia, setAvisoMedia] = useState("");
+  const dictable = TIPOS_DICTABLES.includes(field.type) && field.captureMethods?.includes("voice") && vozDisponible();
+
+  /** Captura por voz: números para campos numéricos, texto para el resto. */
+  const dictar = async () => {
+    setEscuchando(true);
+    try {
+      const texto = await escuchar();
+      if (!texto) return;
+      if (field.type === "number" || field.type === "decimal") {
+        const numero = texto.replace(",", ".").match(/-?\d+(\.\d+)?/)?.[0];
+        if (numero) handleValueChange(numero);
+      } else {
+        handleValueChange(field.type === "long-text" && value ? `${value} ${texto}` : texto);
+      }
+    } catch (error) {
+      setAvisoMedia(error.message);
+    } finally {
+      setEscuchando(false);
+    }
+  };
+
+  /** Fotos y videos se guardan como evidencia en el dispositivo. */
+  const adjuntarMedia = async (archivo, tipo) => {
+    setAvisoMedia("");
+    if (!archivo) return handleValueChange(null);
+    try {
+      handleValueChange(await prepararEvidencia(archivo, tipo));
+    } catch (error) {
+      setAvisoMedia(error.message);
+    }
   };
 
   const renderField = () => {
@@ -306,11 +347,7 @@ export default function DynamicFieldRenderer({
             <input
               type="file"
               accept="image/*"
-              onChange={(event) =>
-                handleValueChange(
-                  event.target.files?.[0] || null
-                )
-              }
+              onChange={(event) => adjuntarMedia(event.target.files?.[0], "foto")}
             />
           </label>
         );
@@ -330,11 +367,7 @@ export default function DynamicFieldRenderer({
             <input
               type="file"
               accept="video/*"
-              onChange={(event) =>
-                handleValueChange(
-                  event.target.files?.[0] || null
-                )
-              }
+              onChange={(event) => adjuntarMedia(event.target.files?.[0], "video")}
             />
           </label>
         );
@@ -465,7 +498,13 @@ export default function DynamicFieldRenderer({
           )}
         </label>
 
-        {field.captureMethods?.length > 0 && (
+        {dictable && (
+          <button type="button" className={`dynamic-field__voz ${escuchando ? "activo" : ""}`} onClick={dictar} disabled={escuchando}>
+            <Mic size={14} /> {escuchando ? "Escuchando…" : "Dictar"}
+          </button>
+        )}
+
+        {!dictable && field.captureMethods?.length > 0 && (
           <span className="dynamic-field__method">
             {field.captureMethods.length} método
             {field.captureMethods.length !== 1 ? "s" : ""}
@@ -485,6 +524,14 @@ export default function DynamicFieldRenderer({
       >
         {renderField()}
       </div>
+
+      {value?.dataUrl && (
+        <div className="dynamic-field__evidencia">
+          {value.tipo === "foto" ? <img src={value.dataUrl} alt={field.name} /> : <span>{value.nombre}</span>}
+        </div>
+      )}
+
+      {avisoMedia && <span className="dynamic-field__error">{avisoMedia}</span>}
 
       {error && (
         <span className="dynamic-field__error">

@@ -1227,3 +1227,34 @@ input:checked
     width: 100%;
   }
 }
+/* Captura por voz y evidencia adjunta */
+.dynamic-field__voz {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid #cfe5b5;
+  border-radius: 999px;
+  background: #f2f9ea;
+  color: #3f6f12;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dynamic-field__voz.activo {
+  background: #76b82a;
+  color: #fff;
+}
+
+.dynamic-field__evidencia {
+  margin-top: 8px;
+}
+
+.dynamic-field__evidencia img {
+  max-width: 160px;
+  max-height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+}
