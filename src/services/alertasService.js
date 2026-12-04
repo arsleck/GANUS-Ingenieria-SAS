@@ -79,7 +79,9 @@ export const crearAlerta = (nuevaAlerta) => {
   const stored = JSON.parse(localStorage.getItem(CLAVE_ALERTAS) || "[]");
   const alertasPersistidas = Array.isArray(stored) ? stored : [];
   const numericIds = alertasPersistidas.map((alerta) => Number(alerta.id)).filter(Number.isFinite);
-  const nuevoId = numericIds.length ? Math.max(...numericIds) + 1 : 1;
+  // Con varios dispositivos un consecutivo local se repetiría: la id
+  // parte de la hora de creación y sigue siendo creciente.
+  const nuevoId = Math.max(numericIds.length ? Math.max(...numericIds) + 1 : 1, Date.now());
 
   const alertaCreada = {
   ...nuevaAlerta,

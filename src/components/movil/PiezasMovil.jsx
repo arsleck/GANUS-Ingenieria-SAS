@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bell, CloudOff, History, ListChecks, LogOut, Plus, RefreshCw, Cloud } from "lucide-react";
+import { Bell, CloudAlert, CloudOff, HardDrive, History, ListChecks, LogOut, Plus, RefreshCw, Cloud } from "lucide-react";
 
 import SelectorFinca from "../common/SelectorFinca";
 import { EVENTO_SINCRONIZACION, estadoSincronizacion, sincronizar } from "../../services/sincronizacionService";
@@ -27,10 +27,24 @@ function IndicadorSincronizacion() {
       </span>
     );
   }
+  if (!estado.servidor) {
+    return (
+      <span className="movil-sync" title="Configure el servidor en Configuración para compartir los datos">
+        <HardDrive size={15} /> Guardado en el dispositivo
+      </span>
+    );
+  }
+  if (estado.error && !estado.sincronizando) {
+    return (
+      <button type="button" className="movil-sync movil-sync--offline" onClick={() => sincronizar()} title={estado.error}>
+        <CloudAlert size={15} /> Sin sincronizar{estado.pendientes ? ` · ${estado.pendientes}` : ""} · reintentar
+      </button>
+    );
+  }
   return (
     <button type="button" className="movil-sync" onClick={() => sincronizar()} title="Sincronizar ahora">
-      {estado.pendientes ? <RefreshCw size={15} /> : <Cloud size={15} />}
-      {estado.pendientes ? `Sincronizando ${estado.pendientes}…` : "Sincronizado"}
+      {estado.sincronizando || estado.pendientes ? <RefreshCw size={15} /> : <Cloud size={15} />}
+      {estado.sincronizando || estado.pendientes ? "Sincronizando…" : "Sincronizado"}
     </button>
   );
 }

@@ -20,6 +20,7 @@ import Reportes from "./pages/Reportes";
 import Configuracion from "./pages/Configuracion";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import { iniciarMonitoreoActividad, detenerMonitoreoActividad } from "./services/activityListenerService";
+import { iniciarSincronizacionAutomatica } from "./services/sincronizacionService";
 import "./styles/responsive.css";
 import "./styles/theme.css";
 
@@ -30,7 +31,12 @@ const protectedRoute = (element, permission) => (
 export default function App() {
   useEffect(() => {
     iniciarMonitoreoActividad();
-    return () => detenerMonitoreoActividad();
+    // Sincronización con el servidor en toda la plataforma (web y APK).
+    const detenerSincronizacion = iniciarSincronizacionAutomatica();
+    return () => {
+      detenerMonitoreoActividad();
+      detenerSincronizacion();
+    };
   }, []);
 
   const temaGuardado = localStorage.getItem("theme") || "light";
