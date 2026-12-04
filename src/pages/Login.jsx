@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { login } from "../services/sessionManager";
+import { login, obtenerUsuarioSesion } from "../services/sessionManager";
+import { rutaInicioPorRol } from "../services/permissionGuard";
 
 import "../styles/login.css";
 
@@ -39,7 +40,7 @@ export default function Login() {
 
         }
 
-        navigate("/");
+        navigate(rutaInicioPorRol(obtenerUsuarioSesion()?.rol));
 
     };
 

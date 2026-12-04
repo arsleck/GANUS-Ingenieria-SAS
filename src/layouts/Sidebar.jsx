@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
-import { puedeVer } from "../services/permissionGuard";
+import { puedeVer, esPerfilOperativo } from "../services/permissionGuard";
 import {
   Menu, X, LayoutDashboard, Building2, Boxes, CalendarDays,
   Settings, LogOut, ListChecks, Smartphone, ClipboardCheck,
@@ -28,8 +28,6 @@ const OPERATOR_ITEMS = [
   { nombre: "Mis tareas", ruta: "/operativo", icono: Smartphone, permiso: "Operativo" },
 ];
 
-const esPerfilOperativo = (rol) =>
-  puedeVer(rol, "Operativo") && !puedeVer(rol, "Planificación");
 
 export default function Sidebar() {
   const navigate = useNavigate();
