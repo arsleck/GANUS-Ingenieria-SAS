@@ -35,6 +35,25 @@ export function identificadoresDe(activo) {
     });
 }
 
+/**
+ * Catálogos de Organización y configuración del cliente. Comparten
+ * la tabla "configuracion"; la columna "coleccion" los distingue.
+ */
+export const CATALOGOS = [
+  "grupos", "fincas", "roles", "procesos", "tiposActividad",
+  "ciclosVida", "perfilesNegocio", "reglasAlerta", "indicadores",
+];
+
+const catalogo = (nombre) => ({
+  tabla: "configuracion",
+  id: "registro_id",
+  discriminador: nombre,
+  columnas: (r) => ({
+    nombre: texto(r.nombre ?? r.name),
+    estado: texto(r.estado ?? (typeof r.active === "boolean" ? (r.active ? "Activo" : "Inactivo") : null)),
+  }),
+});
+
 export const COLECCIONES = {
   activos: {
     tabla: "activo",
@@ -98,6 +117,23 @@ export const COLECCIONES = {
       tarea_id: texto(a.tareaGeneradaId),
     }),
   },
+  usuarios: {
+    tabla: "usuario",
+    id: "usuario_id",
+    columnas: (u) => ({
+      usuario: texto(u.usuario),
+      nombre: texto(u.nombre),
+      correo: texto(u.correo),
+      rol: texto(u.rol),
+      finca: texto(u.finca),
+      estado: texto(u.estado),
+    }),
+    // Nunca se acepta una contraseña en texto plano.
+    validar: (u) => {
+      if ("password" in u) throw Object.assign(new Error("Los usuarios deben enviar la contraseña cifrada."), { estado: 400 });
+    },
+  },
+  ...Object.fromEntries(CATALOGOS.map((nombre) => [nombre, catalogo(nombre)])),
 };
 
 /**

@@ -144,8 +144,53 @@ describe("API GANUS", () => {
     assert.equal(Number(datos.cumplimiento[0].completadas), 1);
   });
 
+  test("sincroniza usuarios solo con la contraseña cifrada", async () => {
+    const usuario = { id: "USR-9", usuario: "operario1", nombre: "Operario 1", rol: "Operador", estado: "Activo", passwordHash: "pbkdf2-sha256$30000$aa$bb" };
+    const plano = await enviar({ id: "web" }, [{ coleccion: "usuarios", id: "USR-9", actualizado: "2026-12-04T10:00:00.000Z", datos: { ...usuario, password: "123456" } }]);
+    assert.equal(plano.estado, 400);
+
+    const { estado } = await enviar({ id: "web" }, [{ coleccion: "usuarios", id: "USR-9", actualizado: "2026-12-04T10:00:00.000Z", datos: usuario }]);
+    assert.equal(estado, 200);
+    const { datos } = await llamar("/api/sync/cambios");
+    const recibido = datos.cambios.find((c) => c.coleccion === "usuarios");
+    assert.equal(recibido.datos.passwordHash, usuario.passwordHash);
+    assert.equal((await llamar("/api/resumen")).datos.conteos.usuarios, 1);
+  });
+
+  test("los catálogos comparten tabla sin mezclar sus registros", async () => {
+    await enviar({ id: "web" }, [
+      { coleccion: "fincas", id: 1, actualizado: "2026-12-04T10:00:00.000Z", datos: { id: 1, nombre: "Finca El Paraíso" } },
+      { coleccion: "grupos", id: 1, actualizado: "2026-12-04T10:00:00.000Z", datos: { id: 1, name: "Grupo Andino", active: true } },
+    ]);
+    const { datos } = await llamar("/api/sync/cambios");
+    const finca = datos.cambios.find((c) => c.coleccion === "fincas" && c.id === "1");
+    const grupo = datos.cambios.find((c) => c.coleccion === "grupos" && c.id === "1");
+    assert.equal(finca.datos.nombre, "Finca El Paraíso");
+    assert.equal(grupo.datos.name, "Grupo Andino");
+  });
+
+  test("una eliminación llega a los demás dispositivos y gana la más reciente", async () => {
+    const { datos: inicio } = await llamar("/api/sync/cambios");
+    // Una eliminación más antigua que la última edición no gana.
+    const vieja = await enviar({ id: "movil-2" }, [{ coleccion: "alertas", id: 7, actualizado: "2026-12-04T07:30:00.000Z", eliminado: true }]);
+    assert.equal(vieja.datos.aplicados[0].eliminado, undefined);
+
+    const { datos } = await enviar({ id: "web" }, [{ coleccion: "activos", id: "ACT-001", actualizado: "2026-12-04T11:00:00.000Z", eliminado: true }]);
+    assert.equal(datos.aplicados[0].eliminado, true);
+
+    const cambios = await llamar(`/api/sync/cambios?desde=${encodeURIComponent(inicio.cursor)}`);
+    assert.deepEqual(cambios.datos.cambios.map((c) => [c.coleccion, c.id, c.eliminado]), [["activos", "ACT-001", true]]);
+    assert.equal((await llamar("/api/activos/buscar?clave=GAN-0001")).estado, 404);
+    assert.equal((await llamar("/api/resumen")).datos.conteos.activos, 0);
+
+    // Editarlo después de la eliminación lo recupera.
+    const vuelve = await enviar({ id: "movil-1" }, [{ coleccion: "activos", id: "ACT-001", actualizado: "2026-12-04T12:00:00.000Z", datos: vaca }]);
+    assert.equal(vuelve.datos.aplicados[0].datos.id, "ACT-001");
+    assert.equal((await llamar("/api/activos/buscar?clave=GAN-0001")).estado, 200);
+  });
+
   test("rechaza colecciones desconocidas", async () => {
-    const { estado } = await enviar({ id: "web" }, [{ coleccion: "usuarios", id: 1, actualizado: new Date().toISOString(), datos: {} }]);
+    const { estado } = await enviar({ id: "web" }, [{ coleccion: "contrasenas", id: 1, actualizado: new Date().toISOString(), datos: {} }]);
     assert.equal(estado, 400);
   });
 });
