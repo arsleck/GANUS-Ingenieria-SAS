@@ -1199,6 +1199,76 @@ export function obtenerResumenOrganizacion() {
  * ==========================================================
  */
 
+/**
+ * Código secuencial interno, por ejemplo PRC-0001.
+ */
+function siguienteCodigo(items = [], prefijo) {
+    const patron = new RegExp("^" + prefijo + "-(\\d+)$");
+    const numeros = items
+        .map((item) => Number(String(item.code ?? item.codigo ?? "").match(patron)?.[1]))
+        .filter(Number.isFinite);
+    const siguiente = (numeros.length ? Math.max(...numeros) : 0) + 1;
+    return prefijo + "-" + String(siguiente).padStart(4, "0");
+}
+
+/**
+ * ==========================================================
+ * Ciclos de vida (OR-06)
+ *
+ * Cada ciclo se configura por nombre y una secuencia de etapas
+ * con duración en días y tratamiento asociado.
+ * ==========================================================
+ */
+export function obtenerCiclosVida() {
+    return structuredClone(obtenerOrganizacion().lifecycles ?? []);
+}
+
+export function guardarCicloVida(datos, id = null) {
+    const organizacion = obtenerOrganizacion();
+    const nombre = datos.nombre?.trim();
+    if (!nombre) throw new Error("El nombre del ciclo de vida es obligatorio.");
+    const etapas = (datos.etapas ?? [])
+        .map((etapa) => ({
+            nombre: String(etapa.nombre ?? "").trim(),
+            duracionDias: Number(etapa.duracionDias) || 0,
+            tratamiento: String(etapa.tratamiento ?? "").trim(),
+        }))
+        .filter((etapa) => etapa.nombre);
+    if (!etapas.length) throw new Error("Defina al menos una etapa del ciclo de vida.");
+    if (etapas.some((etapa) => etapa.duracionDias <= 0)) throw new Error("Cada etapa debe tener una duración mayor a cero días.");
+    if (organizacion.lifecycles.some((ciclo) => ciclo.id !== id && ciclo.nombre.toLowerCase() === nombre.toLowerCase())) {
+        throw new Error("Ya existe un ciclo de vida con ese nombre.");
+    }
+
+    const base = {
+        nombre,
+        categoria: datos.categoria?.trim() ?? "",
+        etapas,
+        activo: datos.estado !== "Inactivo",
+        updatedAt: new Date(),
+    };
+
+    let ciclo;
+    if (id) {
+        ciclo = organizacion.lifecycles.find((item) => item.id === id);
+        if (!ciclo) throw new Error("Ciclo de vida no encontrado.");
+        Object.assign(ciclo, base);
+    } else {
+        ciclo = { id: crypto.randomUUID(), code: siguienteCodigo(organizacion.lifecycles, "CV"), createdAt: new Date(), ...base };
+        organizacion.lifecycles.push(ciclo);
+    }
+    guardarOrganizacion(organizacion);
+    return structuredClone(ciclo);
+}
+
+export function desactivarCicloVida(id) {
+    const organizacion = obtenerOrganizacion();
+    const ciclo = organizacion.lifecycles.find((item) => item.id === id);
+    if (!ciclo) throw new Error("Ciclo de vida no encontrado.");
+    ciclo.activo = false;
+    guardarOrganizacion(organizacion);
+}
+
 export function obtenerProcesos() {
 
     const organizacion =
@@ -1229,11 +1299,13 @@ const proceso = useCase.execute(
     {
         id: crypto.randomUUID(),
 
-        code: datosFormulario.codigo.trim(),
+        code: siguienteCodigo(organizacion.processes, "PRC"),
 
         name: datosFormulario.nombre.trim(),
 
         description: datosFormulario.descripcion ?? "",
+
+        formIds: datosFormulario.formIds ?? [],
 
         active: datosFormulario.estado === "Activo",
     },
@@ -1292,11 +1364,13 @@ const tipo = useCase.execute(
     {
         id: crypto.randomUUID(),
 
-        code: datosFormulario.codigo.trim(),
+        code: siguienteCodigo(organizacion.activityTypes, "ACT"),
 
         name: datosFormulario.nombre.trim(),
 
-        processId: datosFormulario.procesoId,
+        processIds: datosFormulario.procesoIds ?? [],
+
+        processId: datosFormulario.procesoIds?.[0] ?? datosFormulario.procesoId,
 
         description: datosFormulario.descripcion ?? "",
 
@@ -1346,14 +1420,13 @@ export function actualizarProceso(
 
     }
 
-    proceso.code =
-        datosFormulario.codigo.trim();
-
     proceso.name =
         datosFormulario.nombre.trim();
 
     proceso.description =
         datosFormulario.descripcion ?? "";
+
+    proceso.formIds = datosFormulario.formIds ?? proceso.formIds ?? [];
 
     proceso.active =
         datosFormulario.estado === "Activo";
@@ -1427,14 +1500,15 @@ export function actualizarTipoActividad(
 
     }
 
-    tipo.code =
-        datosFormulario.codigo.trim();
+    const procesoIds = datosFormulario.procesoIds ?? [datosFormulario.procesoId].filter(Boolean);
+    if (!procesoIds.length) throw new Error("La actividad debe pertenecer al menos a un proceso.");
 
     tipo.name =
         datosFormulario.nombre.trim();
 
-    tipo.processId =
-        datosFormulario.procesoId;
+    tipo.processIds = procesoIds;
+
+    tipo.processId = procesoIds[0];
 
     tipo.description =
         datosFormulario.descripcion ?? "";

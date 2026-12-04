@@ -156,3 +156,32 @@
     font-weight: 600;
 
 }
+/* Selección múltiple de formularios y procesos (OR-06) */
+.lista-seleccion {
+  display: grid;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #d7dce2;
+  border-radius: 10px;
+}
+
+.opcion-seleccion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.opcion-seleccion input {
+  width: auto;
+}
+
+.opcion-seleccion em {
+  margin-left: auto;
+  font-size: 12px;
+  font-style: normal;
+  color: #5b6b7f;
+}

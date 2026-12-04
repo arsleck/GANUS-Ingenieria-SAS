@@ -241,6 +241,11 @@ const confirmarDesactivacion = () => {
             title: "Descripción",
         },
         {
+            key: "formIds",
+            title: "Formularios",
+            render: (row) => row.formIds?.length ? `${row.formIds.length} vinculado(s)` : "-",
+        },
+        {
     key: "active",
     title: "Estado",
     render: (row) => (

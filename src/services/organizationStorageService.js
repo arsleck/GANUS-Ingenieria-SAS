@@ -3,6 +3,7 @@ import gruposEmpresariales from "../data/gruposEmpresariales";
 import fincas from "../data/fincas";
 import roles from "../data/roles";
 import permisos from "../data/permisos";
+import { procesosBase, actividadesBase, ciclosVidaBase } from "../data/procesosBase";
 
 const buildInitial = () => ({
   groups: gruposEmpresariales.map((grupo) => ({
@@ -29,7 +30,10 @@ const buildInitial = () => ({
     updatedAt: new Date(),
   }],
   roles: roles.map((rol) => ({ ...rol, permisosDetalle: structuredClone(rol.permisosDetalle ?? permisos) })),
-  permissions: [], businessProfiles: [], processes: [], activityTypes: [],
+  permissions: [], businessProfiles: [],
+  processes: structuredClone(procesosBase),
+  activityTypes: structuredClone(actividadesBase),
+  lifecycles: structuredClone(ciclosVidaBase),
 });
 
 const mergeRolePermissions = (existingRole, defaultRole) => {
@@ -87,6 +91,12 @@ const normalize = (data) => {
       if ("nombre" in farm) farm.codigo = code; else farm.code = code;
     }
   });
+  // Installations without a process catalog receive the base one.
+  if (!data.processes?.length) data.processes = structuredClone(procesosBase);
+  if (!data.activityTypes?.length) data.activityTypes = structuredClone(actividadesBase);
+  data.lifecycles ||= structuredClone(ciclosVidaBase);
+  data.processes.forEach((process) => { process.formIds ||= []; });
+  data.activityTypes.forEach((activity) => { activity.processIds ||= [activity.processId].filter(Boolean); });
   data.processes ||= []; data.activityTypes ||= []; data.businessProfiles ||= []; data.permissions ||= [];
   return data;
 };

@@ -10,6 +10,7 @@ export class BusinessProcess {
     code,
     name,
     description = "",
+    formIds = [],
     active = true,
   }) {
     if (!id) throw new Error("El id del proceso es obligatorio.");
@@ -20,6 +21,8 @@ export class BusinessProcess {
     this.code = code;
     this.name = name;
     this.description = description;
+    // Formularios de Field Engine vinculados al proceso (OR-06).
+    this.formIds = Array.isArray(formIds) ? formIds : [];
     this.active = active;
   }
 

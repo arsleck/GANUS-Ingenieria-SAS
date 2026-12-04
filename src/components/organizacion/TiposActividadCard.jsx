@@ -112,11 +112,8 @@ const guardarTipoActividad = (datosFormulario) => {
 
 const filasTabla = tiposFiltrados.map((tipo) => {
 
-    const proceso = procesos.find(
-
-        (item) => item.id === tipo.processId
-
-    );
+    const ids = tipo.processIds?.length ? tipo.processIds : [tipo.processId];
+    const nombres = procesos.filter((item) => ids.includes(item.id)).map((item) => item.name);
 
 
 
@@ -124,11 +121,7 @@ const filasTabla = tiposFiltrados.map((tipo) => {
 
         ...tipo,
 
-        processName:
-
-            proceso?.name ??
-
-            "Sin proceso",
+        processName: nombres.join(", ") || "Sin proceso",
 
     };
 
@@ -236,7 +229,7 @@ const confirmarDesactivacion = () => {
 
                     <h2>
 
-                        Tipos de Actividad
+                        Actividades
 
                     </h2>
 
@@ -285,11 +278,12 @@ const confirmarDesactivacion = () => {
         },
         {
             key: "processName",
-            title: "Proceso",
+            title: "Procesos",
         },
         {
     key: "active",
     title: "Estado",
+    render: (row) => (row.active ? "Activo" : "Inactivo"),
 },
         {
     key: "acciones",
