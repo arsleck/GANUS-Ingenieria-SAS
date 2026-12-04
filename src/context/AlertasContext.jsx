@@ -10,6 +10,7 @@ import {
   atenderAlerta,
   EVENTO_ALERTAS_ACTUALIZADAS,
 } from "../services/alertasService";
+import { procesarAlertaNueva } from "../services/reglasAlertaService";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const AlertasContext = createContext(null);
@@ -64,9 +65,12 @@ export function AlertasProvider({
   const registrarAlerta = (
     nuevaAlerta
   ) => {
-    crearAlerta(
+    const alerta = crearAlerta(
       nuevaAlerta
     );
+
+    // Reglas automáticas: la alerta puede volverse tarea inmediata.
+    procesarAlertaNueva(alerta);
 
     cargarAlertas();
   };

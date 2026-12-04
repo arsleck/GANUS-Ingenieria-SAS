@@ -7,6 +7,7 @@ import BuscadorClaveActivo from "../fieldengine/BuscadorClaveActivo";
 import { crearAlerta } from "../../services/alertasService";
 import { grabarAudio, prepararEvidencia } from "../../services/evidenciaService";
 import { fechaLocal } from "../../services/planificacionService";
+import { procesarAlertaNueva } from "../../services/reglasAlertaService";
 import { registrarOperacion } from "../../services/sincronizacionService";
 import { escuchar, vozDisponible } from "../../services/vozService";
 
@@ -93,7 +94,8 @@ export default function NuevaAlerta({ usuario, finca, onVolver, onEnviada }) {
         evidencias,
       });
       registrarOperacion("alerta", alerta.id);
-      onEnviada(alerta);
+      // Si una regla automática aplica, la alerta se vuelve tarea de inmediato.
+      onEnviada(alerta, procesarAlertaNueva(alerta));
     } catch {
       setError("No fue posible guardar la alerta. Libere espacio quitando evidencias e intente de nuevo.");
     }

@@ -88,7 +88,12 @@ export default function OperativoMovil() {
             usuario={usuario}
             finca={finca}
             onVolver={() => ir({ vista: "buzon" })}
-            onEnviada={() => { setMensaje("Alerta enviada a Planificación."); ir({ vista: "buzon" }, true); }}
+            onEnviada={(alerta, regla) => {
+              setMensaje(regla?.tarea
+                ? `Alerta enviada. Se creó la tarea ${regla.tarea.codigo} para ${regla.tarea.recursoNombre}.`
+                : "Alerta enviada a Planificación.");
+              ir({ vista: "buzon" }, true);
+            }}
           />
         ) : vista === "historial" ? (
           <HistorialCapturas respuestas={respuestas} activos={activos} />

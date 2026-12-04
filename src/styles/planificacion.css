@@ -249,3 +249,35 @@ button.plan-dia__titulo:hover strong { color: #3f6f12; text-decoration: underlin
   .plan-mes__celda { min-height: 64px; }
   .plan-chip { font-size: 0; padding: 4px; justify-content: center; }
 }
+
+/* Reglas automáticas alerta → tarea */
+.plan-columna { display: grid; gap: 18px; align-content: start; }
+.plan-reglas h3 { display: inline-flex; align-items: center; gap: 6px; }
+.plan-reglas h3 svg { color: #f79009; }
+.plan-reglas header .plan-btn { min-height: 32px; padding: 0 10px; font-size: 0.76rem; }
+.plan-reglas > .plan-ayuda { margin: -4px 0 10px; }
+.plan-reglas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plan-reglas li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 10px; border-radius: 12px; background: #fafbfc; }
+.plan-reglas li.inactiva { opacity: 0.55; }
+.plan-reglas li strong { display: block; font-size: 0.84rem; color: #082c54; }
+.plan-reglas li small { display: block; color: #718096; font-size: 0.74rem; line-height: 1.4; }
+.plan-reglas .plan-regla-uso { color: #3f6f12; font-weight: 700; margin-top: 2px; }
+.plan-regla-acciones { display: flex; gap: 4px; }
+.plan-regla-acciones .plan-icono { width: 28px; height: 28px; }
+
+.plan-interruptor { position: relative; display: inline-block; width: 34px; height: 20px; margin-top: 2px; cursor: pointer; }
+.plan-interruptor input { position: absolute; opacity: 0; width: 0; height: 0; }
+.plan-interruptor span { position: absolute; inset: 0; border-radius: 99px; background: #cbd5e1; transition: background 0.15s ease; }
+.plan-interruptor span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.15s ease; }
+.plan-interruptor input:checked + span { background: #76b82a; }
+.plan-interruptor input:checked + span::after { transform: translateX(14px); }
+.plan-interruptor input:focus-visible + span { outline: 2px solid #082c54; outline-offset: 2px; }
+
+.plan-regla-editor { display: grid; gap: 16px; }
+.plan-regla-paso { display: grid; grid-template-columns: 28px 1fr; gap: 12px; }
+.plan-regla-paso > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #eef6e4; color: #3f6f12; font-weight: 800; font-size: 0.84rem; }
+.plan-regla-paso strong { display: block; color: #082c54; font-size: 0.9rem; margin-bottom: 4px; }
+.plan-regla-paso small { display: block; color: #98a2b3; font-size: 0.76rem; margin-bottom: 6px; }
+.plan-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan-chips button { min-height: 32px; padding: 0 12px; border: 1px solid #d8dee6; border-radius: 99px; background: #fff; font: inherit; font-size: 0.8rem; color: #4a5568; cursor: pointer; }
+.plan-chips button.activo { border-color: #76b82a; background: #76b82a; color: #fff; font-weight: 700; }

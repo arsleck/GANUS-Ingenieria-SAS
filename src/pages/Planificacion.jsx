@@ -8,6 +8,7 @@ import PageHeader from "../components/common/PageHeader";
 import AsistenteTarea from "../components/planificacion/AsistenteTarea";
 import CalendarioPlanificacion from "../components/planificacion/CalendarioPlanificacion";
 import DetalleTarea from "../components/planificacion/DetalleTarea";
+import ReglasAlertaPanel from "../components/planificacion/ReglasAlertaPanel";
 import { AlertasCampoPanel, ResumenPlanificacion } from "../components/planificacion/PanelesPlanificacion";
 
 import { EVENTO_ALERTAS_ACTUALIZADAS, atenderAlerta, obtenerAlertas, obtenerAlertasPendientes } from "../services/alertasService";
@@ -145,7 +146,10 @@ export default function Planificacion() {
         </div>
 
         <div className="plan-layout">
-          <AlertasCampoPanel alertas={alertas} activos={activos} onGenerarTarea={generarDesdeAlerta} />
+          <div className="plan-columna">
+            <AlertasCampoPanel alertas={alertas} activos={activos} onGenerarTarea={generarDesdeAlerta} />
+            <ReglasAlertaPanel />
+          </div>
           <CalendarioPlanificacion
             tareas={visibles}
             vista={vista}
