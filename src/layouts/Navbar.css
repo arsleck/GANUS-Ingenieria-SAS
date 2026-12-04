@@ -1203,3 +1203,30 @@ body.dark-mode .navbarResultadoActivo:hover {
   .selectorFinca { max-width: 140px; }
   .selectorFinca select { max-width: 100px; }
 }
+
+/* En celular el selector de finca se reduce a un botón con el
+   ícono, del mismo tamaño que los demás: el logo no se monta. Al
+   tocarlo se abre la lista nativa de fincas. */
+@media (max-width: 560px) {
+  .navbarLogo { flex: 1 1 auto; overflow: hidden; }
+
+  .selectorFinca {
+    position: relative;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    max-width: none;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .selectorFinca span { display: none; }
+
+  .selectorFinca select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    opacity: 0;
+  }
+}
