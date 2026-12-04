@@ -18,6 +18,7 @@ import DynamicFormCapture from "./pages/DynamicFormCapture";
 import FieldEngineTemplates from "./pages/FieldEngineTemplates";
 import Make from "./pages/Make";
 import Planificacion from "./pages/Planificacion";
+import SeguimientoOperativo from "./pages/SeguimientoOperativo";
 import Operacion from "./pages/Operacion";
 import Operativo from "./pages/Operativo";
 import Track from "./pages/Track";
@@ -70,6 +71,7 @@ export default function App() {
         <Route path="/field-engine/capture/:templateId" element={protectedRoute(<DynamicFormCapture />, "Formularios")} />
         <Route path="/field-engine/:templateId" element={protectedRoute(<FieldEngine />, "Formularios")} />
         <Route path="/planificacion" element={protectedRoute(<Planificacion />, "Planificación")} />
+        <Route path="/seguimiento" element={protectedRoute(<SeguimientoOperativo />, "Seguimiento Operativo")} />
         <Route path="/make" element={protectedRoute(<Make />, "Planificación")} />
         <Route path="/operacion" element={protectedRoute(<Operacion />, "Operativo")} />
         <Route path="/operativo" element={protectedRoute(<Operativo />, "Operativo")} />
