@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import Sidebar from "../layouts/Sidebar";
 import Navbar from "../layouts/Navbar";
@@ -18,8 +19,7 @@ import { useAlertas } from "../hooks/useAlertas";
 import {
   obtenerActivos,
 } from "../services/activosService";
-import { crearTareaDesdeAlerta, registrarObservacionAlerta } from "../services/alertActionService";
-import { getPlanningResources } from "../services/resourcePlanningService";
+import { registrarObservacionAlerta } from "../services/alertActionService";
 
 import "../styles/alertas.css";
 
@@ -31,17 +31,10 @@ export default function Alertas() {
 } = useAlertas();
 
   const [activos] = useState(() => obtenerActivos());
-  const [recursos] = useState(() => getPlanningResources());
+  const navigate = useNavigate();
 
-const crearTarea = (alerta) => {
-  try {
-    const recurso = recursos.find((item) => String(item.id) === String(alerta.responsableId)) || recursos[0];
-    crearTareaDesdeAlerta(alerta, recurso);
-    setAlertaSeleccionada(null);
-  } catch (error) {
-    window.alert(error.message);
-  }
-};
+// Las alertas se gestionan como tareas en Planificación.
+const crearTarea = (alerta) => navigate(`/planificacion?alerta=${alerta.id}`);
 
 const guardarObservacion = (alerta, observacion) => {
   try {

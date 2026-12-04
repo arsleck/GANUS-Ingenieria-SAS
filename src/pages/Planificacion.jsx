@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 
 import Sidebar from "../layouts/Sidebar";
@@ -9,7 +10,7 @@ import CalendarioSemanal from "../components/planificacion/CalendarioSemanal";
 import DetalleTarea from "../components/planificacion/DetalleTarea";
 import { AlertasCampoPanel, ResumenPlanificacion } from "../components/planificacion/PanelesPlanificacion";
 
-import { EVENTO_ALERTAS_ACTUALIZADAS, atenderAlerta, obtenerAlertasPendientes } from "../services/alertasService";
+import { EVENTO_ALERTAS_ACTUALIZADAS, atenderAlerta, obtenerAlertas, obtenerAlertasPendientes } from "../services/alertasService";
 import { obtenerActivos } from "../services/activosService";
 import { EVENTO_CONTEXTO, obtenerFincaContexto } from "../services/contextoService";
 import {
@@ -26,6 +27,18 @@ import "../styles/planificacion.css";
 
 const PRIORIDAD_ALERTA = { Crítica: "Crítica", Alta: "Alta", Media: "Media", Baja: "Baja" };
 
+/** Tarea unitaria prellenada a partir de una alerta de campo. */
+const asistenteDesdeAlerta = (alerta, finca) => ({
+  inicial: tareaNueva(finca, {
+    tipo: "Unitaria",
+    nombre: `Atender: ${alerta.titulo}`,
+    activoId: alerta.activoId ?? "",
+    prioridad: PRIORIDAD_ALERTA[alerta.prioridad] ?? "Alta",
+    descripcion: alerta.descripcion ?? "",
+    origenAlertaId: alerta.id,
+  }),
+});
+
 /**
  * Planificación operativa: centro de generación de tareas
  * unitarias y masivas, su calendario y la gestión de alertas.
@@ -35,7 +48,12 @@ export default function Planificacion() {
   const [finca, setFinca] = useState(() => obtenerFincaContexto());
   const [semana, setSemana] = useState(() => inicioDeSemana());
   const [filtros, setFiltros] = useState({ recursoId: "", estado: "" });
-  const [asistente, setAsistente] = useState(null);
+  const [parametros, setParametros] = useSearchParams();
+  // Desde el módulo de Alertas se llega con ?alerta=<id> para crear su tarea.
+  const [asistente, setAsistente] = useState(() => {
+    const alerta = obtenerAlertas().find((item) => String(item.id) === parametros.get("alerta"));
+    return alerta ? asistenteDesdeAlerta(alerta, obtenerFincaContexto()) : null;
+  });
   const [seleccionada, setSeleccionada] = useState(null);
 
   useEffect(() => {
@@ -63,16 +81,12 @@ export default function Planificacion() {
     (!filtros.recursoId || tarea.recursoId === filtros.recursoId)
     && (!filtros.estado || (filtros.estado === "Vencida" ? tarea.vencida : tarea.estado === filtros.estado)));
 
-  const generarDesdeAlerta = (alerta) => setAsistente({
-    inicial: tareaNueva(finca, {
-      tipo: "Unitaria",
-      nombre: `Atender: ${alerta.titulo}`,
-      activoId: alerta.activoId ?? "",
-      prioridad: PRIORIDAD_ALERTA[alerta.prioridad] ?? "Alta",
-      descripcion: alerta.descripcion ?? "",
-      origenAlertaId: alerta.id,
-    }),
-  });
+  const generarDesdeAlerta = (alerta) => setAsistente(asistenteDesdeAlerta(alerta, finca));
+
+  const cerrarAsistente = () => {
+    setAsistente(null);
+    if (parametros.has("alerta")) setParametros({}, { replace: true });
+  };
 
   const paraEditar = (tarea) => {
     const base = tareaNueva(finca);
@@ -82,7 +96,7 @@ export default function Planificacion() {
 
   const alGuardar = (tarea) => {
     if (tarea.origenAlertaId) atenderAlerta(tarea.origenAlertaId);
-    setAsistente(null);
+    cerrarAsistente();
     setVersion((v) => v + 1);
   };
 
@@ -153,7 +167,7 @@ export default function Planificacion() {
       </main>
 
       {asistente && (
-        <AsistenteTarea inicial={asistente.inicial} tareaId={asistente.tareaId} onClose={() => setAsistente(null)} onGuardada={alGuardar} />
+        <AsistenteTarea inicial={asistente.inicial} tareaId={asistente.tareaId} onClose={cerrarAsistente} onGuardada={alGuardar} />
       )}
       {seleccionada && (
         <DetalleTarea
