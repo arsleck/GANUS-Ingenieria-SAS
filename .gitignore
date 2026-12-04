@@ -26,3 +26,4 @@ dist-ssr
 # Variables de entorno del servidor (credenciales de la base de datos)
 server/.env
 .env
+server/.datos
