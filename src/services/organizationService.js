@@ -460,7 +460,12 @@ export function obtenerRoles() {
 
     const organizacion = obtenerOrganizacion();
 
-    return organizacion.roles.map((rol) => ({
+    // OR-04: los roles internos de GANUS solo los ve el Superusuario.
+    const sesion = JSON.parse(localStorage.getItem("ganus_session") || "null");
+    const verInternos = sesion?.rol === "Superusuario";
+    const internos = new Set(rolesCatalogo.filter((rol) => rol.interno).map((rol) => String(rol.id)));
+
+    return organizacion.roles.filter((rol) => verInternos || !internos.has(String(rol.id))).map((rol) => ({
 
         id: rol.id,
 
@@ -1182,7 +1187,7 @@ export function obtenerResumenOrganizacion() {
 
         usuarios: organizacion.users.length,
 
-        roles: organizacion.roles.length,
+        roles: obtenerRoles().length,
 
     };
 
