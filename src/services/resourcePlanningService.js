@@ -125,7 +125,8 @@ export const getResourceLoad = (resourceId, date) => {
     .sort((a, b) => parseMinutes(a.start) - parseMinutes(b.start));
   const conflicts = [];
   timedItems.forEach((current, index) => {
-    const currentStart = parseMinutes(current.start);
+    // La lista está ordenada por inicio: solo hay cruce si el
+    // siguiente empieza antes de que termine el actual.
     const currentEnd = parseMinutes(current.end || current.start) + (current.end ? 0 : 60);
     timedItems.slice(index + 1).forEach((next) => {
       const nextStart = parseMinutes(next.start);

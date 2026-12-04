@@ -19,7 +19,6 @@ const VALUE_VALIDATIONS = [
 
 export default function FieldValidationPanel({
   selectedField,
-  catalogs,
   onFieldChange,
 }) {
   if (!selectedField) {
