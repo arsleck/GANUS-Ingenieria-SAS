@@ -1,22 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { obtenerDatosOrganizacion } from "../../services/organizationService";
+import { departamentos, municipiosDe } from "../../data/territorio";
+import { industrias, sectoresDe, negociosDe } from "../../data/clasificacionNegocio";
 import "./FormularioGrupo.css";
 
-const TERRITORIAL = {
-  Cundinamarca: ["Soacha", "Silvania", "Sibaté", "Fusagasugá", "Facatativá", "Madrid"],
-  Boyacá: ["Tunja", "Duitama", "Sogamoso", "Chiquinquirá"],
-  Meta: ["Villavicencio", "Acacías", "Restrepo", "Puerto López"],
-  Antioquia: ["Medellín", "Rionegro", "Apartadó", "Bello"],
-};
-
-const BUSINESS = {
-  Agropecuario: {
-    Producción: ["Ganadería bovina", "Ganadería de carne", "Ganadería de leche", "Mixto"],
-    Servicios: ["Asistencia técnica", "Servicios agropecuarios"],
-  },
-  Manufactura: { Producción: ["Procesamiento de alimentos", "Transformación"], Servicios: ["Mantenimiento industrial"] },
-  Servicios: { Operaciones: ["Servicios generales", "Logística"], Consultoría: ["Consultoría especializada"] },
-};
 
 export default function FormularioFinca({ finca = null, onGuardar, onCancelar }) {
   const [formulario, setFormulario] = useState({
@@ -35,10 +22,14 @@ export default function FormularioFinca({ finca = null, onGuardar, onCancelar })
     });
   }, [finca]);
 
-  const municipios = TERRITORIAL[formulario.departamento] ?? [];
-  const industrias = Object.keys(BUSINESS);
-  const sectores = formulario.industria ? Object.keys(BUSINESS[formulario.industria] ?? {}) : [];
-  const negocios = formulario.industria && formulario.sector ? (BUSINESS[formulario.industria]?.[formulario.sector] ?? []) : [];
+  // Las opciones guardadas que no estén en el catálogo se conservan
+  // para no perder datos al editar fincas existentes.
+  const conValorActual = (opciones, valor) => (valor && !opciones.includes(valor) ? [valor, ...opciones] : opciones);
+  const listaDepartamentos = conValorActual(departamentos, formulario.departamento);
+  const municipios = conValorActual(municipiosDe(formulario.departamento), formulario.municipio);
+  const listaIndustrias = conValorActual(industrias, formulario.industria);
+  const sectores = formulario.industria ? conValorActual(sectoresDe(formulario.industria), formulario.sector) : [];
+  const negocios = formulario.sector ? conValorActual(negociosDe(formulario.industria, formulario.sector), formulario.negocio) : [];
   const grupoLabel = formulario.grupoEmpresarial || "Finca independiente";
 
   const handleChange = (event) => {
@@ -80,7 +71,7 @@ export default function FormularioFinca({ finca = null, onGuardar, onCancelar })
           <div className="campo"><label>Departamento</label>
             <select name="departamento" value={formulario.departamento} onChange={handleChange} required>
               <option value="">Seleccione departamento</option>
-              {Object.keys(TERRITORIAL).map((dep) => <option key={dep}>{dep}</option>)}
+              {listaDepartamentos.map((dep) => <option key={dep}>{dep}</option>)}
             </select>
           </div>
           <div className="campo"><label>Municipio</label>
@@ -100,7 +91,7 @@ export default function FormularioFinca({ finca = null, onGuardar, onCancelar })
 
         <div className="form-section-intro compact"><span className="form-section-kicker">Perfil de negocio</span><p>Industria, sector y negocio se seleccionan mediante relaciones controladas.</p></div>
         <div className="form-grid-2">
-          <div className="campo"><label>Industria</label><select name="industria" value={formulario.industria} onChange={handleChange}><option value="">Seleccione industria</option>{industrias.map((item) => <option key={item}>{item}</option>)}</select></div>
+          <div className="campo"><label>Industria</label><select name="industria" value={formulario.industria} onChange={handleChange}><option value="">Seleccione industria</option>{listaIndustrias.map((item) => <option key={item}>{item}</option>)}</select></div>
           <div className="campo"><label>Sector</label><select name="sector" value={formulario.sector} onChange={handleChange} disabled={!formulario.industria}><option value="">Seleccione sector</option>{sectores.map((item) => <option key={item}>{item}</option>)}</select></div>
         </div>
         <div className="campo"><label>Negocio</label><select name="negocio" value={formulario.negocio} onChange={handleChange} disabled={!formulario.sector}><option value="">Seleccione negocio</option>{negocios.map((item) => <option key={item}>{item}</option>)}</select></div>

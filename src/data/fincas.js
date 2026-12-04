@@ -25,6 +25,12 @@ const fincasIniciales = [
 
         departamento: "Cundinamarca",
 
+        industria: "Agropecuario",
+
+        sector: "Pecuario",
+
+        negocio: "Doble propósito",
+
         estado: "Activo"
     },
 
@@ -39,6 +45,12 @@ const fincasIniciales = [
 
         departamento: "Cundinamarca",
 
+        industria: "Agropecuario",
+
+        sector: "Pecuario",
+
+        negocio: "Ganadería de leche",
+
         estado: "Activo"
     },
 
@@ -52,6 +64,12 @@ const fincasIniciales = [
         municipio: "Facatativá",
 
         departamento: "Cundinamarca",
+
+        industria: "Agropecuario",
+
+        sector: "Pecuario",
+
+        negocio: "Ceba",
 
         estado: "Activo"
     }

@@ -37,6 +37,8 @@ import {
     desactivarFinca as desactivarFincaService,
 } from "../../services/organizationService";
 
+import { describirClasificacion } from "../../data/clasificacionNegocio";
+
 import "./GrupoEmpresarialCard.css";
 
     export default function FincasCard() {
@@ -339,9 +341,8 @@ const fincasFiltradas = fincas.filter((finca) => {
     "Código",
     "Nombre",
     "Grupo Empresarial",
-    "Municipio",
-    "Sector",
-    "Industria",
+    "Ubicación",
+    "Industria › Sector › Negocio",
     "Estado",
     "Acciones"
 ]}
@@ -350,9 +351,8 @@ const fincasFiltradas = fincas.filter((finca) => {
         codigo: finca.codigo || "-",
         nombre: finca.nombre,
         grupoEmpresarial: finca.grupoEmpresarial || "Independiente",
-        municipio: finca.municipio,
-        sector: finca.sector || "-",
-        industria: finca.industria || "-",
+        ubicacion: [finca.municipio, finca.departamento].filter(Boolean).join(", ") || "-",
+        clasificacion: describirClasificacion(finca) || "-",
         estado: finca.estado,
         acciones: (
             <ActionButtons
