@@ -24,3 +24,8 @@
 @keyframes servidor-girar { to { transform: rotate(360deg); } }
 html[data-ganus-theme="oscuro"] .servidor-sync__campo { color: inherit; }
 html[data-ganus-theme="oscuro"] .servidor-sync__campo input { background: transparent; color: inherit; }
+@media (max-width: 560px) {
+  .servidor-sync__cuerpo { padding: 18px; }
+  .servidor-sync__acciones { flex-direction: column-reverse; }
+  .servidor-sync__boton { justify-content: center; width: 100%; }
+}

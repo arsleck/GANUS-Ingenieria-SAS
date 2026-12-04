@@ -109,7 +109,7 @@ export default function ServidorSincronizacion() {
 
         <label className="servidor-sync__campo">
           Dirección del servidor
-          <input value={formulario.url} onChange={cambiar("url")} placeholder="https://ganus.vercel.app" inputMode="url" autoComplete="off" />
+          <input value={formulario.url} onChange={cambiar("url")} placeholder="Ej.: http://192.168.1.7:3001" inputMode="url" autoComplete="off" />
           <small>La URL donde está publicada la API de GANUS. Déjela vacía para trabajar sin servidor.</small>
         </label>
         <label className="servidor-sync__campo">
