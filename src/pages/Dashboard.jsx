@@ -10,7 +10,6 @@ import {
   Activity,
   AlertTriangle,
   CalendarCheck,
-  Milk,
   Weight,
   HeartPulse,
   TrendingDown,
@@ -144,31 +143,31 @@ const [knowledgeDashboard, setKnowledgeDashboard] = useState(
 
   const indicadores = [
   {
-    titulo: "Producción de leche",
-    valor: indicadoresDashboard.produccion.toLocaleString("es-CO"),
-    unidad: "L",
-    variacion: "+15% vs mes anterior",
-    icono: Milk,
+    titulo: "Capturas en campo",
+    valor: indicadoresDashboard.capturas.toLocaleString("es-CO"),
+    unidad: "",
+    variacion: "Formularios registrados en los últimos 30 días",
+    icono: ClipboardCheck,
   },
   {
     titulo: "Peso promedio",
     valor: indicadoresDashboard.peso.toLocaleString("es-CO"),
     unidad: "Kg",
-    variacion: "+9% vs mes anterior",
+    variacion: `Promedio de ${indicadoresDashboard.pesados} animales con peso registrado`,
     icono: Weight,
   },
   {
     titulo: "Tasa de preñez",
     valor: `${indicadoresDashboard.prenez}%`,
     unidad: "",
-    variacion: "+6% vs mes anterior",
+    variacion: `${indicadoresDashboard.gestantes} gestantes de ${indicadoresDashboard.hembras} hembras`,
     icono: HeartPulse,
   },
   {
     titulo: "Mortalidad",
     valor: `${indicadoresDashboard.mortalidad.toFixed(1).replace(".", ",")}%`,
     unidad: "",
-    variacion: "-0,5% vs mes anterior",
+    variacion: `${indicadoresDashboard.muertes} bajas por mortalidad de ${indicadoresDashboard.animales} animales`,
     icono: TrendingDown,
   },
 ];
@@ -570,25 +569,25 @@ const [knowledgeDashboard, setKnowledgeDashboard] = useState(
                 <StatCard
                   title="Activos Totales"
                   value={resumen.activos}
-                  subtitle="+12% vs mes anterior"
+                  subtitle={`${resumen.animales} animales${resumen.finca ? ` · ${resumen.finca}` : ""}`}
                 />
 
                 <StatCard
-                  title="Actividades Hoy"
-                  value={resumen.actividadesHoy}
-                  subtitle="+6% vs ayer"
+                  title="Cumplimiento de actividades"
+                  value={`${resumen.cumplimiento}%`}
+                  subtitle={`${resumen.completadas} de ${resumen.tareas} tareas ejecutadas`}
                 />
 
                 <StatCard
-                  title="Alertas Activas"
-                  value={resumen.alertasActivas}
-                  subtitle="1 crítica · 2 medias"
+                  title="Actividades vencidas"
+                  value={resumen.vencidas}
+                  subtitle={`${resumen.tareasPendientes} tareas pendientes o en curso`}
                 />
 
                 <StatCard
-                  title="Tareas Pendientes"
-                  value={resumen.tareasPendientes}
-                  subtitle="3 hoy · 3 próximas"
+                  title="Actividades críticas"
+                  value={resumen.criticas}
+                  subtitle={`${resumen.alertasActivas} alertas de campo pendientes`}
                 />
               </div>
             </section>

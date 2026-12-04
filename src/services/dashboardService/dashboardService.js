@@ -12,10 +12,12 @@ import { obtenerResumenOrganizacion } from "../organizationService";
 import { obtenerActivos } from "../activosService";
 import { obtenerAlertas } from "../alertasService";
 import { obtenerActividades } from "../actividadesService/actividadesService";
-import { obtenerKnowledgeEngine } from "../knowledgeEngineService";
 import { obtenerResumenAdvisory } from "../knowledgeEngineService";
 import { obtenerIndicadoresMotor } from "../knowledgeEngineService";
-import { obtenerTareas } from "../tareasService";
+import { obtenerTareasPlanificadas } from "../planificacionService";
+import { indicadoresSeguimiento, tareasEnSeguimiento } from "../seguimientoService";
+import { obtenerFincaContexto } from "../contextoService";
+import { getFieldEngineResponses } from "../fieldEngineResponseService";
 
 /**
  * ==========================================================
@@ -23,49 +25,31 @@ import { obtenerTareas } from "../tareasService";
  * ==========================================================
  */
 export function obtenerResumenDashboard() {
-
     const organizacion = obtenerResumenOrganizacion();
-
-    const activos = obtenerActivos();
-
+    const finca = obtenerFincaContexto();
+    const activos = obtenerActivos().filter((activo) => activo.estado !== "Inactivo" && (!finca || activo.finca === finca));
     const alertas = obtenerAlertas();
-
     const actividades = obtenerActividades();
-
-    const tareas = obtenerTareas();
+    const tareas = tareasEnSeguimiento(obtenerTareasPlanificadas()).filter((tarea) => !finca || tarea.finca === finca);
+    const operacion = indicadoresSeguimiento(tareas);
 
     return {
-
         grupos: organizacion.grupos,
-
         fincas: organizacion.fincas,
-
         usuarios: organizacion.usuarios,
-
         roles: organizacion.roles,
-
+        finca,
         activos: activos.length,
-
+        animales: activos.filter((activo) => activo.dominio === "Biológico").length,
         actividadesHoy: actividades.length,
-
-        alertasActivas: alertas.filter(
-
-    alerta =>
-
-        !alerta.archivada
-
-).length,
-
-        tareasPendientes: tareas.filter(
-
-    tarea =>
-
-        tarea.estado !== "Completada"
-
-).length,
-
+        alertasActivas: alertas.filter((alerta) => !alerta.archivada && alerta.estado === "Pendiente").length,
+        tareas: operacion.total,
+        tareasPendientes: operacion.pendientes + operacion.enCurso,
+        cumplimiento: operacion.cumplimiento,
+        completadas: operacion.completadas,
+        vencidas: operacion.vencidas,
+        criticas: operacion.criticas,
     };
-
 }
 
 /**
@@ -113,35 +97,27 @@ export function obtenerAlertasRecientesDashboard() {
  */
 
 export function obtenerIndicadoresDashboard() {
-
-    const knowledge = obtenerKnowledgeEngine();
-
-    const eventos = knowledge.eventos || [];
-
-    const riesgos = knowledge.riesgos || [];
+    const finca = obtenerFincaContexto();
+    const animales = obtenerActivos().filter((activo) => activo.dominio === "Biológico" && (!finca || activo.finca === finca));
+    const vigentes = animales.filter((activo) => activo.estado !== "Inactivo");
+    const conPeso = vigentes.filter((activo) => Number(activo.peso) > 0);
+    const hembras = vigentes.filter((activo) => activo.sexo === "Hembra" && activo.estadoReproductivo);
+    const gestantes = hembras.filter((activo) => ["Gestante", "Preñada"].includes(activo.estadoReproductivo));
+    const muertes = animales.filter((activo) => activo.estado === "Inactivo" && /muert|mortal/i.test(activo.motivoBaja ?? ""));
+    const hace30 = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    const capturas = getFieldEngineResponses().filter((respuesta) => new Date(respuesta.createdAt).getTime() >= hace30);
 
     return {
-
-        produccion:
-            2450 + eventos.length * 8,
-
-        peso:
-            412 + eventos.length,
-
-        prenez:
-            Math.min(
-                68 + eventos.length,
-                100
-            ),
-
-        mortalidad:
-            Math.max(
-                1.2 - riesgos.length * 0.05,
-                0.3
-            ),
-
+        capturas: capturas.length,
+        peso: conPeso.length ? Math.round(conPeso.reduce((suma, activo) => suma + Number(activo.peso), 0) / conPeso.length) : 0,
+        pesados: conPeso.length,
+        prenez: hembras.length ? Math.round((gestantes.length / hembras.length) * 100) : 0,
+        gestantes: gestantes.length,
+        hembras: hembras.length,
+        mortalidad: animales.length ? (muertes.length / animales.length) * 100 : 0,
+        muertes: muertes.length,
+        animales: animales.length,
     };
-
 }
 
 /**
