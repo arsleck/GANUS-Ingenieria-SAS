@@ -13,6 +13,7 @@ import ActividadesActivo from "../components/inventario/ActividadesActivo";
 import FormulariosDinamicosActivo from "../components/inventario/FormulariosDinamicosActivo";
 import TaxonomiaModal from "../components/inventario/TaxonomiaModal";
 import FichaActivo from "../components/inventario/FichaActivo";
+import { obtenerFincaContexto, EVENTO_CONTEXTO } from "../services/contextoService";
 
 
 import {
@@ -61,6 +62,15 @@ export default function Inventario() {
   const [searchParams] = useSearchParams();
 
   const [mostrarTaxonomia, setMostrarTaxonomia] = useState(false);
+
+  // IN-05: el inventario se consulta en la finca de trabajo del usuario.
+  const [fincaContexto, setFincaContexto] = useState(() => obtenerFincaContexto());
+
+  useEffect(() => {
+    const actualizar = () => setFincaContexto(obtenerFincaContexto());
+    window.addEventListener(EVENTO_CONTEXTO, actualizar);
+    return () => window.removeEventListener(EVENTO_CONTEXTO, actualizar);
+  }, []);
 
   const [activoADesactivar, setActivoADesactivar] =
   useState(null);
@@ -172,6 +182,8 @@ useEffect(() => {
           .includes(termino);
 
 
+      const coincideFinca = !fincaContexto || activo.finca === fincaContexto;
+
       const coincideDominio =
 
         dominio === "Todos"
@@ -192,6 +204,10 @@ useEffect(() => {
 
       return (
 
+        coincideFinca
+
+        &&
+
         coincideBusqueda
 
         &&
@@ -211,6 +227,7 @@ useEffect(() => {
     busqueda,
     dominio,
     estado,
+    fincaContexto,
   ]);
 
 

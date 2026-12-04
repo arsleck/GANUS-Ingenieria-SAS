@@ -18,6 +18,7 @@ import { useAlertas } from "../hooks/useAlertas";
 import { buscarActivos } from "../services/activosService";
 import useAuth from "../hooks/useAuth";
 
+import SelectorFinca from "../components/common/SelectorFinca";
 import "./Navbar.css";
 
 
@@ -395,6 +396,8 @@ const abrirActivoBusqueda = (activo) => {
 
 
       <div className="navbarDerecha">
+
+        <SelectorFinca />
 
 
         <button

@@ -1165,3 +1165,41 @@ body.dark-mode .navbarBusquedaVacia {
 body.dark-mode .navbarResultadoActivo:hover {
   background: rgba(126, 201, 31, 0.1);
 }
+/* Finca de trabajo del usuario (IN-05) */
+.selectorFinca {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.selectorFinca span,
+.selectorFinca select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectorFinca select {
+  max-width: 170px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.selectorFinca select option {
+  color: #10233f;
+}
+
+@media (max-width: 720px) {
+  .selectorFinca { max-width: 140px; }
+  .selectorFinca select { max-width: 100px; }
+}

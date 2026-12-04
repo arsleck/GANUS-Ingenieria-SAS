@@ -3,9 +3,8 @@ import { useState } from "react";
 import { X, Save, Boxes, Paperclip, Plus, Trash2 } from "lucide-react";
 
 import { crearActivo, actualizarActivo, obtenerActivos, calcularEdad, TIPOS_IDENTIFICADOR } from "../../services/activosService";
-import { obtenerFincas } from "../../services/organizationService";
-import { obtenerUsuarioSesion } from "../../services/sessionManager";
-import { obtenerLotesPorFinca } from "../../services/loteService";
+import { obtenerFincaContexto } from "../../services/contextoService";
+import { obtenerLotesPorFinca, rutaSegmento } from "../../services/loteService";
 import { obtenerTaxonomia } from "../../services/taxonomiaService";
 
 
@@ -56,6 +55,8 @@ const formularioInicial = {
 
   ubicacion: "",
 
+  ubicacionId: "",
+
   estado: "Activo",
 
 };
@@ -99,16 +100,17 @@ export default function FormularioActivo({
 
 const [error, setError] = useState("");
   const [documentos, setDocumentos] = useState(() => activo?.documentos ?? []);
-  const fincas = obtenerFincas();
-  const session = obtenerUsuarioSesion();
-  const fincaSesion = session?.finca || fincas.find((finca) => finca.estado === "Activo")?.nombre || "";
+  // IN-05: la finca viene del contexto del usuario; al editar se
+  // conserva la finca original del activo.
+  const fincaSesion = esEdicion ? (activo.finca || obtenerFincaContexto()) : obtenerFincaContexto();
   // Taxonomía parametrizable: Dominio → Categoría → Tipo → Subtipo (IN-02)
   const taxonomia = obtenerTaxonomia();
   const listaDominios = Object.keys(taxonomia);
   const listaCategorias = Object.keys(taxonomia[formulario.dominio] || {});
   const listaTipos = Object.keys(taxonomia[formulario.dominio]?.[formulario.categoria] || {});
   const listaSubtipos = taxonomia[formulario.dominio]?.[formulario.categoria]?.[formulario.tipo] || [];
-  const lotes = obtenerLotesPorFinca(formulario.finca);
+  // La ubicación se elige de la segmentación física de la finca.
+  const segmentos = obtenerLotesPorFinca(fincaSesion).filter((lote) => lote.estado === "Activo" || lote.id === formulario.ubicacionId);
   const esBiologico = formulario.dominio === "Biológico" && formulario.categoria === "Animal";
 
   // Candidatos a padre y madre: animales activos de la misma especie (IN-03)
@@ -163,7 +165,6 @@ const [error, setError] = useState("");
       const next = { ...estadoActual, [name]: value };
       if (name === "categoria") { next.tipo = ""; next.subtipo = ""; }
       if (name === "tipo") next.subtipo = "";
-      if (name === "finca") next.ubicacion = "";
       return next;
     });
 
@@ -172,7 +173,7 @@ const [error, setError] = useState("");
 
   const guardar = (event) => {
     event.preventDefault();
-    const fincaFinal = formulario.finca || fincaSesion;
+    const fincaFinal = fincaSesion;
 
     if (!formulario.nombre.trim() || !formulario.dominio || !formulario.categoria || !formulario.tipo || !formulario.identificador.trim()) {
       setError("Complete los campos obligatorios del activo.");
@@ -180,11 +181,19 @@ const [error, setError] = useState("");
     }
 
     if (!fincaFinal) {
-      setError("El usuario debe tener una finca asociada para crear el activo.");
+      setError("Seleccione una finca de trabajo en la barra superior para registrar el activo.");
       return;
     }
 
-    const payload = { ...formulario, finca: fincaFinal, documentos };
+    // Sin segmento específico, la ubicación es la finca.
+    const segmento = segmentos.find((lote) => lote.id === formulario.ubicacionId);
+    const payload = {
+      ...formulario,
+      finca: fincaFinal,
+      ubicacionId: segmento?.id ?? "",
+      ubicacion: segmento ? rutaSegmento(segmento) : fincaFinal,
+      documentos,
+    };
     try {
       if (esEdicion) {
         actualizarActivo(activo.id, payload);
@@ -538,7 +547,7 @@ const [error, setError] = useState("");
                 <input
                   type="text"
                   name="finca"
-                  value={formulario.finca || fincaSesion}
+                  value={fincaSesion}
                   readOnly
                   aria-readonly="true"
                   placeholder="Finca asociada al usuario"
@@ -551,9 +560,9 @@ const [error, setError] = useState("");
 
                 Ubicación
 
-                <select name="ubicacion" value={formulario.ubicacion} onChange={manejarCambio}>
-                  <option value="">Finca (ubicación por defecto)</option>
-                  {lotes.map((lote) => <option key={lote.id} value={lote.nombre}>{lote.nombre}</option>)}
+                <select name="ubicacionId" value={formulario.ubicacionId ?? ""} onChange={manejarCambio}>
+                  <option value="">{fincaSesion || "Finca"} (sin segmento específico)</option>
+                  {segmentos.map((lote) => <option key={lote.id} value={lote.id}>{lote.tipo} · {rutaSegmento(lote)}</option>)}
                 </select>
 
               </label>
