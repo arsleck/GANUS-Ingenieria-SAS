@@ -135,7 +135,7 @@
   display: grid;
   grid-template-columns: minmax(300px, 1fr) 220px 220px;
   gap: 14px;
-  align-items: center;
+  align-items: end;
   margin-bottom: 22px;
 }
 
@@ -1997,3 +1997,17 @@
 .carga-ok { color: #3f6b12; }
 .carga-error { color: #c0392b; }
 .carga-masiva__omitidos { margin: 0; padding-left: 18px; color: #c0392b; font-size: 13px; }
+
+/* Título de cada filtro (Por dominio, Por estado) */
+.inventarioFiltro {
+  display: grid;
+  gap: 6px;
+}
+
+.inventarioFiltro > span {
+  color: #5b6b7f;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}

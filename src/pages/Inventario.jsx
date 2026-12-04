@@ -499,6 +499,10 @@ const cancelarDesactivacion = () => {
             </div>
 
 
+            <label className="inventarioFiltro">
+
+            <span>Por dominio</span>
+
             <select
               value={dominio}
               onChange={(event) =>
@@ -523,6 +527,12 @@ const cancelarDesactivacion = () => {
 
             </select>
 
+            </label>
+
+
+            <label className="inventarioFiltro">
+
+            <span>Por estado</span>
 
             <select
               value={estado}
@@ -550,6 +560,8 @@ const cancelarDesactivacion = () => {
               </option>
 
             </select>
+
+            </label>
 
 
           </div>
