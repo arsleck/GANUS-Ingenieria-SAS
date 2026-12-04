@@ -37,12 +37,15 @@ const nextCode = (lots) => {
   return `SEG-${String((numbers.length ? Math.max(...numbers) : 0) + 1).padStart(4, "0")}`;
 };
 
+// Potreros y corral de Finca El Paraíso tomados del dataset de pruebas.
 const initialLots = [
-  { id: "SEG-0001", finca: "Finca El Paraíso", nombre: "Lote Norte", tipo: "Lote", estado: "Activo", capacidad: 40, notas: "Área principal de pastoreo." },
-  { id: "SEG-0002", finca: "Finca El Paraíso", nombre: "Potrero 1", tipo: "Potrero", padreId: "SEG-0001", estado: "Activo", capacidad: 20, notas: "" },
-  { id: "SEG-0003", finca: "Finca El Paraíso", nombre: "Corral de manejo", tipo: "Corral", estado: "Activo", capacidad: 30, notas: "Con acceso a zona de pesaje." },
-  { id: "SEG-0004", finca: "Finca Santa María", nombre: "Potrero A", tipo: "Potrero", estado: "Activo", capacidad: 25, notas: "" },
-  { id: "SEG-0005", finca: "Finca La Esperanza", nombre: "Lote Ceba", tipo: "Lote", estado: "Activo", capacidad: 60, notas: "" },
+  { id: "SEG-0001", finca: "Finca El Paraíso", nombre: "Potrero Norte", tipo: "Potrero", estado: "Activo", capacidad: 20, notas: "Hato bovino." },
+  { id: "SEG-0002", finca: "Finca El Paraíso", nombre: "Potrero Sur", tipo: "Potrero", estado: "Activo", capacidad: 20, notas: "Hato bufalino." },
+  { id: "SEG-0003", finca: "Finca El Paraíso", nombre: "Potrero Maternidad", tipo: "Potrero", estado: "Activo", capacidad: 10, notas: "Hembras próximas a parto." },
+  { id: "SEG-0004", finca: "Finca El Paraíso", nombre: "Corral Principal", tipo: "Corral", estado: "Activo", capacidad: 30, notas: "Con acceso a zona de pesaje." },
+  { id: "SEG-0005", finca: "Finca Santa María", nombre: "Lote Norte", tipo: "Lote", estado: "Activo", capacidad: 40, notas: "" },
+  { id: "SEG-0006", finca: "Finca Santa María", nombre: "Potrero 1", tipo: "Potrero", padreId: "SEG-0005", estado: "Activo", capacidad: 20, notas: "" },
+  { id: "SEG-0007", finca: "Finca La Esperanza", nombre: "Lote Ceba", tipo: "Lote", estado: "Activo", capacidad: 60, notas: "" },
 ];
 
 const findFarm = (farmName) =>
