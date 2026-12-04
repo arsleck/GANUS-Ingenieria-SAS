@@ -12,6 +12,7 @@ import RelacionesActivo from "../components/inventario/RelacionesActivo";
 import ActividadesActivo from "../components/inventario/ActividadesActivo";
 import FormulariosDinamicosActivo from "../components/inventario/FormulariosDinamicosActivo";
 import TaxonomiaModal from "../components/inventario/TaxonomiaModal";
+import FichaActivo from "../components/inventario/FichaActivo";
 
 
 import {
@@ -973,6 +974,12 @@ const cancelarDesactivacion = () => {
                
 
                 </div>
+
+                <FichaActivo
+                  activo={activoSeleccionado}
+                  activos={activos}
+                  onSeleccionar={(item) => setActivoSeleccionado(item)}
+                />
 
                 <RelacionesActivo
   activo={activoSeleccionado}

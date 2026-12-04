@@ -1958,3 +1958,19 @@
 .taxonomia-categoria ul { margin: 6px 0 0; padding-left: 18px; }
 .taxonomia-categoria li span { font-weight: 600; margin-right: 6px; }
 .taxonomia-categoria li em { font-style: normal; color: #5b6b7f; }
+
+/* Ficha complementaria del activo (IN-03, IN-04, IN-06) */
+.ficha-activo { display: grid; gap: 16px; margin: 18px 0; }
+.ficha-activo section { padding: 16px; border: 1px solid #e3e8ee; border-radius: 14px; background: #fff; }
+.ficha-activo h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; color: #10233f; }
+.ficha-identificadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ficha-identificadores li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #f4f8ef; }
+.ficha-identificadores span { font-size: 12px; color: #5b6b7f; }
+.ficha-datos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 16px; margin: 0; }
+.ficha-datos dt { font-size: 12px; color: #5b6b7f; }
+.ficha-datos dd { margin: 2px 0 0; font-weight: 600; display: flex; flex-wrap: wrap; gap: 6px; }
+.ficha-enlace { padding: 0; border: 0; background: none; color: #3f6b12; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.ficha-documentos { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ficha-documentos li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #f6f8fa; }
+.ficha-documentos em { font-style: normal; font-size: 12px; color: #5b6b7f; }
+.ficha-vacio { margin: 0; color: #5b6b7f; }

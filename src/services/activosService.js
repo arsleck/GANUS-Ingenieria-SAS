@@ -96,6 +96,7 @@ function siguienteCodigo(activos) {
 export function crearActivo(activo) {
   const activos = obtenerActivos();
   validarIdentificadores(activo, activos);
+  validarGenealogia(activo, activos);
 
   // eslint-disable-next-line no-unused-vars
   const { codigo, id, ...datos } = activo;
@@ -120,6 +121,7 @@ export function actualizarActivo(id, datosActualizados) {
   const { codigo, fechaCreacion, ...cambios } = datosActualizados;
   const siguiente = { ...actual, ...cambios, id, fechaActualizacion: new Date().toISOString() };
   validarIdentificadores(siguiente, activos, id);
+  validarGenealogia(siguiente, activos);
 
   const nuevosActivos = activos.map((activo) => (activo.id === id ? siguiente : activo));
   guardarActivos(nuevosActivos);
@@ -160,4 +162,47 @@ export function buscarActivos(termino) {
     [activo.nombre, activo.codigo, activo.categoria, activo.tipo, activo.subtipo, ...identificadoresDe(activo).map((item) => item.valor)]
       .some((item) => normalizar(item).includes(busqueda))
   );
+}
+
+/**
+ * Edad legible a partir de la fecha de nacimiento (IN-03),
+ * por ejemplo "2 años 3 meses" o "45 días".
+ */
+export function calcularEdad(fechaNacimiento, referencia = new Date()) {
+  if (!fechaNacimiento) return "";
+  const nacimiento = new Date(`${fechaNacimiento}T00:00:00`);
+  if (Number.isNaN(nacimiento.getTime()) || nacimiento > referencia) return "";
+  let meses = (referencia.getFullYear() - nacimiento.getFullYear()) * 12 + (referencia.getMonth() - nacimiento.getMonth());
+  if (referencia.getDate() < nacimiento.getDate()) meses -= 1;
+  if (meses < 1) {
+    const dias = Math.floor((referencia - nacimiento) / 86400000);
+    return `${dias} ${dias === 1 ? "día" : "días"}`;
+  }
+  const anios = Math.floor(meses / 12);
+  const resto = meses % 12;
+  const partes = [];
+  if (anios) partes.push(`${anios} ${anios === 1 ? "año" : "años"}`);
+  if (resto) partes.push(`${resto} ${resto === 1 ? "mes" : "meses"}`);
+  return partes.join(" ");
+}
+
+/** Crías registradas de un activo biológico (relación Padre/Hijo). */
+export function obtenerCrias(id, activos = obtenerActivos()) {
+  return activos.filter((activo) => activo.padreId === id || activo.madreId === id);
+}
+
+/** Valida la genealogía de un activo biológico. */
+export function validarGenealogia(activo, activos = obtenerActivos()) {
+  const buscar = (id) => activos.find((item) => item.id === id);
+  if (activo.padreId) {
+    if (activo.padreId === activo.id) throw new Error("Un animal no puede ser su propio padre.");
+    if (buscar(activo.padreId)?.sexo !== "Macho") throw new Error("El padre seleccionado debe ser macho.");
+  }
+  if (activo.madreId) {
+    if (activo.madreId === activo.id) throw new Error("Un animal no puede ser su propia madre.");
+    if (buscar(activo.madreId)?.sexo !== "Hembra") throw new Error("La madre seleccionada debe ser hembra.");
+  }
+  if (activo.fechaNacimiento && new Date(`${activo.fechaNacimiento}T00:00:00`) > new Date()) {
+    throw new Error("La fecha de nacimiento no puede ser futura.");
+  }
 }

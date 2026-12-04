@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { X, Save, Boxes, Paperclip, Plus, Trash2 } from "lucide-react";
 
-import { crearActivo, actualizarActivo, TIPOS_IDENTIFICADOR } from "../../services/activosService";
+import { crearActivo, actualizarActivo, obtenerActivos, calcularEdad, TIPOS_IDENTIFICADOR } from "../../services/activosService";
 import { obtenerFincas } from "../../services/organizationService";
 import { obtenerUsuarioSesion } from "../../services/sessionManager";
 import { obtenerLotesPorFinca } from "../../services/loteService";
@@ -41,6 +41,16 @@ const formularioInicial = {
   raza: "",
 
   fechaNacimiento: "",
+
+  peso: "",
+
+  estadoReproductivo: "",
+
+  estadoSanitario: "Sano",
+
+  padreId: "",
+
+  madreId: "",
 
   finca: "",
 
@@ -100,6 +110,18 @@ const [error, setError] = useState("");
   const listaSubtipos = taxonomia[formulario.dominio]?.[formulario.categoria]?.[formulario.tipo] || [];
   const lotes = obtenerLotesPorFinca(formulario.finca);
   const esBiologico = formulario.dominio === "Biológico" && formulario.categoria === "Animal";
+
+  // Candidatos a padre y madre: animales activos de la misma especie (IN-03)
+  const animales = obtenerActivos().filter((item) =>
+    item.id !== activo?.id && item.estado !== "Inactivo"
+    && item.dominio === "Biológico" && item.categoria === "Animal"
+    && (!formulario.tipo || item.tipo === formulario.tipo)
+  );
+  const machos = animales.filter((item) => item.sexo === "Macho");
+  const hembras = animales.filter((item) => item.sexo === "Hembra");
+  const razas = [...new Set(obtenerActivos().map((item) => item.raza).filter(Boolean))];
+  const edad = calcularEdad(formulario.fechaNacimiento);
+  const etiquetaAnimal = (item) => `${item.nombre} · ${item.codigo}`;
 
   const agregarIdentificador = () => setFormulario((current) => ({ ...current, identificadores: [...(current.identificadores || []), { id: crypto.randomUUID(), tipo: "RFID", valor: "" }] }));
   const actualizarIdentificador = (id, field, value) => setFormulario((current) => ({ ...current, identificadores: (current.identificadores || []).map((item) => item.id === id ? { ...item, [field]: value } : item) }));
@@ -464,11 +486,18 @@ const [error, setError] = useState("");
           </div>
 
           {esBiologico && <div className="formularioActivoSeccion">
-            <div className="formularioActivoSeccionTitulo"><span>04</span><div><h3>Datos biológicos</h3><p>Información aplicable a activos biológicos.</p></div></div>
+            <div className="formularioActivoSeccionTitulo"><span>04</span><div><h3>Datos biológicos</h3><p>Atributos y genealogía del animal. Se usan para segmentar tareas masivas.</p></div></div>
             <div className="formularioActivoGrid">
-              <label>Sexo<select name="sexo" value={formulario.sexo} onChange={manejarCambio}><option value="">Seleccione</option><option>Macho</option><option>Hembra</option></select></label>
-              <label>Raza<input name="raza" value={formulario.raza} onChange={manejarCambio} placeholder="Raza del animal" /></label>
-              <label>Fecha de nacimiento<input type="date" name="fechaNacimiento" value={formulario.fechaNacimiento} onChange={manejarCambio} /></label>
+              <label>Sexo *<select name="sexo" value={formulario.sexo} onChange={manejarCambio} required><option value="">Seleccione</option><option>Macho</option><option>Hembra</option></select></label>
+              <label>Raza<input name="raza" list="razas-activo" value={formulario.raza} onChange={manejarCambio} placeholder="Ej. Brahman" /><datalist id="razas-activo">{razas.map((raza) => <option key={raza} value={raza} />)}</datalist></label>
+              <label>Fecha de nacimiento<input type="date" name="fechaNacimiento" value={formulario.fechaNacimiento} onChange={manejarCambio} max={new Date().toISOString().slice(0, 10)} /></label>
+              <label>Edad<input value={edad || "Se calcula con la fecha de nacimiento"} readOnly aria-readonly="true" /></label>
+              <label>Peso (kg)<input type="number" min="0" step="0.1" name="peso" value={formulario.peso ?? ""} onChange={manejarCambio} /></label>
+              <label>Estado reproductivo<select name="estadoReproductivo" value={formulario.estadoReproductivo} onChange={manejarCambio}><option value="">No aplica</option><option>Abierta</option><option>Gestante</option><option>Lactante</option><option>Seca</option></select></label>
+              <label>Estado sanitario<select name="estadoSanitario" value={formulario.estadoSanitario} onChange={manejarCambio}><option>Sano</option><option>En tratamiento</option><option>En observación</option></select></label>
+              <label>Fecha de creación<input value={formulario.fechaCreacion ? new Date(formulario.fechaCreacion).toLocaleDateString("es-CO") : "Se asigna al registrar"} readOnly aria-readonly="true" /></label>
+              <label>Padre<select name="padreId" value={formulario.padreId} onChange={manejarCambio}><option value="">Sin registrar</option>{machos.map((item) => <option key={item.id} value={item.id}>{etiquetaAnimal(item)}</option>)}</select></label>
+              <label>Madre<select name="madreId" value={formulario.madreId} onChange={manejarCambio}><option value="">Sin registrar</option>{hembras.map((item) => <option key={item.id} value={item.id}>{etiquetaAnimal(item)}</option>)}</select></label>
             </div>
           </div>}
 
