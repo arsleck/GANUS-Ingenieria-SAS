@@ -15,6 +15,9 @@ const buildInitial = () => ({
   // El Superusuario es un rol interno y no aparece en este catálogo.
   users: [{
     id: "USR-0001",
+    usuario: "Administrador1",
+    password: "123456",
+    debeCompletarPerfil: true,
     nombre: "Administrador1",
     correo: "",
     grupoEmpresarial: "",
@@ -57,7 +60,18 @@ const normalize = (data) => {
     "Administrador": "Administrador",
     "Operador": "Operador",
   };
-  data.users = (data.users || []).map((user) => ({ ...user, rol: roleNameMap[user.rol] || user.rol }));
+  data.users = (data.users || []).map((user) => ({
+    ...user,
+    rol: roleNameMap[user.rol] || user.rol,
+    usuario: user.usuario || user.nombre,
+  }));
+  // Installations created before credentials existed keep a usable
+  // initial administrator account.
+  const admin = data.users.find((user) => user.id === "USR-0001");
+  if (admin && !admin.password) {
+    admin.password = "123456";
+    admin.debeCompletarPerfil = !admin.correo;
+  }
   data.processes ||= []; data.activityTypes ||= []; data.businessProfiles ||= []; data.permissions ||= [];
   return data;
 };

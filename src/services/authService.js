@@ -4,134 +4,86 @@
  * Módulo: Seguridad
  *
  * Responsabilidad:
- * Gestionar únicamente la autenticación.
- * No administra sesiones.
+ * Autenticar usuarios contra el catálogo de Organización.
+ * No administra sesiones (ver sessionManager).
+ *
+ * Modelo de acceso:
+ * - La plataforma se entrega con un único usuario cliente:
+ *   "Administrador1" (rol Administrador). Ese usuario completa
+ *   sus datos en el primer ingreso y crea los demás usuarios.
+ * - "admin" es la cuenta interna de soporte GANUS (Superusuario).
+ *   No aparece en el catálogo de usuarios del cliente.
  * ---------------------------------------------------------
  */
 
-import { obtenerUsuarios } from "./organizationService";
+import { obtenerOrganizacion } from "./organizationStorageService";
+import { registrarEvento } from "./auditService";
 
-import {
+const SUPERUSUARIO_INTERNO = {
+    usuario: "admin",
+    password: "123456",
+};
 
-    registrarEvento,
+const normalizar = (valor) => String(valor ?? "").trim().toLowerCase();
 
-} from "./auditService";
+const registrarIngreso = (nombre, rol) => {
+    registrarEvento({
+        usuario: nombre,
+        rol,
+        modulo: "Seguridad",
+        accion: "Inicio de sesión",
+        descripcion: `${nombre} inició sesión correctamente.`,
+        resultado: "Éxito",
+    });
+};
 
 /**
  * ---------------------------------------------------------
  * Iniciar sesión
+ * Retorna el usuario de sesión o null si las credenciales
+ * no son válidas o el usuario está inactivo.
  * ---------------------------------------------------------
  */
 export function iniciarSesion(usuario, password) {
 
-    // ==========================================
-    // Acceso interno de desarrollo / compatibilidad
-    // ==========================================
-
     if (
-
-        usuario === "admin"
-
-        &&
-
-        password === "123456"
-
+        normalizar(usuario) === SUPERUSUARIO_INTERNO.usuario &&
+        password === SUPERUSUARIO_INTERNO.password
     ) {
-
-        registrarEvento({
-
-            usuario: "Administrador General",
-
-            rol: "Administrador",
-
-            modulo: "Seguridad",
-
-            accion: "Inicio de sesión",
-
-            descripcion: "El administrador inició sesión correctamente.",
-
-            resultado: "Éxito",
-
-        });
-
+        registrarIngreso("Soporte GANUS", "Superusuario");
         return {
-
             id: 0,
-
             usuario: "admin",
-
-            nombre: "Administrador General",
-
-            rol: 1,
-
+            nombre: "Soporte GANUS",
+            rol: "Superusuario",
+            interno: true,
         };
-
     }
 
-    // ==========================================
-    // Usuarios registrados
-    // ==========================================
+    const { users = [] } = obtenerOrganizacion();
 
-    const usuarios = obtenerUsuarios();
-
-    const encontrado = usuarios.find(
-
-        (item) =>
-
-            item.nombre === usuario
-
+    const encontrado = users.find((item) =>
+        normalizar(item.usuario ?? item.nombre) === normalizar(usuario)
     );
 
-    if (!encontrado) {
-
+    if (!encontrado || encontrado.estado === "Inactivo") {
         return null;
-
     }
 
-    const usuarioDemo = JSON.parse(
-
-        localStorage.getItem("usuarioDemo")
-
-    );
-
-    if (
-
-        usuarioDemo?.usuario !== usuario ||
-
-        usuarioDemo?.password !== password
-
-    ) {
-
+    if (!encontrado.password || encontrado.password !== password) {
         return null;
-
     }
 
-    registrarEvento({
-
-        usuario: encontrado.nombre,
-
-        rol: encontrado.rol,
-
-        modulo: "Seguridad",
-
-        accion: "Inicio de sesión",
-
-        descripcion: "Usuario autenticado correctamente.",
-
-        resultado: "Éxito",
-
-    });
+    registrarIngreso(encontrado.nombre, encontrado.rol);
 
     return {
-
         id: encontrado.id,
-
-        usuario,
-
+        usuario: encontrado.usuario ?? encontrado.nombre,
         nombre: encontrado.nombre,
-
         rol: encontrado.rol,
-
+        grupoEmpresarial: encontrado.grupoEmpresarial ?? "",
+        finca: encontrado.finca ?? "",
+        debeCompletarPerfil: Boolean(encontrado.debeCompletarPerfil),
     };
 
 }

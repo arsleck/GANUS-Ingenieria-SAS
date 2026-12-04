@@ -690,6 +690,43 @@ export function actualizarUsuario(id, datosFormulario) {
 
 }
 
+/**
+ * ---------------------------------------------------------
+ * Completar perfil en el primer ingreso
+ * El usuario inicial (Administrador1) actualiza su nombre,
+ * correo y contraseña antes de operar la plataforma.
+ * ---------------------------------------------------------
+ */
+export function completarPerfilUsuario(id, { nombre, correo, password }) {
+
+    if (!nombre?.trim() || !correo?.trim()) {
+        throw new Error("Nombre y correo son obligatorios.");
+    }
+
+    if (!password || password.length < 6) {
+        throw new Error("La nueva contraseña debe tener al menos 6 caracteres.");
+    }
+
+    const organizacion = obtenerOrganizacion();
+
+    const usuario = organizacion.users.find((item) => item.id === id);
+
+    if (!usuario) {
+        throw new Error("Usuario no encontrado.");
+    }
+
+    usuario.nombre = nombre.trim();
+    usuario.correo = correo.trim();
+    usuario.password = password;
+    usuario.debeCompletarPerfil = false;
+    usuario.updatedAt = new Date();
+
+    guardarOrganizacion(organizacion);
+
+    return { id: usuario.id, nombre: usuario.nombre, correo: usuario.correo };
+
+}
+
 export function desactivarUsuario(id) {
 
     const organizacion = obtenerOrganizacion();
