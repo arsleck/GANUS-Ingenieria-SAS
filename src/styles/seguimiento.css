@@ -34,3 +34,12 @@
   .seg-cumplimiento { grid-column: 1 / -1; }
   .seg-graficas { grid-template-columns: 1fr; }
 }
+
+/* Tendencia de cumplimiento */
+.seg-tendencia { margin-bottom: 18px; }
+.seg-tendencia header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.seg-tendencia header small { color: #718096; font-size: 0.76rem; }
+.seg-grafica--ancha { height: 240px; }
+.seg-variacion { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
+.seg-variacion.sube { background: #ecfdf3; color: #027a48; }
+.seg-variacion.baja { background: #fdecec; color: #b42318; }

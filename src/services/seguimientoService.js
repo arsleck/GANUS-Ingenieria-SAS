@@ -8,7 +8,7 @@
  * ---------------------------------------------------------
  */
 
-import { ESTADOS, PRIORIDADES } from "./planificacionService";
+import { ESTADOS, PRIORIDADES, fechaLocal, inicioDeSemana } from "./planificacionService";
 import { obtenerProcesos } from "./organizationService";
 
 /** Tareas que ya salieron de Planificación (no borradores ni canceladas). */
@@ -91,4 +91,42 @@ export function cumplimientoPorRecurso(tareas) {
   return [...grupos.values()]
     .map(({ recurso, tareas: propias }) => ({ recurso, ...indicadoresSeguimiento(propias) }))
     .sort((a, b) => b.cumplimiento - a.cumplimiento);
+}
+
+const fechaCompletada = (tarea) =>
+  [...(tarea.historial ?? [])].reverse().find((entrada) => entrada.accion === "Completada")?.fecha ?? null;
+
+/**
+ * Tendencia de cumplimiento por semana: de las tareas que vencían
+ * cada semana (ya cumplido su plazo), qué porcentaje se completó y
+ * cuántas a tiempo.
+ * Las semanas sin vencimientos quedan vacías en la gráfica.
+ */
+export function tendenciaCumplimiento(tareas, semanas = 8) {
+  const lunes = inicioDeSemana();
+  const ahora = fechaLocal();
+  return Array.from({ length: semanas }, (_, i) => {
+    const inicio = new Date(lunes);
+    inicio.setDate(inicio.getDate() - (semanas - 1 - i) * 7);
+    const fin = new Date(inicio);
+    fin.setDate(fin.getDate() + 7);
+    const [desde, hasta] = [fechaLocal(inicio).slice(0, 10), fechaLocal(fin).slice(0, 10)];
+    // Solo cuentan las que ya vencieron: en la semana en curso, las que
+    // vencen más adelante todavía están a tiempo de cumplirse.
+    const vencian = tareas.filter((tarea) => tarea.fechaFin.slice(0, 10) >= desde && tarea.fechaFin.slice(0, 10) < hasta && tarea.fechaFin <= ahora);
+    const completadas = vencian.filter((tarea) => tarea.estado === ESTADOS.COMPLETADA);
+    const aTiempo = completadas.filter((tarea) => {
+      const fecha = fechaCompletada(tarea);
+      return !fecha || fechaLocal(fecha) <= tarea.fechaFin;
+    });
+    const porcentaje = (parte) => (vencian.length ? Math.round((parte.length / vencian.length) * 100) : null);
+    return {
+      etiqueta: `${inicio.getDate()}/${inicio.getMonth() + 1}`,
+      total: vencian.length,
+      completadas: completadas.length,
+      cumplimiento: porcentaje(completadas),
+      aTiempo: porcentaje(aTiempo),
+      actual: i === semanas - 1,
+    };
+  });
 }

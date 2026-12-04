@@ -7,6 +7,7 @@ import Modal from "../components/common/Modal";
 import DetalleTarea from "../components/planificacion/DetalleTarea";
 import FieldEngineResponseDetail from "../components/fieldengine/FieldEngineResponseDetail";
 import GraficasSeguimiento from "../components/seguimiento/GraficasSeguimiento";
+import TendenciaCumplimiento from "../components/seguimiento/TendenciaCumplimiento";
 import { CumplimientoRecursos, KanbanTareas, TarjetasSeguimiento } from "../components/seguimiento/TableroSeguimiento";
 
 import { EVENTO_CONTEXTO, obtenerFincaContexto } from "../services/contextoService";
@@ -19,6 +20,7 @@ import {
   filtrarTareas,
   indicadoresSeguimiento,
   tareasEnSeguimiento,
+  tendenciaCumplimiento,
 } from "../services/seguimientoService";
 
 import "../styles/planificacion.css";
@@ -90,6 +92,7 @@ export default function SeguimientoOperativo() {
         </div>
 
         <TarjetasSeguimiento indicadores={indicadoresSeguimiento(visibles)} />
+        <TendenciaCumplimiento semanas={tendenciaCumplimiento(visibles)} />
         <GraficasSeguimiento datos={distribuciones(visibles)} />
         <KanbanTareas tareas={visibles} onSeleccionar={setSeleccionada} />
         <CumplimientoRecursos filas={cumplimientoPorRecurso(visibles)} />
