@@ -56,7 +56,7 @@ export default function Planificacion() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const activos = useMemo(() => obtenerActivos(), [version]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const alertas = useMemo(() => obtenerAlertasPendientes().filter((a) => !a.activoId || activos.some((x) => x.id === a.activoId && (!finca || x.finca === finca))), [activos, finca, version]);
+  const alertas = useMemo(() => obtenerAlertasPendientes().filter((a) => (a.activoId ? activos.some((x) => x.id === a.activoId && (!finca || x.finca === finca)) : !finca || !a.finca || a.finca === finca)), [activos, finca, version]);
   const recursos = useMemo(() => obtenerRecursos(), []);
 
   const visibles = tareasFinca.filter((tarea) =>

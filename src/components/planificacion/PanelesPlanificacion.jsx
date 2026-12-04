@@ -14,12 +14,12 @@ export function AlertasCampoPanel({ alertas, activos, onGenerarTarea }) {
       </header>
       {alertas.length ? (
         <ul>
-          {alertas.slice(0, 6).map((alerta) => (
+          {[...alertas].sort((x, y) => String(y.fechaGeneracion).localeCompare(String(x.fechaGeneracion))).slice(0, 6).map((alerta) => (
             <li key={alerta.id}>
               <AlertTriangle size={17} className={`plan-alerta--${alerta.prioridad}`} />
               <div>
                 <strong>{alerta.titulo}</strong>
-                <small>{[nombreActivo(alerta.activoId), alerta.fechaGeneracion, alerta.prioridad].filter(Boolean).join(" · ")}</small>
+                <small>{[nombreActivo(alerta.activoId), alerta.fechaGeneracion, alerta.prioridad, alerta.reportadaPor && `Reportó ${alerta.reportadaPor}`, alerta.evidencias?.length && `${alerta.evidencias.length} evidencia(s)`].filter(Boolean).join(" · ")}</small>
               </div>
               <button type="button" className="plan-btn plan-btn--suave" onClick={() => onGenerarTarea(alerta)} title="Generar tarea desde la alerta">
                 <Plus size={14} /> Tarea
