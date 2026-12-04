@@ -3,38 +3,41 @@ import { NavLink, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import { puedeVer } from "../services/permissionGuard";
 import {
-  Menu, X, LayoutDashboard, Building2, Boxes, CalendarDays, PanelsTopLeft,
-  MapPinned, Bell, ChartNoAxesCombined, BookOpen, BrainCircuit, FileText,
-  Settings, LogOut, ClipboardList, ListChecks, Smartphone, ClipboardCheck,
+  Menu, X, LayoutDashboard, Building2, Boxes, CalendarDays,
+  Settings, LogOut, ListChecks, Smartphone, ClipboardCheck,
 } from "lucide-react";
 import "../styles/sidebar.css";
 
+/*
+ * Administrative navigation follows the functional chain defined for GANUS:
+ * Organización → Inventario → Formularios → Planificación → Seguimiento.
+ * Field execution lives in the operator workspace ("Mis tareas"), which is
+ * only listed for roles that execute work and cannot administer modules.
+ */
 const ITEMS = [
-  { nombre: "Inicio", ruta: "/", icono: LayoutDashboard },
+  { nombre: "Dashboard táctico", ruta: "/", icono: LayoutDashboard },
   { nombre: "Organización", ruta: "/organizacion", icono: Building2, permiso: "Grupo Empresarial" },
   { nombre: "Inventario", ruta: "/inventario", icono: Boxes, permiso: "Inventario" },
-  { nombre: "Lotes", ruta: "/lotes", icono: MapPinned, permiso: "Lotes" },
-  { nombre: "Formularios · Field Engine", ruta: "/field-engine", icono: ClipboardCheck, permiso: "Formularios" },
-  { nombre: "Planificación · MAKE", ruta: "/make", icono: ClipboardList, permiso: "Planificación" },
+  { nombre: "Formularios", ruta: "/field-engine", icono: ClipboardCheck, permiso: "Formularios" },
+  { nombre: "Planificación", ruta: "/make", icono: CalendarDays, permiso: "Planificación" },
   { nombre: "Seguimiento Operativo", ruta: "/track", icono: ListChecks, permiso: "Seguimiento Operativo" },
-  { nombre: "Operativo", ruta: "/operativo", icono: Smartphone, permiso: "Operativo" },
-  { nombre: "Órdenes", ruta: "/work-orders", icono: ClipboardList, permiso: "Órdenes" },
-  { nombre: "Calendario", ruta: "/calendario", icono: CalendarDays, permiso: "Calendario" },
-  { nombre: "Control táctico", ruta: "/control-tactico", icono: PanelsTopLeft, permiso: "Control táctico" },
-  { nombre: "Alertas", ruta: "/alertas", icono: Bell, permiso: "Alertas" },
-  { nombre: "Indicadores", ruta: "/indicadores", icono: ChartNoAxesCombined, permiso: "Indicadores" },
-  { nombre: "Knowledge", ruta: "/knowledge", icono: BookOpen, permiso: "Knowledge" },
-  { nombre: "Advisory", ruta: "/advisory", icono: BrainCircuit, permiso: "Advisory" },
-  { nombre: "Reportes", ruta: "/reportes", icono: FileText, permiso: "Reportes" },
-  { nombre: "Configuración", ruta: "/configuracion", icono: Settings, permiso: "Configuración" },
+  { nombre: "Configuración del sistema", ruta: "/configuracion", icono: Settings, permiso: "Configuración" },
 ];
+
+const OPERATOR_ITEMS = [
+  { nombre: "Mis tareas", ruta: "/operativo", icono: Smartphone, permiso: "Operativo" },
+];
+
+const esPerfilOperativo = (rol) =>
+  puedeVer(rol, "Operativo") && !puedeVer(rol, "Planificación");
 
 export default function Sidebar() {
   const navigate = useNavigate();
   const { cerrarSesion } = useAuth();
   const [abierto, setAbierto] = useState(false);
   const usuario = JSON.parse(localStorage.getItem("ganus_session") || "null");
-  const visibleItems = ITEMS.filter((item) => !item.permiso || puedeVer(usuario?.rol, item.permiso));
+  const items = esPerfilOperativo(usuario?.rol) ? OPERATOR_ITEMS : ITEMS;
+  const visibleItems = items.filter((item) => !item.permiso || puedeVer(usuario?.rol, item.permiso));
 
   const logout = () => {
     cerrarSesion();
