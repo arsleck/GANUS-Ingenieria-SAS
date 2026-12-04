@@ -390,6 +390,7 @@ const fincasFiltradas = fincas.filter((finca) => {
 >
 
     <FormularioFinca
+        key={fincaEditando?.id ?? "nueva"}
         finca={fincaEditando}
         onGuardar={guardarFinca}
         onCancelar={cerrarFormulario}

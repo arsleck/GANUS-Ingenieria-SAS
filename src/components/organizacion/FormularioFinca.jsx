@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { obtenerDatosOrganizacion } from "../../services/organizationService";
 import { departamentos, municipiosDe } from "../../data/territorio";
 import { industrias, sectoresDe, negociosDe } from "../../data/clasificacionNegocio";
@@ -6,21 +6,15 @@ import "./FormularioGrupo.css";
 
 
 export default function FormularioFinca({ finca = null, onGuardar, onCancelar }) {
-  const [formulario, setFormulario] = useState({
-    nombre: "", grupoEmpresarial: "", direccion: "", municipio: "", departamento: "",
-    latitud: "", longitud: "", negocio: "", sector: "", industria: "", estado: "Activo",
-  });
-  const [grupos, setGrupos] = useState([]);
-
-  useEffect(() => setGrupos(obtenerDatosOrganizacion()), []);
-  useEffect(() => {
-    if (finca) setFormulario({
-      nombre: finca.nombre ?? "", grupoEmpresarial: finca.grupoEmpresarial ?? "",
-      direccion: finca.direccion ?? "", municipio: finca.municipio ?? "", departamento: finca.departamento ?? "",
-      latitud: finca.latitud ?? "", longitud: finca.longitud ?? "", negocio: finca.negocio ?? "",
-      sector: finca.sector ?? "", industria: finca.industria ?? "", estado: finca.estado ?? "Activo",
-    });
-  }, [finca]);
+  // El formulario se inicializa con la finca a editar; el padre lo
+  // monta con una `key` por finca para reiniciarlo al cambiarla.
+  const [formulario, setFormulario] = useState(() => ({
+    nombre: finca?.nombre ?? "", grupoEmpresarial: finca?.grupoEmpresarial ?? "",
+    direccion: finca?.direccion ?? "", municipio: finca?.municipio ?? "", departamento: finca?.departamento ?? "",
+    latitud: finca?.latitud ?? "", longitud: finca?.longitud ?? "", negocio: finca?.negocio ?? "",
+    sector: finca?.sector ?? "", industria: finca?.industria ?? "", estado: finca?.estado ?? "Activo",
+  }));
+  const [grupos] = useState(() => obtenerDatosOrganizacion());
 
   // Las opciones guardadas que no estén en el catálogo se conservan
   // para no perder datos al editar fincas existentes.

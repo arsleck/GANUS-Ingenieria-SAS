@@ -94,9 +94,17 @@ const getInitialFieldEngineState = (templateId) => {
   };
 };
 
+/**
+ * El editor se monta de nuevo al cambiar de plantilla para que
+ * todo su estado (catálogos, procesos, fincas) se lea fresco.
+ */
 export default function FieldEngine() {
-  const navigate = useNavigate();
   const { templateId } = useParams();
+  return <FieldEngineEditor key={templateId} templateId={templateId} />;
+}
+
+function FieldEngineEditor({ templateId }) {
+  const navigate = useNavigate();
 
   const [initialState] = useState(() =>
     getInitialFieldEngineState(templateId)
@@ -114,10 +122,10 @@ export default function FieldEngine() {
     initialState.catalogs
   );
 
-  const [processes, setProcesses] = useState(initialState.processes);
-  const [activityTypes, setActivityTypes] = useState(initialState.activityTypes);
-  const [assetTypes, setAssetTypes] = useState(initialState.assetTypes || []);
-  const [farms, setFarms] = useState(initialState.farms);
+  const [processes] = useState(initialState.processes);
+  const [activityTypes] = useState(initialState.activityTypes);
+  const [assetTypes] = useState(initialState.assetTypes || []);
+  const [farms] = useState(initialState.farms);
 
   const [
     selectedFieldId,
@@ -151,13 +159,6 @@ export default function FieldEngine() {
       window.clearTimeout(timeout);
     };
   }, [notification]);
-
-  useEffect(() => {
-    setProcesses(getFieldEngineProcessTypes());
-    setActivityTypes(getFieldEngineActivityTypes());
-    setAssetTypes(getFieldEngineAssetTypes());
-    setFarms(getFieldEngineFarms());
-  }, [templateId]);
 
   const selectedField = useMemo(() => {
     if (!template || !selectedFieldId) {
