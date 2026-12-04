@@ -1,5 +1,5 @@
 import { crearTarea } from "./tareasService";
-import { atenderAlerta, crearAlerta, guardarAlertas, obtenerAlertas } from "./alertasService";
+import { atenderAlerta, crearAlerta, guardarAlertas } from "./alertasService";
 
 export const crearTareaDesdeAlerta = (alerta, responsable = null) => {
   if (!alerta) throw new Error("La alerta seleccionada no existe.");

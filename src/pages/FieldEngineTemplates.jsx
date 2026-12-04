@@ -116,7 +116,7 @@ export default function FieldEngineTemplates() {
               <button
                 type="button"
                 className="fe-templates__make-button"
-                onClick={() => navigate("/make")}
+                onClick={() => navigate("/planificacion")}
               >
                 <Workflow size={18} />
                 <span>MAKE Control</span>

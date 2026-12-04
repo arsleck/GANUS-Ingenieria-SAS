@@ -52,7 +52,7 @@ export default function FieldEngineHome() {
             </div>
             <div className="fe-home-hero-new__actions">
               <button className="fe-btn fe-btn--primary" onClick={() => navigate("/field-engine/templates")}><LayoutTemplate size={17} /> Ver plantillas <ArrowRight size={16} /></button>
-              <button className="fe-btn fe-btn--secondary" onClick={() => navigate("/make")}><Workflow size={17} /> Ir a Planificación</button>
+              <button className="fe-btn fe-btn--secondary" onClick={() => navigate("/planificacion")}><Workflow size={17} /> Ir a Planificación</button>
             </div>
           </header>
 
@@ -79,7 +79,7 @@ export default function FieldEngineHome() {
             <div className="fe-quick-grid">
               <button onClick={() => navigate("/field-engine/templates")}><LayoutTemplate size={20} /><div><strong>Plantillas</strong><span>Crear, editar y publicar.</span></div><ArrowRight size={16} /></button>
               <button onClick={() => navigate("/field-engine/templates")}><FilePlus2 size={20} /><div><strong>Nueva plantilla</strong><span>Iniciar una nueva estructura.</span></div><ArrowRight size={16} /></button>
-              <button onClick={() => navigate("/make")}><Workflow size={20} /><div><strong>Planificación</strong><span>Asignar formularios publicados a tareas.</span></div><ArrowRight size={16} /></button>
+              <button onClick={() => navigate("/planificacion")}><Workflow size={20} /><div><strong>Planificación</strong><span>Asignar formularios publicados a tareas.</span></div><ArrowRight size={16} /></button>
             </div>
           </section>
 

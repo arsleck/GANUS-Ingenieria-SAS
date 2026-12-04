@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { obtenerDatosOrganizacion } from "../../services/organizationService";
 import { departamentos, municipiosDe } from "../../data/territorio";
 import { industrias, sectoresDe, negociosDe } from "../../data/clasificacionNegocio";

@@ -22,6 +22,8 @@ const ITEMS = [
   { nombre: "Planificación", ruta: "/planificacion", icono: CalendarDays, permiso: "Planificación" },
   { nombre: "Seguimiento Operativo", ruta: "/seguimiento", icono: ListChecks, permiso: "Seguimiento Operativo" },
   { nombre: "Configuración del sistema", ruta: "/configuracion", icono: Settings, permiso: "Configuración" },
+  // Acceso del administrador o supervisor a la vista de campo, para ejecutar sus propias tareas.
+  { nombre: "GANUS Operativo", ruta: "/operativo", icono: Smartphone, permiso: "Operativo" },
 ];
 
 const OPERATOR_ITEMS = [
