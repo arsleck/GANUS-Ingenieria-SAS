@@ -10,6 +10,7 @@ import RolesCard from "../components/organizacion/RolesCard";
 import PermisosCard from "../components/organizacion/PermisosCard";
 import ProcesosCard from "../components/organizacion/ProcesosCard";
 import TiposActividadCard from "../components/organizacion/TiposActividadCard";
+import CiclosVidaCard from "../components/organizacion/CiclosVidaCard";
 
 import "../styles/organizacion.css";
 
@@ -79,6 +80,10 @@ export default function Organizacion() {
 
     <TiposActividadCard />
 
+</section>
+
+<section className="seccion-organizacion">
+    <CiclosVidaCard />
 </section>
 
 
