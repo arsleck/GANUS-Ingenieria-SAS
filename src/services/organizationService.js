@@ -14,6 +14,7 @@ import {
 } from "./organizationStorageService";
 import permisos from "../data/permisos";
 import rolesCatalogo from "../data/roles";
+import { cifrarPassword } from "./passwordService";
 
 import { CreateOrganizationGroup } from "../core/organization/usecases/CreateOrganizationGroup";
 import { CreateFarm } from "../core/organization/usecases/CreateFarm";
@@ -365,7 +366,7 @@ export function crearUsuario(datosFormulario) {
 
     usuario: acceso,
 
-    password: datosFormulario.password,
+    passwordHash: cifrarPassword(datosFormulario.password),
 
     debeCompletarPerfil: true,
 
@@ -751,7 +752,7 @@ export function completarPerfilUsuario(id, { nombre, correo, password }) {
 
     usuario.nombre = nombre.trim();
     usuario.correo = correo.trim();
-    usuario.password = password;
+    usuario.passwordHash = cifrarPassword(password);
     usuario.debeCompletarPerfil = false;
     usuario.updatedAt = new Date();
 

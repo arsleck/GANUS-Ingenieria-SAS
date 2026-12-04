@@ -18,6 +18,7 @@
 
 import { obtenerOrganizacion } from "./organizationStorageService";
 import { registrarEvento } from "./auditService";
+import { verificarPassword } from "./passwordService";
 
 const SUPERUSUARIO_INTERNO = {
     usuario: "admin",
@@ -70,7 +71,7 @@ export function iniciarSesion(usuario, password) {
         return null;
     }
 
-    if (!encontrado.password || encontrado.password !== password) {
+    if (!verificarPassword(password, encontrado.passwordHash)) {
         return null;
     }
 

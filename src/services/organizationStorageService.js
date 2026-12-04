@@ -5,8 +5,15 @@ import roles from "../data/roles";
 import permisos from "../data/permisos";
 import { procesosBase, actividadesBase, ciclosVidaBase } from "../data/procesosBase";
 import { formulariosPorProceso } from "../data/formulariosBase";
+import { cifrarPassword, esHashPassword } from "./passwordService";
 
-const buildInitial = () => ({
+// Contraseña inicial de la cuenta Administrador1 (se cambia al
+// completar el perfil en el primer ingreso).
+const PASSWORD_INICIAL = "123456";
+
+// Cifrar la contraseña es deliberadamente costoso: solo se hace al
+// crear la organización, no cada vez que se normaliza.
+const buildInitial = ({ conUsuarioInicial = true } = {}) => ({
   groups: gruposEmpresariales.map((grupo) => ({
     id: grupo.id, code: grupo.codigo ?? `GRP-${String(grupo.id).padStart(4, "0")}`, name: grupo.nombre,
     description: grupo.descripcion, farms: [], businessProfile: null,
@@ -15,10 +22,10 @@ const buildInitial = () => ({
   farms: fincas.map((finca) => ({ ...finca, codigo: `FIN-${String(finca.id).padStart(4, "0")}` })),
   // La entrega inicial parte con un único usuario cliente.
   // El Superusuario es un rol interno y no aparece en este catálogo.
-  users: [{
+  users: !conUsuarioInicial ? [] : [{
     id: "USR-0001",
     usuario: "Administrador1",
-    password: "123456",
+    passwordHash: cifrarPassword(PASSWORD_INICIAL),
     debeCompletarPerfil: true,
     nombre: "Administrador1",
     correo: "",
@@ -45,7 +52,7 @@ const mergeRolePermissions = (existingRole, defaultRole) => {
 };
 
 const normalize = (data) => {
-  const base = buildInitial();
+  const base = buildInitial({ conUsuarioInicial: false });
   data.groups ||= base.groups; data.farms ||= []; data.users ||= [];
   data.roles ||= [];
   const existingById = new Map(data.roles.map((role) => [String(role.id), role]));
@@ -73,10 +80,16 @@ const normalize = (data) => {
   // Installations created before credentials existed keep a usable
   // initial administrator account.
   const admin = data.users.find((user) => user.id === "USR-0001");
-  if (admin && !admin.password) {
-    admin.password = "123456";
+  if (admin && !admin.password && !admin.passwordHash) {
+    admin.passwordHash = cifrarPassword(PASSWORD_INICIAL);
     admin.debeCompletarPerfil = !admin.correo;
   }
+  // Las contraseñas guardadas en texto plano por versiones
+  // anteriores se reemplazan por su huella.
+  data.users.forEach((user) => {
+    if (user.password && !esHashPassword(user.passwordHash)) user.passwordHash = cifrarPassword(user.password);
+    delete user.password;
+  });
   // Group codes follow the GRP-0000 sequence.
   data.groups.forEach((group) => {
     const match = String(group.code ?? "").match(/^GRP-(\d+)$/);
