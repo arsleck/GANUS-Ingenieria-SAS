@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variables de entorno del servidor (credenciales de la base de datos)
+server/.env
+.env

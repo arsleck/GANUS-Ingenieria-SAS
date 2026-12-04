@@ -1,0 +1,122 @@
+/**
+ * Colecciones que se sincronizan entre dispositivos y la tabla
+ * donde vive cada una. `columnas` extrae del registro de la app
+ * los campos tipados de la tabla; el registro completo se guarda
+ * en `datos`.
+ */
+
+const texto = (valor) => (valor === undefined || valor === null || valor === "" ? null : String(valor));
+const fecha = (valor) => {
+  if (!valor) return null;
+  const date = new Date(valor);
+  return Number.isNaN(date.getTime()) ? null : valor;
+};
+const idDe = (referencia) => texto(referencia && typeof referencia === "object" ? referencia.id : referencia);
+
+/**
+ * Identificadores del activo: el principal (RFID, chapeta...),
+ * los adicionales y el código GANUS. Alimentan la tabla
+ * identificador_activo para buscar un activo por cualquiera.
+ */
+export function identificadoresDe(activo) {
+  const lista = [
+    { tipo: activo.tipoIdentificador, valor: activo.identificador },
+    ...(Array.isArray(activo.identificadores) ? activo.identificadores : []),
+    { tipo: "Código GANUS", valor: activo.codigo },
+  ];
+  const vistos = new Set();
+  return lista
+    .map(({ tipo, valor }) => ({ tipo: texto(tipo), valor: texto(valor) }))
+    .filter(({ tipo, valor }) => {
+      const clave = `${tipo}|${valor}`;
+      if (!tipo || !valor || vistos.has(clave)) return false;
+      vistos.add(clave);
+      return true;
+    });
+}
+
+export const COLECCIONES = {
+  activos: {
+    tabla: "activo",
+    id: "activo_id",
+    columnas: (a) => ({
+      codigo: texto(a.codigo),
+      nombre: texto(a.nombre),
+      finca: texto(a.finca),
+      dominio: texto(a.dominio),
+      tipo: texto(a.tipo),
+      estado: texto(a.estado),
+    }),
+  },
+  formularios: {
+    tabla: "formulario",
+    id: "formulario_id",
+    columnas: (f) => ({
+      codigo: texto(f.code),
+      nombre: texto(f.name),
+      version: Number.isInteger(f.version) ? f.version : null,
+      estado: texto(f.status),
+    }),
+  },
+  tareas: {
+    tabla: "tarea",
+    id: "tarea_id",
+    columnas: (t) => ({
+      codigo: texto(t.codigo),
+      nombre: texto(t.nombre),
+      tipo: texto(t.tipo),
+      estado: texto(t.estado),
+      prioridad: texto(t.prioridad),
+      finca: texto(t.finca),
+      recurso_id: texto(t.recursoId),
+      formulario_id: texto(t.formularioId),
+      fecha_inicio: fecha(t.fechaInicio),
+      fecha_fin: fecha(t.fechaFin),
+    }),
+    fusionar: fusionarTareas,
+  },
+  capturas: {
+    tabla: "captura",
+    id: "captura_id",
+    columnas: (c) => ({
+      formulario_id: texto(c.templateId),
+      codigo_registro: texto(c.context?.recordCode),
+      activo_id: idDe(c.context?.primaryAsset),
+      finca: texto(c.context?.farm),
+      fecha_evento: fecha(c.context?.eventDate),
+    }),
+  },
+  alertas: {
+    tabla: "alerta",
+    id: "alerta_id",
+    columnas: (a) => ({
+      tipo: texto(a.tipoAlerta),
+      prioridad: texto(a.prioridad),
+      estado: texto(a.estado),
+      activo_id: texto(a.activoId),
+      finca: texto(a.finca),
+      tarea_id: texto(a.tareaGeneradaId),
+    }),
+  },
+};
+
+/**
+ * Dos dispositivos pueden registrar capturas de la misma tarea
+ * (por ejemplo el operario en campo y el supervisor). Gana la
+ * versión más reciente, pero las ejecuciones se suman: ninguna
+ * captura se pierde. Si con la suma se cubre toda la población, la
+ * tarea queda completada.
+ */
+export function fusionarTareas(existente, entrante, entranteEsMasReciente) {
+  const base = entranteEsMasReciente ? entrante : existente;
+  const ejecuciones = { ...(existente.ejecuciones ?? {}), ...(entrante.ejecuciones ?? {}) };
+  const claveHistorial = (entrada) => `${entrada.fecha}|${entrada.accion}`;
+  const historial = [...(existente.historial ?? []), ...(entrante.historial ?? [])]
+    .filter((entrada, indice, todas) => todas.findIndex((otra) => claveHistorial(otra) === claveHistorial(entrada)) === indice)
+    .sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+  const fusionada = { ...base, ejecuciones, historial };
+  const poblacion = fusionada.poblacion ?? [];
+  const cubierta = poblacion.length > 0 && poblacion.every((id) => ejecuciones[id]);
+  if (cubierta && !["Completada", "Cancelada"].includes(fusionada.estado)) fusionada.estado = "Completada";
+  return fusionada;
+}

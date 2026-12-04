@@ -1,21 +1,26 @@
 {
-  "name": "frontend",
+  "name": "ganus",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api": "node --env-file-if-exists=server/.env server/index.js",
+    "api:dev": "node --watch --env-file-if-exists=server/.env server/index.js",
+    "db:migrar": "node --env-file-if-exists=server/.env server/db/migrar.js",
+    "test:api": "node --test server/test/"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^8.0.0",
     "@capacitor/android": "^8.4.1",
     "@capacitor/cli": "^8.4.1",
     "@capacitor/core": "^8.4.1",
-    "axios": "^1.18.0",
+    "@neondatabase/serverless": "^1.2.2",
     "chart.js": "^4.5.1",
+    "express": "^5.3.0",
     "lucide-react": "^1.22.0",
     "react": "^19.2.6",
     "react-chartjs-2": "^5.3.1",
@@ -25,6 +30,7 @@
     "read-excel-file": "^9.3.20"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
