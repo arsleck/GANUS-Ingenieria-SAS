@@ -30,6 +30,7 @@ import { useSearchParams } from "react-router-dom";
 import {
   obtenerActivos,
   desactivarActivo,
+  identificadoresDe,
 } from "../services/activosService";
 import {
     getFieldEngineResponseById,
@@ -161,9 +162,7 @@ useEffect(() => {
 
         ||
 
-        activo.identificador
-          ?.toLowerCase()
-          .includes(termino)
+        identificadoresDe(activo).some((item) => item.valor.toLowerCase().includes(termino))
 
         ||
 

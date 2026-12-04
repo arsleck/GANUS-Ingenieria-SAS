@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { X, Save, Boxes, Paperclip, Plus, Trash2 } from "lucide-react";
 
-import { crearActivo, actualizarActivo } from "../../services/activosService";
+import { crearActivo, actualizarActivo, TIPOS_IDENTIFICADOR } from "../../services/activosService";
 import { obtenerFincas } from "../../services/organizationService";
 import { obtenerUsuarioSesion } from "../../services/sessionManager";
 import { obtenerLotesPorFinca } from "../../services/loteService";
@@ -11,13 +11,7 @@ import { obtenerTaxonomia } from "../../services/taxonomiaService";
 
 
 
-const tiposIdentificador = [
-  "Código interno",
-  "RFID",
-  "LoRa",
-  "Serial",
-  "Documento",
-];
+const tiposIdentificador = TIPOS_IDENTIFICADOR;
 
 
 const formularioInicial = {
@@ -36,7 +30,7 @@ const formularioInicial = {
 
   identificador: "",
 
-  tipoIdentificador: "Código interno",
+  tipoIdentificador: "RFID",
 
   identificadores: [],
 
@@ -169,10 +163,15 @@ const [error, setError] = useState("");
     }
 
     const payload = { ...formulario, finca: fincaFinal, documentos };
-    if (esEdicion) {
-      actualizarActivo(activo.id, payload);
-    } else {
-      crearActivo(payload);
+    try {
+      if (esEdicion) {
+        actualizarActivo(activo.id, payload);
+      } else {
+        crearActivo(payload);
+      }
+    } catch (err) {
+      setError(err.message);
+      return;
     }
 
     actualizar();
