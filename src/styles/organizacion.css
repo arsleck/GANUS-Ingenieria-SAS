@@ -107,3 +107,48 @@
   }
 }.segmentacion-finca-lista { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
 .segmentacion-finca-lista span { padding:7px 10px; border:1px solid var(--ganus-border); border-radius:999px; background:var(--ganus-surface-soft); color:var(--ganus-text); font-size:13px; }
+
+/* Segmentación física (OR-03) */
+.segmentacion-tipos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #5b6b7f;
+}
+
+.segmentacion-tipo {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef6e3;
+  color: #3f6b12;
+  font-weight: 600;
+}
+
+.segmentacion-tipos input {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d7dce2;
+  border-radius: 8px;
+}
+
+.segmentacion-tipos button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #79be24;
+  border-radius: 8px;
+  background: #fff;
+  color: #3f6b12;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmentacion-tipos button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -96,7 +96,7 @@ export default function FormularioFinca({ finca = null, onGuardar, onCancelar })
         </div>
         <div className="campo"><label>Negocio</label><select name="negocio" value={formulario.negocio} onChange={handleChange} disabled={!formulario.sector}><option value="">Seleccione negocio</option>{negocios.map((item) => <option key={item}>{item}</option>)}</select></div>
 
-        <div className="form-section-intro compact"><span className="form-section-kicker">Segmentación física</span><p>La finca puede organizarse por Lote, Parcela, Potrero, Corral u otra ubicación operativa. Estas ubicaciones se administran en Lotes y luego aparecen como opciones al registrar un activo.</p></div>
+        <div className="form-section-intro compact"><span className="form-section-kicker">Segmentación física</span><p>La finca puede organizarse por Lote, Parcela, Potrero, Corral u otra ubicación operativa. Estas ubicaciones se administran en Segmentación física y luego aparecen como opciones al registrar un activo.</p></div>
         <div className="segmentacion-finca-lista" aria-label="Tipos de segmentación física">
           {['Lote', 'Parcela', 'Potrero', 'Corral'].map((tipo) => <span key={tipo}>{tipo}</span>)}
         </div>

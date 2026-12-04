@@ -4,6 +4,7 @@ import PageHeader from "../components/common/PageHeader";
 import ResumenOrganizacion from "../components/organizacion/ResumenOrganizacion";
 import GrupoEmpresarialCard from "../components/organizacion/GrupoEmpresarialCard";
 import FincasCard from "../components/organizacion/FincasCard";
+import SegmentacionCard from "../components/organizacion/SegmentacionCard";
 import UsuariosCard from "../components/organizacion/UsuariosCard";
 import RolesCard from "../components/organizacion/RolesCard";
 import PermisosCard from "../components/organizacion/PermisosCard";
@@ -28,7 +29,7 @@ export default function Organizacion() {
 
                     title="Organización"
 
-                    description="Administre la estructura organizacional de GANUS. Desde este módulo podrá gestionar grupos empresariales, fincas, usuarios, roles y permisos del sistema."
+                    description="Administre la estructura organizacional de GANUS. Desde este módulo podrá gestionar grupos empresariales, fincas, segmentación física, usuarios, roles, procesos y actividades."
 
                 />
 
@@ -44,6 +45,10 @@ export default function Organizacion() {
 
     <FincasCard />
 
+</section>
+
+<section className="seccion-organizacion">
+    <SegmentacionCard />
 </section>
 
 <section className="seccion-organizacion">

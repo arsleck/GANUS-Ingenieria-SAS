@@ -27,7 +27,6 @@ import Reportes from "./pages/Reportes";
 import Configuracion from "./pages/Configuracion";
 import Calendario from "./pages/Calendario";
 import ControlTactico from "./pages/ControlTactico";
-import Lotes from "./pages/Lotes";
 import WorkOrders from "./pages/WorkOrders";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import { iniciarMonitoreoActividad, detenerMonitoreoActividad } from "./services/activityListenerService";
@@ -60,7 +59,6 @@ export default function App() {
         <Route path="/calendario" element={protectedRoute(<Calendario />, "Calendario")} />
         <Route path="/work-orders" element={protectedRoute(<WorkOrders />, "Órdenes")} />
         <Route path="/control-tactico" element={protectedRoute(<ControlTactico />, "Control táctico")} />
-        <Route path="/lotes" element={protectedRoute(<Lotes />, "Lotes")} />
         <Route path="/alertas" element={protectedRoute(<Alertas />, "Alertas")} />
         <Route path="/indicadores" element={protectedRoute(<Indicadores />, "Indicadores")} />
         <Route path="/knowledge" element={protectedRoute(<Knowledge />, "Knowledge")} />

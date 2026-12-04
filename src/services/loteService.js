@@ -1,11 +1,48 @@
 import { obtenerFincas } from "./organizationService";
 
+/**
+ * Segmentación física de la finca (OR-03).
+ *
+ * Cada segmento pertenece a una finca, tiene un tipo tomado de un
+ * catálogo parametrizable (Lote, Parcela, Potrero, Corral u otros) y
+ * puede depender de otro segmento de la misma finca, por ejemplo un
+ * Corral dentro de un Lote. Estos segmentos son las ubicaciones que
+ * se asignan a los activos en Inventario.
+ */
 const STORAGE_KEY = "ganus_lotes";
+const TYPES_KEY = "ganus_tipos_segmento";
+const DEFAULT_TYPES = ["Lote", "Parcela", "Potrero", "Corral"];
+
+export const obtenerTiposSegmento = () => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(TYPES_KEY) || "null");
+    return Array.isArray(stored) && stored.length ? stored : [...DEFAULT_TYPES];
+  } catch {
+    return [...DEFAULT_TYPES];
+  }
+};
+
+export const agregarTipoSegmento = (nombre) => {
+  const tipo = String(nombre || "").trim();
+  if (!tipo) throw new Error("Ingrese el nombre del tipo de segmento.");
+  const tipos = obtenerTiposSegmento();
+  if (tipos.some((item) => item.toLowerCase() === tipo.toLowerCase())) throw new Error("Ese tipo de segmento ya existe.");
+  const next = [...tipos, tipo];
+  localStorage.setItem(TYPES_KEY, JSON.stringify(next));
+  return next;
+};
+
+const nextCode = (lots) => {
+  const numbers = lots.map((lot) => Number(String(lot.id).match(/(\d+)$/)?.[1])).filter(Number.isFinite);
+  return `SEG-${String((numbers.length ? Math.max(...numbers) : 0) + 1).padStart(4, "0")}`;
+};
 
 const initialLots = [
-  { id: "LOT-001", finca: "Finca El Paraíso", nombre: "Lote Norte", tipo: "Pastoreo", estado: "Activo", capacidad: 40, notas: "Área principal de pastoreo." },
-  { id: "LOT-002", finca: "Finca El Paraíso", nombre: "Lote Central", tipo: "Pastoreo", estado: "Activo", capacidad: 30, notas: "Con acceso a zona de pesaje." },
-  { id: "LOT-003", finca: "Finca Santa María", nombre: "Potrero A", tipo: "Pastoreo", estado: "Activo", capacidad: 25, notas: "Segmentación operativa." },
+  { id: "SEG-0001", finca: "Finca El Paraíso", nombre: "Lote Norte", tipo: "Lote", estado: "Activo", capacidad: 40, notas: "Área principal de pastoreo." },
+  { id: "SEG-0002", finca: "Finca El Paraíso", nombre: "Potrero 1", tipo: "Potrero", padreId: "SEG-0001", estado: "Activo", capacidad: 20, notas: "" },
+  { id: "SEG-0003", finca: "Finca El Paraíso", nombre: "Corral de manejo", tipo: "Corral", estado: "Activo", capacidad: 30, notas: "Con acceso a zona de pesaje." },
+  { id: "SEG-0004", finca: "Finca Santa María", nombre: "Potrero A", tipo: "Potrero", estado: "Activo", capacidad: 25, notas: "" },
+  { id: "SEG-0005", finca: "Finca La Esperanza", nombre: "Lote Ceba", tipo: "Lote", estado: "Activo", capacidad: 60, notas: "" },
 ];
 
 const findFarm = (farmName) =>
@@ -21,6 +58,7 @@ const normalize = (lot) => {
     estado: lot.estado || "Activo",
     capacidad: Math.max(0, Number(lot.capacidad) || 0),
     farmId: lot.farmId || farm?.id || "",
+    padreId: lot.padreId || "",
   };
 };
 
@@ -49,6 +87,30 @@ const write = (data) => {
 
 export const obtenerLotes = () => read();
 
+function validarPadre(lots, padreId, finca, id = null) {
+  if (!padreId) return;
+  if (padreId === id) throw new Error("Un segmento no puede depender de sí mismo.");
+  const padre = lots.find((lot) => lot.id === padreId);
+  if (!padre) throw new Error("El segmento padre no existe.");
+  if (padre.finca !== finca) throw new Error("El segmento padre debe pertenecer a la misma finca.");
+  let actual = padre;
+  while (actual?.padreId) {
+    if (actual.padreId === id) throw new Error("La jerarquía de segmentos no puede ser circular.");
+    actual = lots.find((lot) => lot.id === actual.padreId);
+  }
+}
+
+/** Ruta legible del segmento, por ejemplo "Lote Norte / Potrero 1". */
+export const rutaSegmento = (lote, lots = read()) => {
+  const partes = [];
+  let actual = lote;
+  while (actual) {
+    partes.unshift(actual.nombre);
+    actual = actual.padreId ? lots.find((lot) => lot.id === actual.padreId) : null;
+  }
+  return partes.join(" / ");
+};
+
 export const crearLote = (payload) => {
   const lots = read();
   const finca = String(payload?.finca || "").trim();
@@ -66,8 +128,10 @@ export const crearLote = (payload) => {
 
   if (duplicated) throw new Error("Ya existe un segmento activo con ese nombre en la finca seleccionada.");
 
+  validarPadre(lots, payload?.padreId, finca);
+
   const lote = normalize({
-    id: `LOT-${String(Date.now()).slice(-6)}`,
+    id: nextCode(lots),
     estado: "Activo",
     ...payload,
     finca,
@@ -101,6 +165,8 @@ export const actualizarLote = (id, payload) => {
   );
 
   if (duplicated) throw new Error("Ya existe otro segmento activo con ese nombre en la finca seleccionada.");
+
+  validarPadre(lots, next.padreId, next.finca, id);
 
   const updated = lots.map((lot) => (lot.id === id ? next : lot));
   write(updated);
