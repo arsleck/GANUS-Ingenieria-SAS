@@ -11,6 +11,7 @@ import PermisosCard from "../components/organizacion/PermisosCard";
 import ProcesosCard from "../components/organizacion/ProcesosCard";
 import TiposActividadCard from "../components/organizacion/TiposActividadCard";
 import CiclosVidaCard from "../components/organizacion/CiclosVidaCard";
+import IndicadoresNegocioCard from "../components/organizacion/IndicadoresNegocioCard";
 
 import "../styles/organizacion.css";
 
@@ -84,6 +85,10 @@ export default function Organizacion() {
 
 <section className="seccion-organizacion">
     <CiclosVidaCard />
+</section>
+
+<section className="seccion-organizacion">
+    <IndicadoresNegocioCard />
 </section>
 
 
