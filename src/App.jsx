@@ -2,7 +2,6 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
 
 import Login from "./pages/Login";
-import Registro from "./pages/Registro";
 import Dashboard from "./pages/Dashboard";
 import Inventario from "./pages/Inventario";
 import Pesaje from "./pages/Pesaje";
@@ -53,7 +52,6 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/registro" element={<Registro />} />
         <Route path="/" element={protectedRoute(<Dashboard />)} />
         <Route path="/organizacion" element={protectedRoute(<Organizacion />, "Grupo Empresarial")} />
         <Route path="/inventario" element={protectedRoute(<Inventario />, "Inventario")} />

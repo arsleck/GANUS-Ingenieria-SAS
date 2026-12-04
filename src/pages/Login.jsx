@@ -142,28 +142,6 @@ export default function Login() {
 
                     </p>
 
-                    <p className="registroTexto">
-
-                        ¿No tienes cuenta?
-
-                        <span
-
-                            className="btnRegistro"
-
-                            onClick={() =>
-
-                                navigate("/registro")
-
-                            }
-
-                        >
-
-                            Registrarse
-
-                        </span>
-
-                    </p>
-
                     <p className="textoInferior">
 
                         Controla, registra y optimiza todos los procesos de tu ganado desde un solo lugar.

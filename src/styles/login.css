@@ -380,34 +380,3 @@ color:#79BE24;
 
 }
 
-.registroTexto{
-
-margin-top:15px;
-
-text-align:center;
-
-color:#d8d8d8;
-
-font-size:15px;
-
-}
-
-.btnRegistro{
-
-color:#79BE24;
-
-font-weight:700;
-
-cursor:pointer;
-
-margin-left:6px;
-
-transition:.3s;
-
-}
-
-.btnRegistro:hover{
-
-text-decoration:underline;
-
-}
