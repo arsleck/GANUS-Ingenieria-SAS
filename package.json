@@ -12,7 +12,8 @@
     "api:dev": "node --watch --env-file-if-exists=server/.env server/index.js",
     "db:migrar": "node --env-file-if-exists=server/.env server/db/migrar.js",
     "test:api": "node --test server/test/",
-    "api:local": "node --env-file-if-exists=server/.env server/index.js --local"
+    "api:local": "node --env-file-if-exists=server/.env server/index.js --local",
+    "test": "vitest run"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^8.0.0",
