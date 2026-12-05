@@ -34,9 +34,7 @@ export async function crearLectorQR() {
     }
   }
 
-  // Son paquetes CommonJS: se toma la exportación sea cual sea el empaquetado.
-  const modulo = await import("jsqr");
-  const jsQR = typeof modulo.default === "function" ? modulo.default : modulo.default?.default;
+  const jsQR = await cargarJsQR();
   const lienzo = document.createElement("canvas");
   const contexto = lienzo.getContext("2d", { willReadFrequently: true });
   return async (video) => {
@@ -49,6 +47,41 @@ export async function crearLectorQR() {
     const imagen = contexto.getImageData(0, 0, lienzo.width, lienzo.height);
     return jsQR(imagen.data, imagen.width, imagen.height, { inversionAttempts: "dontInvert" })?.data ?? "";
   };
+}
+
+/** jsQR es un paquete CommonJS: se toma la exportación sea cual sea el empaquetado. */
+async function cargarJsQR() {
+  const modulo = await import("jsqr");
+  return typeof modulo.default === "function" ? modulo.default : modulo.default?.default;
+}
+
+/**
+ * Lee un QR de una foto (plan B cuando la cámara en vivo no está
+ * disponible): se toma con la cámara del teléfono y se analiza aquí.
+ */
+export async function leerQRDeImagen(archivo) {
+  const jsQR = await cargarJsQR();
+  const url = URL.createObjectURL(archivo);
+  try {
+    const imagen = new Image();
+    imagen.src = url;
+    await imagen.decode();
+    // Se prueba a dos tamaños: las fotos del celular son muy grandes.
+    for (const maximo of [1024, 1600]) {
+      const escala = Math.min(1, maximo / Math.max(imagen.naturalWidth, imagen.naturalHeight));
+      const lienzo = document.createElement("canvas");
+      lienzo.width = Math.round(imagen.naturalWidth * escala);
+      lienzo.height = Math.round(imagen.naturalHeight * escala);
+      const contexto = lienzo.getContext("2d", { willReadFrequently: true });
+      contexto.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      const datos = contexto.getImageData(0, 0, lienzo.width, lienzo.height);
+      const texto = jsQR(datos.data, datos.width, datos.height, { inversionAttempts: "attemptBoth" })?.data;
+      if (texto) return texto;
+    }
+    return "";
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 /** Imagen (data URL) con el QR de un texto. */

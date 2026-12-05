@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CameraOff, LoaderCircle, X } from "lucide-react";
+import { Camera, CameraOff, LoaderCircle, X } from "lucide-react";
 
-import { camaraDisponible, crearLectorQR } from "../../services/qrService";
+import { camaraDisponible, crearLectorQR, leerQRDeImagen } from "../../services/qrService";
 
 import "./EscanerQR.css";
 
@@ -19,6 +19,24 @@ export default function EscanerQR({ titulo = "Escanear código QR", ayuda, onLei
   useEffect(() => { alLeer.current = onLeido; }, [onLeido]);
   const [estado, setEstado] = useState(() => (camaraDisponible() ? "iniciando" : "sin-camara"));
   const [error, setError] = useState("");
+  const [leyendoFoto, setLeyendoFoto] = useState(false);
+  const [avisoFoto, setAvisoFoto] = useState("");
+
+  /** Plan B: foto con la cámara del teléfono, analizada aquí mismo. */
+  const leerFoto = async (archivo) => {
+    if (!archivo) return;
+    setLeyendoFoto(true);
+    setAvisoFoto("");
+    try {
+      const texto = await leerQRDeImagen(archivo);
+      if (texto) alLeer.current(texto);
+      else setAvisoFoto("No se encontró un código QR en la foto. Tómela más cerca y con buena luz.");
+    } catch {
+      setAvisoFoto("No fue posible leer la foto.");
+    } finally {
+      setLeyendoFoto(false);
+    }
+  };
 
   useEffect(() => {
     if (!camaraDisponible()) return undefined;
@@ -52,8 +70,8 @@ export default function EscanerQR({ titulo = "Escanear código QR", ayuda, onLei
         if (!activo) return;
         setEstado("sin-camara");
         setError(e?.name === "NotAllowedError"
-          ? "Se negó el permiso de la cámara. Actívelo en los ajustes del dispositivo."
-          : "No fue posible abrir la cámara.");
+          ? "Se negó el permiso de la cámara. Actívelo en los ajustes del dispositivo o tome una foto del código."
+          : `No fue posible abrir la cámara en vivo (${e?.name || "error"}). Tome una foto del código.`);
       }
     })();
 
@@ -86,6 +104,13 @@ export default function EscanerQR({ titulo = "Escanear código QR", ayuda, onLei
         )}
 
         {ayuda && <p className="escaner-qr__ayuda">{ayuda}</p>}
+
+        <label className={`escaner-qr__foto ${leyendoFoto ? "ocupado" : ""}`}>
+          {leyendoFoto ? <LoaderCircle size={18} className="girar" /> : <Camera size={18} />}
+          {leyendoFoto ? "Leyendo la foto…" : "Tomar foto del código"}
+          <input type="file" accept="image/*" capture="environment" disabled={leyendoFoto} onChange={(e) => { leerFoto(e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        {avisoFoto && <p className="escaner-qr__error">{avisoFoto}</p>}
       </div>
     </div>,
     document.body,
