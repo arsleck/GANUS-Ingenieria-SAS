@@ -33,6 +33,8 @@ import {
 
 } from "./authService";
 
+import { obtenerOrganizacion } from "./organizationStorageService";
+
 /**
  * ==========================================================
  * Login
@@ -107,6 +109,50 @@ export function logout() {
  */
 export function obtenerUsuarioSesion() {
 
-    return obtenerSesion();
+    const sesion = obtenerSesion();
+
+    if (!sesion) {
+
+        return null;
+
+    }
+
+    // El soporte interno no vive en el catálogo de usuarios.
+    if (sesion.interno) {
+
+        return sesion;
+
+    }
+
+    // El rol y el estado se toman del catálogo vigente, no de lo que
+    // quedó guardado en el navegador: si el usuario fue desactivado,
+    // eliminado o cambió de rol, la sesión se ajusta o se cierra.
+    const { users = [] } = obtenerOrganizacion();
+
+    const vigente = users.find((item) => item.id === sesion.id);
+
+    if (!vigente || vigente.estado === "Inactivo") {
+
+        cerrarSesion();
+
+        return null;
+
+    }
+
+    return {
+
+        ...sesion,
+
+        nombre: vigente.nombre,
+
+        rol: vigente.rol,
+
+        finca: vigente.finca ?? "",
+
+        grupoEmpresarial: vigente.grupoEmpresarial ?? "",
+
+        debeCompletarPerfil: Boolean(vigente.debeCompletarPerfil),
+
+    };
 
 }

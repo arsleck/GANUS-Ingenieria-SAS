@@ -1,20 +1,29 @@
 import { useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { obtenerUsuarioSesion } from "../services/sessionManager";
-import { puedeVer } from "../services/permissionGuard";
+import { esPerfilOperativo, puedeVer } from "../services/permissionGuard";
 import { indicadoresConfigurados } from "../services/indicadoresNegocioService";
 import CompletarPerfilModal from "../components/common/CompletarPerfilModal";
 import OnboardingIndicadoresModal from "../components/common/OnboardingIndicadoresModal";
 
 export default function ProtectedRoute({ children, permission }) {
   const location = useLocation();
-  const [usuario, setUsuario] = useState(() => obtenerUsuarioSesion());
+  const [completado, setCompletado] = useState(null);
+  // Se valida en cada navegación: sesión vencida o usuario desactivado → login.
+  const sesion = obtenerUsuarioSesion();
+  const usuario = sesion && completado?.id === sesion.id ? { ...sesion, ...completado } : sesion;
   const [conIndicadores, setConIndicadores] = useState(() => indicadoresConfigurados());
 
   if (!usuario) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
 
+  const operativo = esPerfilOperativo(usuario.rol);
+
+  // El Dashboard (sin permiso propio) es de oficina: el personal de
+  // campo entra siempre a su buzón de tareas.
+  if (!permission && operativo) return <Navigate to="/operativo" replace />;
+
   if (permission && !puedeVer(usuario.rol, permission)) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={operativo ? "/operativo" : "/"} replace />;
   }
 
   // Onboarding del administrador: 1) completar sus datos,
@@ -25,7 +34,7 @@ export default function ProtectedRoute({ children, permission }) {
     <>
       {children}
       {usuario.debeCompletarPerfil && (
-        <CompletarPerfilModal usuario={usuario} onCompletado={setUsuario} />
+        <CompletarPerfilModal usuario={usuario} onCompletado={setCompletado} />
       )}
       {definirIndicadores && (
         <OnboardingIndicadoresModal onCompletado={() => setConIndicadores(true)} />
