@@ -1,6 +1,38 @@
-import { Fingerprint, Dna, FileText } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Download, Fingerprint, Dna, FileText, QrCode } from "lucide-react";
 
 import { identificadoresDe, calcularEdad, obtenerCrias } from "../../services/activosService";
+import { generarQR } from "../../services/qrService";
+
+/**
+ * Etiqueta QR con el ID GANUS del activo: se imprime y se pega en el
+ * animal o equipo para identificarlo en campo con la cámara.
+ */
+function EtiquetaQR({ activo }) {
+  const [imagen, setImagen] = useState("");
+
+  useEffect(() => {
+    let vigente = true;
+    generarQR(activo.codigo, { tamano: 200 }).then((url) => vigente && setImagen(url)).catch(() => {});
+    return () => { vigente = false; };
+  }, [activo.codigo]);
+
+  return (
+    <section>
+      <h4><QrCode size={16} /> Etiqueta QR</h4>
+      <div className="ficha-qr">
+        {imagen ? <img src={imagen} alt={`QR de ${activo.codigo}`} /> : <span className="ficha-qr__vacio" />}
+        <div>
+          <strong>{activo.codigo}</strong>
+          <p>Imprímala y péguela en el activo: en campo se identifica escaneándola desde la tarea.</p>
+          {imagen && (
+            <a className="ficha-enlace" href={imagen} download={`QR-${activo.codigo}.png`}><Download size={14} /> Descargar etiqueta</a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 /**
  * Información complementaria del activo en la vista de detalle:
@@ -52,6 +84,8 @@ export default function FichaActivo({ activo, activos, onSeleccionar }) {
           </dl>
         </section>
       )}
+
+      {activo.codigo && <EtiquetaQR activo={activo} />}
 
       <section>
         <h4><FileText size={16} /> Documentos</h4>
