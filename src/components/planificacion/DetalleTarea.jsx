@@ -4,6 +4,7 @@ import { Ban, CheckCircle2, Clock, FileText, Pencil, Send, ShieldCheck } from "l
 import Modal from "../common/Modal";
 import { SEARCH_KEYS } from "../../constants/fieldEngineConstants";
 import { getFieldEngineResponseById } from "../../services/fieldEngineResponseService";
+import { getFieldEngineTemplates } from "../../services/fieldEngineService";
 import {
   ESTADOS,
   cancelarTarea,
@@ -11,6 +12,27 @@ import {
   publicarParaCampo,
   validarYMarcar,
 } from "../../services/planificacionService";
+
+/** Tipos de campo que resumen bien una captura en una línea. */
+const TIPOS_RESUMEN = ["number", "decimal", "list", "multiselect", "boolean", "short-text"];
+
+/**
+ * Datos capturados de un activo (los que no vienen precargados del
+ * inventario): permiten revisar el resultado sin abrir el registro.
+ */
+function resumenCaptura(respuesta, campos, limite = 2) {
+  if (!respuesta?.values) return [];
+  return campos
+    .filter((campo) => TIPOS_RESUMEN.includes(campo.type) && !campo.prefillFrom)
+    .map((campo) => {
+      const valor = respuesta.values[campo.key];
+      if (valor === undefined || valor === null || valor === "" || (Array.isArray(valor) && !valor.length)) return null;
+      const texto = Array.isArray(valor) ? valor.join(", ") : typeof valor === "boolean" ? (valor ? "Sí" : "No") : String(valor);
+      return { etiqueta: campo.name, valor: texto };
+    })
+    .filter(Boolean)
+    .slice(0, limite);
+}
 
 /**
  * Consulta de una tarea: datos, población con su avance de captura,
@@ -20,6 +42,10 @@ import {
 export default function DetalleTarea({ tarea, onClose, onEditar, onVerRespuesta, soloConsulta = false }) {
   const [error, setError] = useState("");
   const poblacion = useMemo(() => poblacionDeTarea(tarea), [tarea]);
+  const campos = useMemo(() => {
+    const plantilla = getFieldEngineTemplates().find((item) => item.id === tarea.formularioId);
+    return (plantilla?.sections ?? []).flatMap((seccion) => seccion.fields ?? []);
+  }, [tarea.formularioId]);
   const claves = SEARCH_KEYS.filter((clave) => tarea.clavesBusqueda?.includes(clave.id)).map((clave) => clave.name);
 
   const ejecutar = (accion) => {
@@ -63,13 +89,19 @@ export default function DetalleTarea({ tarea, onClose, onEditar, onVerRespuesta,
                 <strong>{activo.nombre}</strong>
                 <span>{activo.codigo} · {activo.identificador}</span>
                 {ejecucion ? (
-                  <small>
-                    <CheckCircle2 size={12} /> {new Date(ejecucion.fecha).toLocaleString("es-CO")} · {ejecucion.usuario}
+                  <>
+                    {resumenCaptura(respuesta, campos).map((dato) => (
+                      <em key={dato.etiqueta} className="plan-poblacion__dato">{dato.etiqueta}: <b>{dato.valor}</b></em>
+                    ))}
+                    <small className="plan-poblacion__registro">
+                      <CheckCircle2 size={12} />
+                      <span>{new Date(ejecucion.fecha).toLocaleString("es-CO", { dateStyle: "short", timeStyle: "short" })} · {ejecucion.usuario}</span>
+                    </small>
                     {respuesta && onVerRespuesta && (
                       <button type="button" className="plan-enlace" onClick={() => onVerRespuesta(respuesta)}><FileText size={12} /> Ver registro</button>
                     )}
-                  </small>
-                ) : <small><Clock size={12} /> Pendiente</small>}
+                  </>
+                ) : <small className="plan-poblacion__registro"><Clock size={12} /><span>Pendiente</span></small>}
               </li>
             );
           })}

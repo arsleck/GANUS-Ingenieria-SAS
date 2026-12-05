@@ -5,6 +5,8 @@ import { Plus } from "lucide-react";
 import Sidebar from "../layouts/Sidebar";
 import Navbar from "../layouts/Navbar";
 import PageHeader from "../components/common/PageHeader";
+import Modal from "../components/common/Modal";
+import FieldEngineResponseDetail from "../components/fieldengine/FieldEngineResponseDetail";
 import AsistenteTarea from "../components/planificacion/AsistenteTarea";
 import CalendarioPlanificacion from "../components/planificacion/CalendarioPlanificacion";
 import DetalleTarea from "../components/planificacion/DetalleTarea";
@@ -58,6 +60,7 @@ export default function Planificacion() {
     return alerta ? asistenteDesdeAlerta(alerta, obtenerFincaContexto()) : null;
   });
   const [seleccionada, setSeleccionada] = useState(null);
+  const [respuesta, setRespuesta] = useState(null);
 
   useEffect(() => {
     const refrescar = () => setVersion((v) => v + 1);
@@ -195,7 +198,13 @@ export default function Planificacion() {
           tarea={tareasFinca.find((t) => t.id === seleccionada.id) ?? seleccionada}
           onClose={() => setSeleccionada(null)}
           onEditar={(tarea) => { setSeleccionada(null); setAsistente({ inicial: paraEditar(tarea), tareaId: tarea.id }); }}
+          onVerRespuesta={setRespuesta}
         />
+      )}
+      {respuesta && (
+        <Modal isOpen titulo={`Registro ${respuesta.context?.recordCode ?? ""}`} onClose={() => setRespuesta(null)}>
+          <FieldEngineResponseDetail response={respuesta} />
+        </Modal>
       )}
     </>
   );

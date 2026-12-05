@@ -281,3 +281,11 @@ button.plan-dia__titulo:hover strong { color: #3f6f12; text-decoration: underlin
 .plan-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .plan-chips button { min-height: 32px; padding: 0 12px; border: 1px solid #d8dee6; border-radius: 99px; background: #fff; font: inherit; font-size: 0.8rem; color: #4a5568; cursor: pointer; }
 .plan-chips button.activo { border-color: #76b82a; background: #76b82a; color: #fff; font-weight: 700; }
+
+/* Tarjetas de la población: icono alineado y datos capturados */
+.plan-poblacion small.plan-poblacion__registro { display: grid; grid-template-columns: 14px 1fr; align-items: start; gap: 4px; flex-wrap: nowrap; }
+.plan-poblacion__registro svg { margin-top: 2px; }
+.plan-poblacion__dato { font-style: normal; color: #3f6b12; }
+.plan-poblacion__dato b { font-weight: 700; }
+.plan-poblacion .plan-enlace { justify-self: start; }
+[data-ganus-theme="oscuro"] .plan-poblacion__dato { color: #b8dc8f; }
