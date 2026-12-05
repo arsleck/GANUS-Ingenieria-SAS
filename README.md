@@ -13,12 +13,14 @@ Este repositorio parte de GANUS Frontend v2.0 e incorpora la corrección de los 
 
 No hace falta instalar nada en el computador: la web y la API ya están publicadas, y web y celular comparten los mismos datos.
 
-1. **Web:** abra https://ganus-ingenieria-sas.vercel.app e ingrese con **Administrador1** / **123456**. El sistema pide completar el perfil (nombre, correo y nueva contraseña), como exige el hallazgo OR-05. Luego elija los indicadores del negocio que mostrará el Dashboard.
-2. **APK:** descargue `GANUS.apk` desde [Releases](../../releases) e instálelo en un Android (permita instalar apps de origen desconocido). La app ya viene conectada al servidor: en la pantalla de ingreso debe decir *Conectado al servidor de GANUS*.
+> **Clave del dispositivo:** la API está protegida y solo sincroniza con dispositivos que tengan la clave. Por seguridad no se publica en este repositorio: se entrega en el correo de la prueba.
+
+1. **Web:** abra https://ganus-ingenieria-sas.vercel.app. En la pantalla de ingreso pulse **Falta la clave del servidor**, pegue la clave recibida y pulse **Guardar y sincronizar**. Luego ingrese con **Administrador1** / **123456**. El sistema pide completar el perfil (nombre, correo y nueva contraseña), como exige el hallazgo OR-05. Luego elija los indicadores del negocio que mostrará el Dashboard.
+2. **APK:** descargue `GANUS.apk` desde [Releases](../../releases) e instálelo en un Android (permita instalar apps de origen desconocido). Para vincularlo sin escribir: en la web, **Configuración → Servidor y sincronización → Mostrar QR de vinculación**; en el celular, **Conectar con el servidor → Vincular escaneando un QR**. Debe quedar *Conectado al servidor de GANUS*.
 3. **Prueba de 5 minutos** (oficina → campo → seguimiento):
    1. En la web, **Organización → Usuarios → Nuevo Usuario**: cree un operario con rol *Operador*.
    2. **Planificación → Nueva tarea**: tarea masiva con el formulario *Registro de peso*, el operario como recurso y filtro *Especie / tipo = Bovino*. Revise el alcance, pulse **Probar tarea** y publíquela para campo.
-   3. En el celular, ingrese con el operario: la tarea aparece en su buzón. Busque un animal por su chapeta o por voz, capture y use **Guardar y siguiente**. También funciona en modo avión; al reconectar se sincroniza sola.
+   3. En el celular, ingrese con el operario: la tarea aparece en su buzón. Toque un animal en el tablero (o búsquelo por chapeta, voz o su etiqueta QR), capture el peso y use **Guardar y siguiente**. También funciona en modo avión; al reconectar se sincroniza sola.
    4. En la web, **Seguimiento Operativo** muestra el avance y las capturas de la tarea.
    5. En el celular, pulse **ALERTA** y reporte una novedad: llega a **Planificación**. Con una regla de alerta configurada, se convierte sola en una tarea.
 4. **Cada hallazgo, uno por uno:** [docs/TRAZABILIDAD.md](docs/TRAZABILIDAD.md) indica dónde verlo y cómo comprobarlo, incluidos los casos de prueba CP-01 a CP-14.
