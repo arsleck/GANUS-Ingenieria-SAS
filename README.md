@@ -63,7 +63,7 @@ Los operarios entran directamente a **GANUS Operativo** (`/operativo`), la vista
 | Planificación | Tareas unitarias y masivas: formulario, clave de búsqueda (no editable), recurso, contexto, fechas y prioridad. Segmentación previa (todos, porcentaje o filtros), alcance estimado, vista previa, **Probar tarea**, estados Borrador → Validada → Programada → Disponible → En ejecución → Completada / Cancelada y periodicidad. Calendario con vistas de día, semana y mes (con las repeticiones futuras proyectadas), alertas de campo convertibles en tareas y **reglas automáticas** que convierten una alerta en tarea inmediata según su tipo y prioridad. |
 | Seguimiento Operativo | Totales (tareas, vencidas, en curso, pendientes), cumplimiento y su tendencia semanal, gráficas, tablero por estado, filtros (estado, tipo, vencimiento, recurso, prioridad, proceso) y consulta de lo registrado en cada tarea. |
 | Dashboard táctico | Resumen de la operación e **indicadores del negocio** elegidos en el onboarding (inventario, peso, preñez, nacimientos, mortalidad, vacunación, leche, capturas, cumplimiento, vencidas, alertas), cada uno con meta opcional y semáforo. |
-| GANUS Operativo | Buzón por prioridad, progreso del periodo, búsqueda del activo por clave (RFID, chapeta, código) o por voz dentro de la población de la tarea, datos precargados, **Guardar y siguiente**, dictado por campo, alertas con foto/video/audio e indicador de conexión y sincronización. |
+| GANUS Operativo | Buzón por prioridad, progreso del periodo, identificación del activo en un **tablero táctil** (pendientes / registrados / todos), por clave escrita (RFID, chapeta, código), lector RFID, **QR con la cámara** o voz dentro de la población de la tarea, datos precargados (la identidad del animal queda bloqueada y la fecha y hora se completan solas), **Guardar y siguiente**, dictado por campo, alertas con foto/video/audio e indicador de conexión y sincronización. |
 
 ## Datos y sincronización
 
@@ -110,7 +110,7 @@ Las contraseñas viajan y se guardan solo cifradas; la API rechaza usuarios con 
 
 **Despliegue:** el proyecto incluye `vercel.json`. Al importarlo en Vercel con las variables `DATABASE_URL` (y `GANUS_API_KEY`), se publica la app web y la API en `/api` con HTTPS. Para un celular en la misma red Wi-Fi también sirve `http://<IP del computador>:3001`.
 
-Si la API exige clave, cada dispositivo la escribe en **Servidor y sincronización**. Para que el APK la traiga de fábrica, defina `VITE_GANUS_API_KEY` en un `.env.production.local` (no se sube al repositorio) antes de compilarlo. Esa clave queda dentro del APK: protege la API del acceso casual, no es un secreto fuerte. Por eso no conviene ponerla en el build de la web publicada.
+Si la API exige clave, cada dispositivo la escribe en **Servidor y sincronización** (el inicio de sesión avisa «Falta la clave del servidor»). La forma más cómoda es el **QR de vinculación**: en un equipo ya conectado, **Configuración → Servidor y sincronización → Mostrar QR de vinculación**; en el celular, **Conectar con el servidor → Vincular escaneando un QR** carga dirección y clave y sincroniza. Para que el APK la traiga de fábrica, defina `VITE_GANUS_API_KEY` en un `.env.production.local` (no se sube al repositorio) antes de compilarlo. Esa clave queda dentro del APK: protege la API del acceso casual, no es un secreto fuerte. Por eso no conviene ponerla en el build de la web publicada.
 
 ## Pruebas e integración continua
 
@@ -150,7 +150,7 @@ npm run apk:release   # APK de producción: android/app/build/outputs/apk/releas
 2. Copie `android/keystore.properties.example` a `android/keystore.properties` y escriba la contraseña.
 3. Ejecute `npm run apk:release`. Sin `keystore.properties`, Gradle genera el APK release sin firmar.
 
-La aplicación solicita los permisos de cámara (evidencia fotográfica y video) y micrófono (búsqueda y dictado por voz, audio en alertas) cuando se usan por primera vez. Los lectores RFID o de código de barras que funcionan como teclado (Bluetooth/USB) escriben la clave directamente en el buscador de la tarea.
+La aplicación solicita los permisos de cámara (evidencia fotográfica y video) y micrófono (búsqueda y dictado por voz, audio en alertas) cuando se usan por primera vez. La cámara también lee códigos QR: las etiquetas de los animales (**Inventario → ficha del animal → Etiqueta QR**, con el ID GANUS), los campos tipo QR de los formularios y el QR de vinculación. Los lectores RFID o de código de barras que funcionan como teclado (Bluetooth/USB) escriben la clave directamente en el buscador de la tarea.
 
 ## Estructura
 
