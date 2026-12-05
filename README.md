@@ -53,6 +53,8 @@ La plataforma se entrega con una única cuenta de cliente: usuario **Administrad
 
 Las contraseñas se guardan cifradas (PBKDF2-SHA256 con sal), nunca en texto plano. Los usuarios creados en un dispositivo se sincronizan, así que pueden ingresar desde cualquier celular conectado al mismo servidor.
 
+Rutas protegidas: sin sesión vigente toda ruta lleva al ingreso. La sesión vence tras 30 minutos sin uso o 12 horas en total, también si el navegador o la app se cerraron, así que un equipo compartido no reabre la cuenta anterior. En cada navegación el rol y el estado se leen del catálogo de usuarios (un usuario desactivado sale de inmediato), cada módulo exige su permiso y el personal de campo entra siempre a su buzón de **GANUS Operativo**, nunca al Dashboard de oficina.
+
 Los operarios entran directamente a **GANUS Operativo** (`/operativo`), la vista móvil de campo. Administradores y supervisores también la tienen en el menú para ejecutar las tareas que se asignen a sí mismos.
 
 ## Módulos
