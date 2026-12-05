@@ -78,6 +78,7 @@ export default function DynamicFormRenderer({
   valoresIniciales,
   submitLabel,
   permitirBorrador = true,
+  camposBloqueados = [],
 }) {
   const initialValues = useMemo(
     () => ({ ...getInitialValues(template), ...(valoresIniciales || {}) }),
@@ -291,6 +292,7 @@ export default function DynamicFormRenderer({
                   error={errors[field.key]}
                   catalogs={catalogs}
                   onChange={handleFieldChange}
+                  bloqueado={camposBloqueados.includes(field.key)}
                 />
               ))}
             </div>

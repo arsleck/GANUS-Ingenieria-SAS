@@ -89,3 +89,37 @@ export function precargarValores(template, activo) {
   });
   return valores;
 }
+
+/** Atributos que identifican al activo: en campo no se reescriben. */
+const ATRIBUTOS_IDENTIDAD = ["nombre", "codigo", "rfid", "chapeta", "tipo"];
+
+/**
+ * Campos del formulario que muestran la identidad del activo ya
+ * precargada. Se bloquean en la captura para que el registro
+ * siempre coincida con el animal identificado; los cambios de
+ * nombre o identificadores se hacen en Inventario.
+ */
+export function camposDeIdentidad(template, valores = {}) {
+  return (template?.sections ?? [])
+    .flatMap((section) => section.fields ?? [])
+    .filter((field) => ATRIBUTOS_IDENTIDAD.includes(field.prefillFrom) && valores[field.key])
+    .map((field) => field.key);
+}
+
+/**
+ * Fecha y hora del registro: en campo se completan con el momento
+ * de la captura (el operador puede ajustarlas si registra tarde).
+ */
+export function valoresDelMomento(template, ahora = new Date()) {
+  const dos = (n) => String(n).padStart(2, "0");
+  const dia = `${ahora.getFullYear()}-${dos(ahora.getMonth() + 1)}-${dos(ahora.getDate())}`;
+  const valores = {};
+  (template?.sections ?? []).forEach((section) => {
+    (section.fields ?? []).forEach((field) => {
+      if (field.prefillFrom) return;
+      if (field.type === "date") valores[field.key] = dia;
+      if (field.type === "datetime") valores[field.key] = `${dia}T${dos(ahora.getHours())}:${dos(ahora.getMinutes())}`;
+    });
+  });
+  return valores;
+}

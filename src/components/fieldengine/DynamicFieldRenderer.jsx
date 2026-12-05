@@ -5,6 +5,7 @@ import {
   Check,
   FileText,
   Image,
+  Lock,
   MapPin,
   PenTool,
   QrCode,
@@ -12,6 +13,7 @@ import {
   Video,
 } from "lucide-react";
 
+import EscanerQR from "../common/EscanerQR";
 import { escuchar, vozDisponible } from "../../services/vozService";
 import { prepararEvidencia } from "../../services/evidenciaService";
 
@@ -53,6 +55,7 @@ export default function DynamicFieldRenderer({
   error,
   catalogs,
   onChange,
+  bloqueado = false,
 }) {
   const catalog = catalogs.find(
     (catalogItem) => catalogItem.id === field.catalogId
@@ -65,8 +68,9 @@ export default function DynamicFieldRenderer({
   };
 
   const [escuchando, setEscuchando] = useState(false);
+  const [escaneando, setEscaneando] = useState(false);
   const [avisoMedia, setAvisoMedia] = useState("");
-  const dictable = TIPOS_DICTABLES.includes(field.type) && field.captureMethods?.includes("voice") && vozDisponible();
+  const dictable = !bloqueado && TIPOS_DICTABLES.includes(field.type) && field.captureMethods?.includes("voice") && vozDisponible();
 
   /** Captura por voz: números para campos numéricos, texto para el resto. */
   const dictar = async () => {
@@ -99,6 +103,16 @@ export default function DynamicFieldRenderer({
   };
 
   const renderField = () => {
+    // Dato que viene del inventario: se muestra, pero no se cambia aquí.
+    if (bloqueado) {
+      return (
+        <div className="dynamic-field__bloqueado" title="Dato tomado del inventario">
+          <Lock size={15} />
+          <span>{value || "—"}</span>
+        </div>
+      );
+    }
+
     switch (field.type) {
       case "short-text":
         return (
@@ -422,11 +436,7 @@ export default function DynamicFieldRenderer({
           <button
             type="button"
             className="dynamic-field__capture"
-            onClick={() =>
-              handleValueChange(
-                `QR-${Date.now()}`
-              )
-            }
+            onClick={() => setEscaneando(true)}
           >
             <QrCode size={19} />
 
@@ -504,7 +514,7 @@ export default function DynamicFieldRenderer({
           </button>
         )}
 
-        {!dictable && field.captureMethods?.length > 0 && (
+        {!dictable && !bloqueado && field.captureMethods?.length > 0 && (
           <span className="dynamic-field__method">
             {field.captureMethods.length} método
             {field.captureMethods.length !== 1 ? "s" : ""}
@@ -532,6 +542,14 @@ export default function DynamicFieldRenderer({
       )}
 
       {avisoMedia && <span className="dynamic-field__error">{avisoMedia}</span>}
+
+      {escaneando && (
+        <EscanerQR
+          titulo={field.name}
+          onLeido={(texto) => { setEscaneando(false); handleValueChange(texto); }}
+          onCerrar={() => setEscaneando(false)}
+        />
+      )}
 
       {error && (
         <span className="dynamic-field__error">
