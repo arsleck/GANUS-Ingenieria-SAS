@@ -15,6 +15,25 @@ import IndicadoresNegocioCard from "../components/organizacion/IndicadoresNegoci
 
 import "../styles/organizacion.css";
 
+// Secciones de la página, en orden. El índice superior permite
+// saltar a cada una sin recorrer toda la página.
+const SECCIONES = [
+  { id: "grupos", titulo: "Grupos empresariales", Componente: GrupoEmpresarialCard },
+  { id: "fincas", titulo: "Fincas", Componente: FincasCard },
+  { id: "segmentacion", titulo: "Segmentación física", Componente: SegmentacionCard },
+  { id: "usuarios", titulo: "Usuarios", Componente: UsuariosCard },
+  { id: "roles", titulo: "Roles", Componente: RolesCard },
+  { id: "permisos", titulo: "Permisos", Componente: PermisosCard },
+  { id: "procesos", titulo: "Procesos", Componente: ProcesosCard },
+  { id: "actividades", titulo: "Tipos de actividad", Componente: TiposActividadCard },
+  { id: "ciclos", titulo: "Ciclos de vida", Componente: CiclosVidaCard },
+  { id: "indicadores", titulo: "Indicadores del negocio", Componente: IndicadoresNegocioCard },
+];
+
+const irASeccion = (id) => {
+  document.getElementById(`org-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 export default function Organizacion() {
 
     return (
@@ -37,60 +56,19 @@ export default function Organizacion() {
 
                 <ResumenOrganizacion />
 
-<section className="seccion-organizacion">
+                <nav className="organizacion-indice" aria-label="Secciones de Organización">
+                    {SECCIONES.map(({ id, titulo }) => (
+                        <button key={id} type="button" onClick={() => irASeccion(id)}>
+                            {titulo}
+                        </button>
+                    ))}
+                </nav>
 
-    <GrupoEmpresarialCard />
-
-</section>
-
-<section className="seccion-organizacion">
-
-    <FincasCard />
-
-</section>
-
-<section className="seccion-organizacion">
-    <SegmentacionCard />
-</section>
-
-<section className="seccion-organizacion">
-
-    <UsuariosCard /> 
-
-</section>
-
-<section className="seccion-organizacion">
-
-    <RolesCard /> 
-
-</section>
-
-<section className="seccion-organizacion">
-
-    <PermisosCard /> 
-
-</section>
-
-<section className="seccion-organizacion">
-
-    <ProcesosCard />
-
-</section>
-
-<section className="seccion-organizacion">
-
-    <TiposActividadCard />
-
-</section>
-
-<section className="seccion-organizacion">
-    <CiclosVidaCard />
-</section>
-
-<section className="seccion-organizacion">
-    <IndicadoresNegocioCard />
-</section>
-
+                {SECCIONES.map(({ id, Componente }) => (
+                    <section key={id} id={`org-${id}`} className="seccion-organizacion">
+                        <Componente />
+                    </section>
+                ))}
 
             </main>
 

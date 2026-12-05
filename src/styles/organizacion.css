@@ -205,3 +205,58 @@
   .ciclo-etapa { grid-template-columns: 28px 1fr 80px; }
   .ciclo-etapa input:nth-of-type(3) { grid-column: 2 / 4; }
 }
+
+/* Índice de secciones: acceso directo a cada bloque de la página */
+.organizacion-indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 10px 12px;
+  border: 1px solid #e3e8ef;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.organizacion-indice button {
+  padding: 7px 14px;
+  border: 1px solid #d8dee6;
+  border-radius: 999px;
+  background: #fff;
+  color: #173f70;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.organizacion-indice button:hover {
+  border-color: #76b82a;
+  color: #4d7f12;
+}
+
+.seccion-organizacion {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 900px) {
+  .organizacion-indice {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .organizacion-indice button {
+    flex-shrink: 0;
+  }
+}
+
+[data-ganus-theme="oscuro"] .organizacion-indice {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(16, 30, 50, 0.92);
+}
+
+[data-ganus-theme="oscuro"] .organizacion-indice button {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: inherit;
+}
