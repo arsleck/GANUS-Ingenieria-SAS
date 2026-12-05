@@ -350,7 +350,7 @@ useEffect(() => {
             </div>
 
             <div className="configuracion-columna">
-              <ServidorSincronizacion />
+              <ServidorSincronizacion permitirCompartir />
 
               <article className="configuracion-panel">
                 <EncabezadoPanel

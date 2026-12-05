@@ -122,6 +122,9 @@ async function llamarApi(ruta, { metodo = "GET", cuerpo, servidor = obtenerServi
 export async function probarServidor(servidor = obtenerServidor()) {
   const salud = await llamarApi("/api/salud", { servidor });
   if (!salud.ok) throw new Error(`Base de datos ${salud.baseDeDatos ?? "no disponible"}.`);
+  if (salud.requiereClave && !String(servidor.clave ?? "").trim()) {
+    throw new Error("Este servidor exige la clave del dispositivo. Ingrésela o escanee el QR de vinculación.");
+  }
   // Valida también la clave con una ruta protegida.
   const resumen = await llamarApi("/api/resumen", { servidor });
   return { ...salud, ...resumen };

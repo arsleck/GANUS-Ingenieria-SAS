@@ -29,3 +29,23 @@ html[data-ganus-theme="oscuro"] .servidor-sync__campo input { background: transp
   .servidor-sync__acciones { flex-direction: column-reverse; }
   .servidor-sync__boton { justify-content: center; width: 100%; }
 }
+
+/* Vinculación por QR y clave */
+.servidor-sync__qr { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 1px dashed #76b82a; border-radius: 12px; background: #f7fbf2; color: #3f6b12; font: inherit; text-align: left; cursor: pointer; }
+.servidor-sync__qr span { display: grid; gap: 2px; }
+.servidor-sync__qr strong { font-size: 0.9rem; }
+.servidor-sync__qr small { color: #5b6b7f; font-size: 0.76rem; }
+.servidor-sync__qr:disabled { opacity: 0.55; cursor: not-allowed; }
+.servidor-sync__separador { display: flex; align-items: center; gap: 10px; color: #98a2b3; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.servidor-sync__separador::before, .servidor-sync__separador::after { content: ""; flex: 1; height: 1px; background: #e3e8ef; }
+.servidor-sync__etiqueta { display: inline-flex; align-items: center; gap: 6px; }
+.servidor-sync__clave { position: relative; display: block; }
+.servidor-sync__clave input { width: 100%; box-sizing: border-box; padding-right: 44px; }
+.servidor-sync__clave button { position: absolute; top: 50%; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; transform: translateY(-50%); border: 0; border-radius: 8px; background: transparent; color: #5b6b7f; cursor: pointer; }
+.servidor-sync__campo--error input { border-color: #f04438; }
+.servidor-sync__vinculo { display: grid; justify-items: center; gap: 12px; padding-top: 6px; border-top: 1px solid #edf0f4; }
+.servidor-sync__vinculo figure { display: grid; justify-items: center; gap: 8px; margin: 0; }
+.servidor-sync__vinculo img { width: 220px; height: 220px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgba(23, 63, 112, 0.12); }
+.servidor-sync__vinculo figcaption { max-width: 320px; color: #5b6b7f; font-size: 0.78rem; text-align: center; }
+html[data-ganus-theme="oscuro"] .servidor-sync__qr { background: rgba(118, 184, 42, 0.08); color: #b8dc8f; }
+html[data-ganus-theme="oscuro"] .servidor-sync__vinculo { border-color: rgba(255, 255, 255, 0.1); }

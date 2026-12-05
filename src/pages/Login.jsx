@@ -189,7 +189,7 @@ export default function Login() {
 
                                 ? <><Cloud size={15} /> Conectado al servidor de GANUS</>
 
-                                : <><CloudOff size={15} /> {sync.servidor ? "Sin conexión con el servidor" : "Conectar con el servidor"}</>}
+                                : <><CloudOff size={15} /> {!sync.servidor ? "Conectar con el servidor" : /clave/i.test(sync.error ?? "") ? "Falta la clave del servidor: toque para vincular" : "Sin conexión con el servidor"}</>}
 
                     </button>
 
