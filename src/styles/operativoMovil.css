@@ -176,3 +176,25 @@
   background: #e5484d !important; color: #fff !important; box-shadow: 0 6px 18px rgba(229, 72, 77, 0.45);
   text-transform: uppercase; font-size: 0.68rem !important;
 }
+
+/* Identificación: tablero táctil, búsqueda y QR */
+.movil-ayuda { margin: -4px 0 0; color: #5b6b62; font-size: 0.82rem; }
+.movil-entrada__lupa { flex-shrink: 0; margin-left: 12px; color: #8aa38f; }
+.movil-entrada input { padding-left: 8px; }
+.movil-entrada button.movil-entrada__qr { border-left: 1px solid #e3efd6; background: #f3f9ec; }
+.movil-tablero__vistas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: #f1f5ee; }
+.movil-tablero__vistas button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: #4a5568; font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.movil-tablero__vistas button b { padding: 1px 7px; border-radius: 99px; background: #e2e8df; font-size: 0.72rem; }
+.movil-tablero__vistas button.activo { background: #fff; color: #1f6b3a; box-shadow: 0 1px 4px rgba(31, 107, 58, 0.15); }
+.movil-tablero__vistas button.activo b { background: #dcefc7; }
+.movil-tablero__titulo { margin: 0; color: #5b6b62; font-size: 0.82rem; font-weight: 700; }
+.movil-tablero { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; max-height: 420px; margin: 0; padding: 0; overflow-y: auto; }
+.movil-tablero button { position: relative; display: grid; gap: 2px; width: 100%; min-height: 76px; padding: 12px; border: 1px solid #dfe8dc; border-radius: 14px; background: #fff; font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, transform 0.1s; }
+.movil-tablero button:active { transform: scale(0.97); }
+.movil-tablero button:hover { border-color: #79be24; }
+.movil-tablero button strong { padding-right: 18px; font-size: 0.95rem; }
+.movil-tablero button span { color: #2f6b1f; font-size: 0.78rem; font-weight: 700; }
+.movil-tablero button small { overflow: hidden; color: #7a8a80; font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
+.movil-tablero button.hecho { border-color: #cfe5b5; background: #f3f9ec; }
+.movil-tablero__check { position: absolute; top: 10px; right: 10px; color: #4c9a1a; }
+.movil-tablero .plan-vacio { grid-column: 1 / -1; }

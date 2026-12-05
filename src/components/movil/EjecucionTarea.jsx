@@ -1,19 +1,21 @@
 import { useMemo, useRef, useState } from "react";
-import { ArrowLeft, CheckCircle2, Mic, ScanLine, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Mic, QrCode, Search, X } from "lucide-react";
 
+import EscanerQR from "../common/EscanerQR";
 import DynamicFormRenderer from "../fieldengine/DynamicFormRenderer";
 import { SEARCH_KEYS } from "../../constants/fieldEngineConstants";
 import { calcularEdad, identificadoresDe } from "../../services/activosService";
 import { getFieldEngineCatalogs, getPublishedTemplateById } from "../../services/fieldEngineService";
 import { createFieldEngineResponse } from "../../services/fieldEngineResponseService";
-import { buscarPorClaves, precargarValores } from "../../services/precargaService";
+import { buscarPorClaves, camposDeIdentidad, precargarValores, valoresDelMomento } from "../../services/precargaService";
 import { poblacionDeTarea, registrarEjecucion } from "../../services/planificacionService";
 import { registrarOperacion } from "../../services/sincronizacionService";
 import { escuchar, normalizarClaveDictada, vozDisponible } from "../../services/vozService";
 
 /**
  * Ejecución de una tarea en campo (GO-02, GO-03):
- * identificar el activo por clave (RFID, chapeta, código o voz) →
+ * identificar el activo (tablero táctil, clave escrita, lector RFID,
+ * QR con la cámara o voz) →
  * datos precargados → capturar → guardar y siguiente.
  * La búsqueda se limita a la población que definió Planificación.
  */
@@ -27,14 +29,24 @@ export default function EjecucionTarea({ tarea, usuario, onVolver }) {
   const [activo, setActivo] = useState(() => (tarea.tipo === "Unitaria" ? poblacion[0] ?? null : null));
   const [aviso, setAviso] = useState(null);
   const [escuchando, setEscuchando] = useState(false);
+  const [escaneando, setEscaneando] = useState(false);
+  const [vista, setVista] = useState("pendientes");
   const entrada = useRef(null);
 
   const ejecutados = tarea.ejecuciones ?? {};
   const atendidos = Object.keys(ejecutados).length;
   const porcentaje = poblacion.length ? Math.round((atendidos / poblacion.length) * 100) : 0;
-  const resultados = termino.trim() ? buscarPorClaves(termino, claveActiva ? [claveActiva] : tarea.clavesBusqueda, { universo: poblacion }) : [];
+  const clavesBusqueda = claveActiva ? [claveActiva] : tarea.clavesBusqueda;
+  const resultados = termino.trim() ? buscarPorClaves(termino, clavesBusqueda, { universo: poblacion, limite: poblacion.length }) : [];
   const pendientes = poblacion.filter((item) => !ejecutados[item.id]);
-  const valoresPrecargados = useMemo(() => precargarValores(formulario, activo), [formulario, activo]);
+  const registrados = poblacion.filter((item) => ejecutados[item.id]);
+  // Con un término escrito el tablero muestra las coincidencias; sin él, la pestaña elegida.
+  const tablero = termino.trim() ? resultados : vista === "pendientes" ? pendientes : vista === "registrados" ? registrados : poblacion;
+  const valoresPrecargados = useMemo(
+    () => (activo ? { ...valoresDelMomento(formulario), ...precargarValores(formulario, activo) } : {}),
+    [formulario, activo],
+  );
+  const bloqueados = useMemo(() => camposDeIdentidad(formulario, valoresPrecargados), [formulario, valoresPrecargados]);
 
   const seleccionar = (item) => {
     setTermino("");
@@ -46,15 +58,29 @@ export default function EjecucionTarea({ tarea, usuario, onVolver }) {
     setActivo(item);
   };
 
+  /** Busca con una clave leída (voz o QR): si hay un único activo, lo abre. */
+  const buscarClaveLeida = (texto, claves = clavesBusqueda) => {
+    const encontrados = buscarPorClaves(texto, claves, { universo: poblacion });
+    if (encontrados.length === 1) seleccionar(encontrados[0]);
+    else {
+      setTermino(texto);
+      if (!encontrados.length) setAviso({ tipo: "error", texto: `Ningún activo de esta tarea tiene la clave «${texto}».` });
+    }
+  };
+
+  const alLeerQR = (texto) => {
+    setEscaneando(false);
+    // La etiqueta QR lleva el ID GANUS: se busca en todas las claves.
+    buscarClaveLeida(texto.trim(), null);
+  };
+
   const buscarPorVoz = async () => {
     setEscuchando(true);
     setAviso(null);
     try {
       const texto = normalizarClaveDictada(await escuchar());
       if (!texto) return;
-      const encontrados = buscarPorClaves(texto, claveActiva ? [claveActiva] : tarea.clavesBusqueda, { universo: poblacion });
-      if (encontrados.length === 1) seleccionar(encontrados[0]);
-      else setTermino(texto);
+      buscarClaveLeida(texto);
     } catch (error) {
       setAviso({ tipo: "error", texto: error.message });
     } finally {
@@ -120,66 +146,67 @@ export default function EjecucionTarea({ tarea, usuario, onVolver }) {
         </section>
       ) : !activo ? (
         <section className="movil-tarjeta movil-busqueda">
-          <h3>1. Buscar activo por clave</h3>
+          <h3>1. Identifique el animal</h3>
+          <p className="movil-ayuda">Tóquelo en el tablero, escanee su QR, use el lector RFID o escriba su clave.</p>
           <div className="movil-claves">
-            <button type="button" className={!claveActiva ? "activo" : ""} onClick={() => setClaveActiva("")}>Todas</button>
+            <button type="button" className={!claveActiva ? "activo" : ""} onClick={() => setClaveActiva("")}>Todas las claves</button>
             {claves.map((clave) => (
               <button type="button" key={clave.id} className={claveActiva === clave.id ? "activo" : ""} onClick={() => setClaveActiva(clave.id)}>{clave.name}</button>
             ))}
           </div>
-          <label className="movil-entrada">
+          <div className="movil-entrada">
+            <Search size={18} className="movil-entrada__lupa" />
             <input
               ref={entrada}
-              autoFocus
               value={termino}
-              onChange={(e) => setTermino(e.target.value)}
+              onChange={(e) => { setTermino(e.target.value); setAviso(null); }}
               onKeyDown={(e) => {
                 // Los lectores RFID/código de barras escriben la clave y envían Enter.
                 if (e.key === "Enter" && resultados.length) { e.preventDefault(); seleccionar(resultados[0]); }
               }}
-              placeholder="Escanee o ingrese la clave"
+              placeholder="Nombre, ID o RFID"
               aria-label="Clave del activo"
+              autoComplete="off"
             />
-            {termino ? (
-              <button type="button" onClick={() => setTermino("")} aria-label="Limpiar"><X size={18} /></button>
-            ) : (
-              <button type="button" onClick={() => entrada.current?.focus()} aria-label="Usar lector"><ScanLine size={18} /></button>
-            )}
-          </label>
+            {termino && <button type="button" onClick={() => setTermino("")} aria-label="Limpiar búsqueda"><X size={18} /></button>}
+            <button type="button" className="movil-entrada__qr" onClick={() => setEscaneando(true)} aria-label="Escanear QR con la cámara"><QrCode size={20} /></button>
+          </div>
           {vozDisponible() && (
             <button type="button" className={`movil-voz ${escuchando ? "activo" : ""}`} onClick={buscarPorVoz} disabled={escuchando}>
               <Mic size={18} /> {escuchando ? "Escuchando…" : "Hablar para buscar"}
             </button>
           )}
-          {termino.trim() && (
-            <ul className="movil-resultados">
-              {resultados.map((item) => (
+
+          {termino.trim() ? (
+            <p className="movil-tablero__titulo">{resultados.length} coincidencia(s) con «{termino.trim()}»</p>
+          ) : (
+            <div className="movil-tablero__vistas" role="tablist" aria-label="Activos de la tarea">
+              {[["pendientes", "Pendientes", pendientes.length], ["registrados", "Registrados", registrados.length], ["todos", "Todos", poblacion.length]].map(([id, nombre, total]) => (
+                <button key={id} type="button" role="tab" aria-selected={vista === id} className={vista === id ? "activo" : ""} onClick={() => setVista(id)}>
+                  {nombre} <b>{total}</b>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <ul className="movil-tablero">
+            {tablero.map((item) => {
+              const hecho = Boolean(ejecutados[item.id]);
+              return (
                 <li key={item.id}>
-                  <button type="button" onClick={() => seleccionar(item)}>
+                  <button type="button" className={hecho ? "hecho" : ""} onClick={() => seleccionar(item)}>
+                    {hecho && <CheckCircle2 size={16} className="movil-tablero__check" />}
                     <strong>{item.nombre}</strong>
-                    <span>{item.codigo} · {item.identificador}</span>
-                    {ejecutados[item.id] && <small>Ya registrado</small>}
+                    <span>{item.codigo}</span>
+                    {item.identificador && item.identificador !== item.codigo && <small>{item.identificador}</small>}
                   </button>
                 </li>
-              ))}
-              {!resultados.length && <li className="plan-vacio">Ningún activo de esta tarea coincide con la clave.</li>}
-            </ul>
-          )}
-          {!termino.trim() && pendientes.length > 0 && (
-            <details className="movil-pendientes">
-              <summary>Pendientes por registrar ({pendientes.length})</summary>
-              <ul className="movil-resultados">
-                {pendientes.map((item) => (
-                  <li key={item.id}>
-                    <button type="button" onClick={() => seleccionar(item)}>
-                      <strong>{item.nombre}</strong>
-                      <span>{item.codigo} · {item.identificador}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
+              );
+            })}
+            {!tablero.length && (
+              <li className="plan-vacio">{termino.trim() ? "Ningún activo de esta tarea coincide con la clave." : vista === "registrados" ? "Aún no hay registros en esta tarea." : "No hay activos en esta vista."}</li>
+            )}
+          </ul>
         </section>
       ) : (
         <>
@@ -213,10 +240,20 @@ export default function EjecucionTarea({ tarea, usuario, onVolver }) {
               valoresIniciales={valoresPrecargados}
               submitLabel={tarea.tipo === "Masiva" ? "Guardar y siguiente" : "Guardar registro"}
               permitirBorrador={false}
+              camposBloqueados={bloqueados}
               onSubmit={guardar}
             />
           </section>
         </>
+      )}
+
+      {escaneando && (
+        <EscanerQR
+          titulo="Escanear QR del animal"
+          ayuda="Apunte a la etiqueta QR del animal (se genera en Inventario → ficha del animal)."
+          onLeido={alLeerQR}
+          onCerrar={() => setEscaneando(false)}
+        />
       )}
     </div>
   );
