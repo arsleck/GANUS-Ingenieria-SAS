@@ -231,16 +231,40 @@ function estadoFrenteAMeta(indicador, valor, meta) {
 /** Indicadores elegidos, calculados para la finca de trabajo. */
 export function calcularIndicadoresNegocio() {
   const configuracion = obtenerConfiguracionIndicadores() ?? { seleccion: SELECCION_SUGERIDA, metas: {} };
+  return calcularLista(configuracion.seleccion, configuracion.metas);
+}
+
+/**
+ * Todo el catálogo calculado para la finca de trabajo, con las metas
+ * del onboarding. Lo usan el tablero estratégico, el asesor y los
+ * reportes. `enDashboard` marca los elegidos en el onboarding.
+ */
+export function calcularCatalogoIndicadores() {
+  const configuracion = obtenerConfiguracionIndicadores() ?? { seleccion: SELECCION_SUGERIDA, metas: {} };
+  return calcularLista(CATALOGO_INDICADORES.map((indicador) => indicador.id), configuracion.metas)
+    .map((indicador) => ({ ...indicador, enDashboard: configuracion.seleccion.includes(indicador.id) }));
+}
+
+/** Texto de un valor con el formato del indicador (decimales y separadores). */
+export function formatearValorIndicador(id, valor) {
+  const indicador = CATALOGO_INDICADORES.find((item) => item.id === id);
+  if (valor === null || valor === undefined || Number.isNaN(Number(valor))) return "—";
+  return formato(Number(valor), indicador?.decimales ?? 0);
+}
+
+function calcularLista(ids, metas = {}) {
   const contexto = contextoDeCalculo();
-  return configuracion.seleccion
+  return ids
     .map((id) => CATALOGO_INDICADORES.find((indicador) => indicador.id === id))
     .filter(Boolean)
     .map((indicador) => {
       const { valor = null, detalle = "" } = indicador.calcular(contexto) ?? {};
-      const meta = configuracion.metas?.[indicador.id];
+      const meta = metas?.[indicador.id];
       return {
         id: indicador.id,
         nombre: indicador.nombre,
+        descripcion: indicador.descripcion,
+        mejor: indicador.mejor,
         categoria: indicador.categoria,
         unidad: indicador.unidad,
         valor,
