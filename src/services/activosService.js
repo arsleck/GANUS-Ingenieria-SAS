@@ -40,8 +40,10 @@ const notificar = () => window.dispatchEvent(new Event("activos-updated"));
 const semillaPorId = new Map(activosIniciales.map((item) => [item.id, item]));
 
 /**
- * Completa en los activos del dataset los datos que la semilla anterior
- * no traía (fecha de nacimiento) sin tocar lo que el usuario ya editó.
+ * Completa en los animales del dataset la fecha de nacimiento que la
+ * semilla anterior no traía, sin tocar las fechas ya registradas.
+ * Se aplica también a lo que llega del servidor: un dispositivo nuevo
+ * que adopta una copia antigua la completa y la reenvía corregida.
  */
 function completarDesdeSemilla(activo) {
   const semilla = semillaPorId.get(activo.id);
@@ -63,7 +65,12 @@ export function obtenerActivos() {
     return combinados;
   }
 
-  return JSON.parse(datos);
+  const activos = JSON.parse(datos);
+  const completos = activos.map(completarDesdeSemilla);
+  if (completos.some((activo, indice) => activo !== activos[indice])) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(completos));
+  }
+  return completos;
 }
 
 export function guardarActivos(activos) {

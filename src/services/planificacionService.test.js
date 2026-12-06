@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { CAMPOS_SEGMENTACION, ESTADOS, inicioDeSemana, proyectarOcurrencias } from "./planificacionService";
 import { activosIniciales } from "../data/activos";
+import { obtenerActivos } from "./activosService";
 
 const tareaPeriodica = (cambios = {}) => ({
   id: "T-1",
@@ -61,5 +62,19 @@ describe("segmentación por edad", () => {
     const animales = activosIniciales.filter((activo) => activo.categoria === "Animal");
     expect(animales.length).toBeGreaterThan(0);
     expect(animales.every((activo) => edad.valor(activo) > 12)).toBe(true);
+  });
+});
+
+describe("fecha de nacimiento del dataset", () => {
+  test("se completa en una copia que llega sin ella, sin pisar las fechas registradas", () => {
+    const copia = activosIniciales.map((activo) => ({ ...activo, fechaNacimiento: "" }));
+    copia[1].fechaNacimiento = "2024-02-10";
+    localStorage.setItem("ganus_activos", JSON.stringify(copia));
+    localStorage.setItem("ganus_activos_version", "3");
+
+    const activos = obtenerActivos();
+    expect(activos[0].fechaNacimiento).toBe(activosIniciales[0].fechaNacimiento);
+    expect(activos[1].fechaNacimiento).toBe("2024-02-10");
+    expect(JSON.parse(localStorage.getItem("ganus_activos"))[0].fechaNacimiento).toBe(activosIniciales[0].fechaNacimiento);
   });
 });
