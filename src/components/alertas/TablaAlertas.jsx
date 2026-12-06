@@ -1,3 +1,4 @@
+import { aFecha } from "../../utils/fecha";
 import { Eye } from "lucide-react";
 
 import EstadoAlerta from "./Badges/EstadoAlerta";
@@ -21,7 +22,7 @@ export default function TablaAlertas({
 
   const formatearFecha = (fecha) => {
 
-  return new Date(fecha).toLocaleDateString(
+  return aFecha(fecha).toLocaleDateString(
     "es-CO",
     {
       day: "2-digit",

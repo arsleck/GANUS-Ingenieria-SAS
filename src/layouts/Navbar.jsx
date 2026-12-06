@@ -1,3 +1,4 @@
+import { aFecha } from "../utils/fecha";
 import {
   useEffect,
   useRef,
@@ -699,8 +700,7 @@ const abrirActivoBusqueda = (activo) => {
 
     <small>
 
-        {new Date(alerta.fechaGeneracion)
-            .toLocaleDateString(
+        {aFecha(alerta.fechaGeneracion).toLocaleDateString(
                 "es-CO",
                 {
                     day: "2-digit",

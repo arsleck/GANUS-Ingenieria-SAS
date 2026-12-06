@@ -1,3 +1,4 @@
+import { formatearFecha } from "../../utils/fecha";
 import { getFieldEngineTemplates } from "../../services/fieldEngineService";
 import "../../styles/fieldengine/fieldEngineResponses.css";
 
@@ -75,46 +76,38 @@ export default function FieldEngineResponseDetail({
 
 };
 
+/**
+ * Valor legible de una respuesta. Las fechas `AAAA-MM-DD` se leen como
+ * fecha local (como UTC mostraban el día anterior en Colombia) y las
+ * evidencias, firmas y coordenadas se muestran como lo que son.
+ */
 const formatValue = (value) => {
+    if (value === null || value === undefined || value === "") return "-";
+    if (typeof value === "boolean") return value ? "Sí" : "No";
+    if (Array.isArray(value)) return value.length ? value.map((item) => (typeof item === "object" ? formatValue(item) : item)).join(", ") : "-";
 
-    if (
-        value === null ||
-        value === undefined ||
-        value === ""
-    ) {
-        return "-";
-    }
-
-    if (typeof value === "boolean") {
-        return value ? "Sí" : "No";
-    }
-
-    if (
-        typeof value === "string" &&
-        /^\d{4}-\d{2}-\d{2}$/.test(value)
-    ) {
-
-        return new Date(value).toLocaleDateString("es-CO");
-
-    }
-
-    if (
-        typeof value === "string" &&
-        value.includes("T")
-    ) {
-
-        const date = new Date(value);
-
-        if (!Number.isNaN(date.getTime())) {
-
-            return date.toLocaleString("es-CO");
-
+    if (typeof value === "object") {
+        if (value.latitude !== undefined && value.longitude !== undefined) {
+            return `${Number(value.latitude).toFixed(5)}, ${Number(value.longitude).toFixed(5)}${value.accuracy ? ` (±${Math.round(value.accuracy)} m)` : ""}`;
         }
+        if (value.dataUrl) {
+            return value.tipo === "foto" || String(value.dataUrl).startsWith("data:image")
+                ? <img className="fe-response-imagen" src={value.dataUrl} alt={value.nombre || "Evidencia"} />
+                : <a href={value.dataUrl} download={value.nombre}>{value.nombre || "Descargar archivo"}</a>;
+        }
+        return "Registrado";
+    }
 
+    if (typeof value === "string" && /^d{4}-d{2}-d{2}$/.test(value)) {
+        return formatearFecha(value);
+    }
+
+    if (typeof value === "string" && /^d{4}-d{2}-d{2}Td{2}:d{2}/.test(value)) {
+        const date = new Date(value);
+        if (!Number.isNaN(date.getTime())) return date.toLocaleString("es-CO");
     }
 
     return String(value);
-
 };
 
     return (

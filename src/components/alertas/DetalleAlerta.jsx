@@ -1,3 +1,4 @@
+import { aFecha } from "../../utils/fecha";
 import { X, CheckCircle2, ClipboardPlus, MessageSquareText } from "lucide-react";
 import { useState } from "react";
 
@@ -94,9 +95,7 @@ export default function DetalleAlerta({
 
 <strong>
 
-{new Date(
-  alerta.fechaGeneracion
-).toLocaleDateString(
+{aFecha(alerta.fechaGeneracion).toLocaleDateString(
   "es-CO",
   {
     day:"2-digit",
