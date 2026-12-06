@@ -5,12 +5,14 @@ import { puedeVer, esPerfilOperativo } from "../services/permissionGuard";
 import {
   Menu, X, LayoutDashboard, Building2, Boxes, CalendarDays,
   Settings, LogOut, ListChecks, Smartphone, ClipboardCheck,
+  Target, Lightbulb, FileBarChart,
 } from "lucide-react";
 import "../styles/sidebar.css";
 
 /*
  * Administrative navigation follows the functional chain defined for GANUS:
- * Organización → Inventario → Formularios → Planificación → Seguimiento.
+ * Organización → Inventario → Formularios → Planificación → Seguimiento,
+ * y la capa de análisis de la fase 2: Knowledge, Advisory y Reportes.
  * Field execution lives in the operator workspace ("Mis tareas"), which is
  * only listed for roles that execute work and cannot administer modules.
  */
@@ -21,6 +23,9 @@ const ITEMS = [
   { nombre: "Formularios", ruta: "/field-engine", icono: ClipboardCheck, permiso: "Formularios" },
   { nombre: "Planificación", ruta: "/planificacion", icono: CalendarDays, permiso: "Planificación" },
   { nombre: "Seguimiento Operativo", ruta: "/seguimiento", icono: ListChecks, permiso: "Seguimiento Operativo" },
+  { nombre: "Knowledge", ruta: "/knowledge", icono: Target, permiso: "Knowledge" },
+  { nombre: "Advisory", ruta: "/advisory", icono: Lightbulb, permiso: "Advisory" },
+  { nombre: "Reportes", ruta: "/reportes", icono: FileBarChart, permiso: "Reportes" },
   { nombre: "Configuración del sistema", ruta: "/configuracion", icono: Settings, permiso: "Configuración" },
   // Acceso del administrador o supervisor a la vista de campo, para ejecutar sus propias tareas.
   { nombre: "GANUS Operativo", ruta: "/operativo", icono: Smartphone, permiso: "Operativo" },
