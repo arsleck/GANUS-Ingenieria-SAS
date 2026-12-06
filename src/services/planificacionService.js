@@ -380,12 +380,16 @@ function enriquecer(tarea) {
 }
 
 /** Errores que impiden validar la tarea; vacío si está lista. */
+/** "2026-12-05T08:00", como la entrega el campo de fecha y hora. */
+const esFechaHora = (valor) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(String(valor)) && !Number.isNaN(new Date(valor).getTime());
+
 export function validarTarea(tarea) {
   const errores = [];
   if (!tarea.formularioId || !getPublishedTemplateById(tarea.formularioId)) errores.push("Seleccione un formulario publicado.");
   if (!tarea.recursoId) errores.push("Asigne un recurso: la tarea no llega a campo sin responsable.");
   if (!String(tarea.descripcion ?? "").trim()) errores.push("Describa qué debe realizar el recurso.");
   if (!tarea.fechaInicio || !tarea.fechaFin) errores.push("Defina la fecha inicial y la fecha final.");
+  else if (!esFechaHora(tarea.fechaInicio) || !esFechaHora(tarea.fechaFin)) errores.push("Las fechas deben tener el formato fecha y hora (AAAA-MM-DDTHH:MM).");
   else if (new Date(tarea.fechaFin) < new Date(tarea.fechaInicio)) errores.push("La fecha final no puede ser anterior a la inicial.");
   if (!PRIORIDADES.includes(tarea.prioridad)) errores.push("Seleccione la prioridad.");
   if (tarea.tipo === "Unitaria" && !tarea.activoId) errores.push("Identifique el activo objetivo de la tarea unitaria.");

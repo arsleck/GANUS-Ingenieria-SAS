@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { CAMPOS_SEGMENTACION, ESTADOS, inicioDeSemana, proyectarOcurrencias } from "./planificacionService";
+import { CAMPOS_SEGMENTACION, ESTADOS, inicioDeSemana, proyectarOcurrencias, validarTarea } from "./planificacionService";
 import { activosIniciales } from "../data/activos";
 import { obtenerActivos } from "./activosService";
 
@@ -76,5 +76,13 @@ describe("fecha de nacimiento del dataset", () => {
     expect(activos[0].fechaNacimiento).toBe(activosIniciales[0].fechaNacimiento);
     expect(activos[1].fechaNacimiento).toBe("2024-02-10");
     expect(JSON.parse(localStorage.getItem("ganus_activos"))[0].fechaNacimiento).toBe(activosIniciales[0].fechaNacimiento);
+  });
+});
+
+describe("validación de fechas de la tarea", () => {
+  test("rechaza fechas con formato inválido", () => {
+    const errores = validarTarea({ fechaInicio: "2026-12-05T17:41T00:00", fechaFin: "2026-12-10T17:41T18:00", prioridad: "Alta" });
+    expect(errores).toContain("Las fechas deben tener el formato fecha y hora (AAAA-MM-DDTHH:MM).");
+    expect(validarTarea({ fechaInicio: "2026-12-05T08:00", fechaFin: "2026-12-05T18:00", prioridad: "Alta" }).some((e) => /formato/.test(e))).toBe(false);
   });
 });
