@@ -12,8 +12,6 @@ import { obtenerResumenOrganizacion } from "../organizationService";
 import { obtenerActivos } from "../activosService";
 import { obtenerAlertas } from "../alertasService";
 import { obtenerActividades } from "../actividadesService/actividadesService";
-import { obtenerResumenAdvisory } from "../knowledgeEngineService";
-import { obtenerIndicadoresMotor } from "../knowledgeEngineService";
 import { obtenerTareasPlanificadas } from "../planificacionService";
 import { indicadoresSeguimiento, tareasEnSeguimiento } from "../seguimientoService";
 import { obtenerFincaContexto } from "../contextoService";
@@ -87,58 +85,4 @@ export function obtenerAlertasRecientesDashboard() {
 
         .slice(0, 5);
 
-}
-
-
-/**
- * ==========================================================
- * Advisory Dashboard
- * ==========================================================
- */
-
-export function obtenerAdvisoryDashboard() {
-
-    const resumen = obtenerResumenAdvisory();
-
-    return [
-
-        {
-            id: crypto.randomUUID(),
-
-            tipo: "asistente",
-
-            categoria: "operacion",
-
-            titulo: "Resumen de la operación",
-
-            texto:
-                "He revisado la información disponible en GANUS. La operación se mantiene estable, aunque existe una alerta crítica que conviene atender con prioridad.",
-
-            puntos: [
-
-                `${resumen.areasSeguimiento} alertas activas registradas`,
-
-                `${resumen.prioridadOperativa} evento clasificado como crítico`,
-
-                `${resumen.areasSeguimiento + 3} tareas pendientes de seguimiento`,
-
-            ],
-
-            recomendacion:
-                "Priorizar la revisión del bajo consumo de alimento en el lote 4.",
-
-        },
-
-    ];
-
-}
-
-/**
- * ==========================================================
- * Knowledge Dashboard
- * ==========================================================
- */
-
-export function obtenerKnowledgeDashboard() {
-    return obtenerIndicadoresMotor();
 }

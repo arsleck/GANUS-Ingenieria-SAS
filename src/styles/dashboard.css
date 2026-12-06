@@ -2478,3 +2478,12 @@ html[data-ganus-theme="oscuro"]
 .indicador-card--alerta .indicador-meta { background: #fdecec; color: #b42318; }
 .indicador-card--alerta { border-color: #fecdca; }
 html[data-ganus-theme="oscuro"] .indicadores-configurar { background: transparent; color: inherit; }
+
+/* Advisory con datos reales: estado según las prioridades y acción sugerida. */
+.advisory-demo-estado.atencion { color: #b54708; background: #fffaeb; }
+.advisory-demo-estado.atencion i { background: #f79009; }
+.advisory-demo-estado.critico { color: #b42318; background: #fdecec; }
+.advisory-demo-estado.critico i { background: #f04438; }
+.advisory-respuesta__accion { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: #4b9e28; font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
+.advisory-respuesta__accion:hover { text-decoration: underline; }
+.advisory-demo-nota button { padding: 0; border: 0; background: none; color: #4b9e28; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
