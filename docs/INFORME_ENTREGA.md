@@ -11,7 +11,7 @@ Para revisar un hallazgo puntual, la [matriz de trazabilidad](TRAZABILIDAD.md) d
 | --- | --- |
 | Aplicación web | https://ganus-ingenieria-sas.vercel.app |
 | API | https://ganus-ingenieria-sas.vercel.app/api/salud |
-| APK Android | `GANUS.apk` en la sección *Releases* del repositorio |
+| APK Android | `GANUS.apk` en la sección *Releases* del repositorio (compilación de pruebas, se instala directamente) |
 | Código fuente | Este repositorio (rama `main`) |
 | Matriz de trazabilidad | [docs/TRAZABILIDAD.md](TRAZABILIDAD.md) |
 | Guía para el evaluador | [README](../README.md#guía-rápida-para-el-evaluador) |
@@ -216,10 +216,10 @@ APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dis
 - Calendario de día, semana y mes con repeticiones proyectadas.
 - Corrección de fechas: las fechas sin hora se leían en UTC y en Colombia las alertas aparecían un día antes.
 - Limpieza del código heredado: 54 archivos que nada importaba (capas de dominio sin uso, grillas, gráficas y servicios antiguos). Después, otros 43 del motor de Knowledge y del Advisory simulado, reemplazados por los módulos de la fase 2: unas 18.000 líneas menos.
-- Carga por módulo: el ingreso descarga solo su paquete (unos 400 kB, 123 kB comprimido); cada módulo y librerías como el lector QR se descargan al abrirlos.
+- Carga por módulo: el ingreso descarga solo su paquete (unos 440 kB, 127 kB comprimido); cada módulo y librerías como el lector QR se descargan al abrirlos.
 - Dependencias al día, sin vulnerabilidades en producción (`npm audit --omit=dev`). La CLI de Capacitor pasó a dependencias de desarrollo.
 - Pruebas automáticas e integración continua que también compila el APK.
-- APK de producción firmado con una llave guardada fuera del repositorio.
+- Firma del APK de producción preparada: `npm run apk:release` lo firma con una llave que se guarda fuera del repositorio (ver README). El APK entregado es la compilación de pruebas, que se instala sin configurar nada.
 
 ---
 
@@ -243,7 +243,7 @@ El historial completo está en `git log`, con commits pequeños y descriptivos. 
 1. **Base y hallazgos funcionales.** Organización, Inventario, Formularios, Planificación, Seguimiento, Dashboard táctico y GANUS Operativo, según la matriz.
 2. **Backend y sincronización.** API Express, esquema PostgreSQL en Neon, modo local, sincronización de todas las colecciones, eliminaciones y hora real de edición.
 3. **Seguridad.** Contraseñas cifradas, clave de la API y conexión de un dispositivo nuevo desde el ingreso.
-4. **Calidad.** Pruebas con Vitest y node:test, integración continua y firma del APK de producción.
+4. **Calidad.** Pruebas con Vitest y node:test, integración continua y configuración de firma del APK de producción.
 5. **Campo.** Lector QR, vinculación por QR, tablero táctil, identidad bloqueada, fecha automática, etiqueta QR y revisión de capturas en Planificación.
 6. **Acceso.** Vencimiento de sesión, rutas protegidas, validación del usuario en cada navegación y permisos por rol en la interfaz.
 7. **Pulido final.** Tipos de campo reales, nombre "Formularios" en todos los textos, corrección de fechas, carga por módulo, limpieza de código sin uso, dependencias y documentación.

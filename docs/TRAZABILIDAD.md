@@ -121,7 +121,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | Calidad | 53 pruebas del frontend (Vitest), 15 de la API (PostgreSQL en memoria) e integración continua que también genera el APK | `984b196`, `753ca78`, `7536685` |
 | Código limpio | 97 archivos heredados se eliminaron (los que nada importaba y el motor de Knowledge simulado); carga por módulo (React.lazy) para un ingreso más rápido; 0 vulnerabilidades en dependencias de producción | `0712ba3`, `faa5286`, `459c42c`, `e035e73` |
 | Fechas correctas | Las fechas sin hora se leen como fecha local: antes las alertas aparecían un día antes en Colombia | `5c8ac0e` |
-| APK de producción | Firma release con llave fuera del repositorio | `f598d2f` |
+| APK de producción | Configuración de firma release con llave fuera del repositorio | `f598d2f` |
 
 ## 10. Dónde quedó cada opción del menú anterior
 

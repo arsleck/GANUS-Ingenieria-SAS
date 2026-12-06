@@ -25,7 +25,7 @@ No hace falta instalar nada en el computador: la web y la API ya están publicad
    3. En el celular, ingrese con el operario: la tarea aparece en su buzón. Toque un animal en el tablero (o búsquelo por chapeta, voz o su etiqueta QR), capture el peso y use **Guardar y siguiente**. También funciona en modo avión; al reconectar se sincroniza sola.
    4. En la web, **Seguimiento Operativo** muestra el avance y las capturas de la tarea.
    5. En el celular, pulse **ALERTA** y reporte una novedad: llega a **Planificación**. Con una regla de alerta configurada, se convierte sola en una tarea.
-   6. **Knowledge** muestra los objetivos y riesgos con esos datos, **Advisory** prioriza lo pendiente y responde preguntas (por ejemplo, «¿Qué tareas están vencidas?»), y **Reportes** descarga a Excel el registro de peso con una columna por campo.
+   6. **Knowledge** muestra los objetivos y riesgos con esos datos, **Advisory** prioriza lo pendiente y responde preguntas (por ejemplo, «¿Qué animales requieren atención?» o «¿Cuál es la producción promedio?»), y **Reportes** descarga a Excel el registro de peso con una columna por campo.
 4. **Cada hallazgo, uno por uno:** [docs/TRAZABILIDAD.md](docs/TRAZABILIDAD.md) indica dónde verlo y cómo comprobarlo, incluidos los casos de prueba CP-01 a CP-14.
 
 ## Tecnologías
