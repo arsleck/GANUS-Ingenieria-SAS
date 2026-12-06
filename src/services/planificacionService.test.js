@@ -1,6 +1,7 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
-import { ESTADOS, inicioDeSemana, proyectarOcurrencias } from "./planificacionService";
+import { CAMPOS_SEGMENTACION, ESTADOS, inicioDeSemana, proyectarOcurrencias } from "./planificacionService";
+import { activosIniciales } from "../data/activos";
 
 const tareaPeriodica = (cambios = {}) => ({
   id: "T-1",
@@ -41,5 +42,24 @@ describe("repeticiones proyectadas en el calendario", () => {
   test("la semana empieza el lunes", () => {
     expect(inicioDeSemana(new Date(2026, 11, 6)).getDate()).toBe(30); // domingo 6 → lunes 30 nov
     expect(inicioDeSemana(new Date(2026, 11, 7)).getDate()).toBe(7);
+  });
+});
+
+describe("segmentación por edad", () => {
+  const edad = CAMPOS_SEGMENTACION.find((campo) => campo.id === "edadMeses");
+
+  test("cuenta los meses cumplidos desde la fecha de nacimiento", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 5));
+    expect(edad.valor({ fechaNacimiento: "2026-03-05" })).toBe(9);
+    expect(edad.valor({ fechaNacimiento: "2026-03-06" })).toBe(8);
+    expect(edad.valor({ fechaNacimiento: "" })).toBeNull();
+    vi.useRealTimers();
+  });
+
+  test("los animales del dataset tienen fecha de nacimiento para filtrar por edad", () => {
+    const animales = activosIniciales.filter((activo) => activo.categoria === "Animal");
+    expect(animales.length).toBeGreaterThan(0);
+    expect(animales.every((activo) => edad.valor(activo) > 12)).toBe(true);
   });
 });

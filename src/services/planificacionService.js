@@ -102,10 +102,12 @@ export function tareaNueva(finca, cambios = {}) {
 
 const edadEnMeses = (fechaNacimiento) => {
   if (!fechaNacimiento) return null;
-  const nacimiento = new Date(fechaNacimiento);
+  const nacimiento = new Date(`${String(fechaNacimiento).slice(0, 10)}T00:00:00`);
   if (Number.isNaN(nacimiento.getTime())) return null;
   const hoy = new Date();
-  return (hoy.getFullYear() - nacimiento.getFullYear()) * 12 + (hoy.getMonth() - nacimiento.getMonth());
+  const meses = (hoy.getFullYear() - nacimiento.getFullYear()) * 12 + (hoy.getMonth() - nacimiento.getMonth());
+  // Meses cumplidos: si aún no llega el día del mes, falta uno.
+  return hoy.getDate() < nacimiento.getDate() ? meses - 1 : meses;
 };
 
 /**
@@ -126,9 +128,9 @@ export const CAMPOS_SEGMENTACION = [
 
 const campoPorId = Object.fromEntries(CAMPOS_SEGMENTACION.map((campo) => [campo.id, campo]));
 
-/** Un formulario que se identifica por RFID o ID de animal trabaja sobre animales. */
+/** Un formulario que se identifica por RFID, ID de animal o chapeta trabaja sobre animales. */
 const esFormularioDeAnimales = (formulario) =>
-  (formulario?.searchKeys ?? []).some((clave) => ["rfid", "animalId"].includes(clave));
+  (formulario?.searchKeys ?? []).some((clave) => ["rfid", "animalId", "chapeta"].includes(clave));
 
 /** Universo de activos: activos vigentes de la finca que corresponden al formulario. */
 export function universoDeActivos(formulario, finca) {

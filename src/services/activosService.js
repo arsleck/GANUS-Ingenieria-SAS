@@ -20,7 +20,7 @@ import { activosIniciales } from "../data/activos";
 
 const STORAGE_KEY = "ganus_activos";
 const VERSION_KEY = "ganus_activos_version";
-const DATA_VERSION = "2";
+const DATA_VERSION = "3";
 
 // Identificadores de los activos de demostración de versiones anteriores.
 const SEMILLA_ANTERIOR = new Set(["ACT-001", "ACT-002", "ACT-003", "ACT-004"]);
@@ -37,13 +37,25 @@ export const TIPOS_IDENTIFICADOR = [
 
 const notificar = () => window.dispatchEvent(new Event("activos-updated"));
 
+const semillaPorId = new Map(activosIniciales.map((item) => [item.id, item]));
+
+/**
+ * Completa en los activos del dataset los datos que la semilla anterior
+ * no traía (fecha de nacimiento) sin tocar lo que el usuario ya editó.
+ */
+function completarDesdeSemilla(activo) {
+  const semilla = semillaPorId.get(activo.id);
+  if (!semilla?.fechaNacimiento || activo.fechaNacimiento) return activo;
+  return { ...activo, fechaNacimiento: semilla.fechaNacimiento };
+}
+
 export function obtenerActivos() {
   const datos = localStorage.getItem(STORAGE_KEY);
 
   if (!datos || localStorage.getItem(VERSION_KEY) !== DATA_VERSION) {
     // Conserva los activos creados por el usuario y reemplaza la
     // semilla anterior por el dataset de pruebas vigente.
-    const previos = datos ? JSON.parse(datos).filter((item) => !SEMILLA_ANTERIOR.has(item.id)) : [];
+    const previos = datos ? JSON.parse(datos).filter((item) => !SEMILLA_ANTERIOR.has(item.id)).map(completarDesdeSemilla) : [];
     const iniciales = activosIniciales.filter((item) => !previos.some((prev) => prev.id === item.id));
     const combinados = [...iniciales, ...previos];
     localStorage.setItem(STORAGE_KEY, JSON.stringify(combinados));

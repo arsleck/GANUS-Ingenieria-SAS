@@ -50,7 +50,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-06-08",
     "padreId": "",
     "madreId": ""
   },
@@ -93,7 +93,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-11-15",
     "padreId": "",
     "madreId": ""
   },
@@ -136,7 +136,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2023-04-22",
     "padreId": "",
     "madreId": ""
   },
@@ -179,7 +179,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2020-09-02",
     "padreId": "",
     "madreId": ""
   },
@@ -222,7 +222,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-02-09",
     "padreId": "",
     "madreId": ""
   },
@@ -265,7 +265,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-07-16",
     "padreId": "",
     "madreId": ""
   },
@@ -308,7 +308,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2023-12-23",
     "padreId": "",
     "madreId": ""
   },
@@ -351,7 +351,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2020-05-03",
     "padreId": "",
     "madreId": ""
   },
@@ -394,7 +394,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-10-10",
     "padreId": "",
     "madreId": ""
   },
@@ -437,7 +437,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-03-17",
     "padreId": "",
     "madreId": ""
   },
@@ -480,7 +480,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2023-08-24",
     "padreId": "",
     "madreId": ""
   },
@@ -523,7 +523,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2020-01-04",
     "padreId": "",
     "madreId": ""
   },
@@ -566,7 +566,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-06-11",
     "padreId": "",
     "madreId": ""
   },
@@ -609,7 +609,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-11-18",
     "padreId": "",
     "madreId": ""
   },
@@ -652,7 +652,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2023-04-25",
     "padreId": "",
     "madreId": ""
   },
@@ -695,7 +695,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2020-06-08",
     "padreId": "",
     "madreId": ""
   },
@@ -738,7 +738,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-11-15",
     "padreId": "",
     "madreId": ""
   },
@@ -781,7 +781,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-04-22",
     "padreId": "",
     "madreId": ""
   },
@@ -824,7 +824,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2019-09-02",
     "padreId": "",
     "madreId": ""
   },
@@ -867,7 +867,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2020-02-09",
     "padreId": "",
     "madreId": ""
   },
@@ -910,7 +910,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-07-16",
     "padreId": "",
     "madreId": ""
   },
@@ -953,7 +953,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-12-23",
     "padreId": "",
     "madreId": ""
   },
@@ -996,7 +996,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2019-05-03",
     "padreId": "",
     "madreId": ""
   },
@@ -1039,7 +1039,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2020-10-10",
     "padreId": "",
     "madreId": ""
   },
@@ -1082,7 +1082,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-03-17",
     "padreId": "",
     "madreId": ""
   },
@@ -1125,7 +1125,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-08-24",
     "padreId": "",
     "madreId": ""
   },
@@ -1168,7 +1168,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2019-01-04",
     "padreId": "",
     "madreId": ""
   },
@@ -1211,7 +1211,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2020-06-11",
     "padreId": "",
     "madreId": ""
   },
@@ -1254,7 +1254,7 @@ export const activosIniciales = [
     "condicionCorporal": 4,
     "estadoReproductivo": "Abierta",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2021-11-18",
     "padreId": "",
     "madreId": ""
   },
@@ -1297,7 +1297,7 @@ export const activosIniciales = [
     "condicionCorporal": 3,
     "estadoReproductivo": "Gestante",
     "estadoSanitario": "Sano",
-    "fechaNacimiento": "",
+    "fechaNacimiento": "2022-04-25",
     "padreId": "",
     "madreId": ""
   },
