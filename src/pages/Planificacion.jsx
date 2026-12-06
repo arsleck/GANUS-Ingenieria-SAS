@@ -25,6 +25,8 @@ import {
   tareaNueva,
 } from "../services/planificacionService";
 
+import { permisosDeSesion } from "../services/permissionGuard";
+
 import "../styles/planificacion.css";
 
 const CLAVE_VISTA = "ganus_planificacion_vista";
@@ -61,6 +63,8 @@ export default function Planificacion() {
   });
   const [seleccionada, setSeleccionada] = useState(null);
   const [respuesta, setRespuesta] = useState(null);
+  // Planifican el Supervisor y el Administrador; otros roles con acceso solo consultan.
+  const permisos = permisosDeSesion("Planificación");
 
   useEffect(() => {
     const refrescar = () => setVersion((v) => v + 1);
@@ -122,7 +126,7 @@ export default function Planificacion() {
         <PageHeader
           title="Planificación operativa"
           description={`Centro de generación de tareas y actividades${finca ? ` · ${finca}` : ""}`}
-          actions={(
+          actions={permisos.crear && (
             <button type="button" className="plan-btn plan-btn--grande" onClick={() => setAsistente({ inicial: tareaNueva(finca) })}>
               <Plus size={18} /> Crear tarea
             </button>
@@ -150,8 +154,8 @@ export default function Planificacion() {
 
         <div className="plan-layout">
           <div className="plan-columna">
-            <AlertasCampoPanel alertas={alertas} activos={activos} onGenerarTarea={generarDesdeAlerta} />
-            <ReglasAlertaPanel />
+            <AlertasCampoPanel alertas={alertas} activos={activos} onGenerarTarea={permisos.crear ? generarDesdeAlerta : null} />
+            {permisos.crear && <ReglasAlertaPanel />}
           </div>
           <CalendarioPlanificacion
             tareas={visibles}
@@ -190,7 +194,7 @@ export default function Planificacion() {
         </section>
       </main>
 
-      {asistente && (
+      {asistente && permisos.crear && (
         <AsistenteTarea inicial={asistente.inicial} tareaId={asistente.tareaId} onClose={cerrarAsistente} onGuardada={alGuardar} />
       )}
       {seleccionada && (
@@ -199,6 +203,7 @@ export default function Planificacion() {
           onClose={() => setSeleccionada(null)}
           onEditar={(tarea) => { setSeleccionada(null); setAsistente({ inicial: paraEditar(tarea), tareaId: tarea.id }); }}
           onVerRespuesta={setRespuesta}
+          soloConsulta={!permisos.editar}
         />
       )}
       {respuesta && (

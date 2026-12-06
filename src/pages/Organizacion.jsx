@@ -13,6 +13,8 @@ import TiposActividadCard from "../components/organizacion/TiposActividadCard";
 import CiclosVidaCard from "../components/organizacion/CiclosVidaCard";
 import IndicadoresNegocioCard from "../components/organizacion/IndicadoresNegocioCard";
 
+import { permisosDeSesion } from "../services/permissionGuard";
+
 import "../styles/organizacion.css";
 
 // Secciones de la página, en orden. El índice superior permite
@@ -35,6 +37,10 @@ const irASeccion = (id) => {
 };
 
 export default function Organizacion() {
+
+    // Solo el Administrador modifica la organización (grupos, fincas,
+    // usuarios, procesos). Los demás roles con acceso la consultan.
+    const soloConsulta = !permisosDeSesion("Grupo Empresarial").editar;
 
     return (
 
@@ -64,11 +70,20 @@ export default function Organizacion() {
                     ))}
                 </nav>
 
-                {SECCIONES.map(({ id, Componente }) => (
-                    <section key={id} id={`org-${id}`} className="seccion-organizacion">
-                        <Componente />
-                    </section>
-                ))}
+                {soloConsulta && (
+                    <p className="organizacion-consulta">
+                        Modo consulta: su rol puede ver la organización, pero solo el Administrador la modifica.
+                    </p>
+                )}
+
+                {/* Un fieldset deshabilitado bloquea de una vez todas las acciones de escritura. */}
+                <fieldset className="organizacion-secciones" disabled={soloConsulta}>
+                    {SECCIONES.map(({ id, Componente }) => (
+                        <section key={id} id={`org-${id}`} className="seccion-organizacion">
+                            <Componente />
+                        </section>
+                    ))}
+                </fieldset>
 
             </main>
 

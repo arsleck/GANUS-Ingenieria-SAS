@@ -21,9 +21,11 @@ export function AlertasCampoPanel({ alertas, activos, onGenerarTarea }) {
                 <strong>{alerta.titulo}</strong>
                 <small>{[nombreActivo(alerta.activoId), alerta.fechaGeneracion, alerta.prioridad, alerta.reportadaPor && `Reportó ${alerta.reportadaPor}`, alerta.evidencias?.length && `${alerta.evidencias.length} evidencia(s)`].filter(Boolean).join(" · ")}</small>
               </div>
-              <button type="button" className="plan-btn plan-btn--suave" onClick={() => onGenerarTarea(alerta)} title="Generar tarea desde la alerta">
-                <Plus size={14} /> Tarea
-              </button>
+              {onGenerarTarea && (
+                <button type="button" className="plan-btn plan-btn--suave" onClick={() => onGenerarTarea(alerta)} title="Generar tarea desde la alerta">
+                  <Plus size={14} /> Tarea
+                </button>
+              )}
             </li>
           ))}
         </ul>

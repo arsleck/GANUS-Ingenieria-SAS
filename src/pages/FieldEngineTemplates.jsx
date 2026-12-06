@@ -23,12 +23,14 @@ import {
   createFieldEngineTemplate,
   getFieldEngineTemplates,
 } from "../services/fieldEngineService";
+import { permisosDeSesion } from "../services/permissionGuard";
 
 import "../styles/fieldengine/fieldEngineTemplates.css";
 
 export default function FieldEngineTemplates() {
   const navigate = useNavigate();
-
+  // Solo el Administrador crea, edita y publica plantillas.
+  const permisos = permisosDeSesion("Formularios");
   const [search, setSearch] = useState("");
 
   const [templates, setTemplates] = useState(() =>
@@ -104,7 +106,7 @@ export default function FieldEngineTemplates() {
         <main className="fe-templates">
           <header className="fe-templates__header">
             <div>
-              <h1>Formularios · Field Engine</h1>
+              <h1>Formularios</h1>
 
               <p>
                 Administra las plantillas que definen la captura de información en GANUS. Aquí se construyen, validan y publican; la asignación a tareas se realiza en Planificación.
@@ -119,18 +121,18 @@ export default function FieldEngineTemplates() {
                 onClick={() => navigate("/planificacion")}
               >
                 <Workflow size={18} />
-                <span>MAKE Control</span>
+                <span>Ir a Planificación</span>
               </button>
-
-              <button
-                type="button"
-                className="fe-templates__create-button"
-                onClick={handleCreateTemplate}
-              >
-                <FilePlus2 size={18} />
-
-                <span>Nueva plantilla</span>
-              </button>
+              {permisos.crear && (
+                <button
+                  type="button"
+                  className="fe-templates__create-button"
+                  onClick={handleCreateTemplate}
+                >
+                  <FilePlus2 size={18} />
+                  <span>Nueva plantilla</span>
+                </button>
+              )}
             </div>
           </header>
 
@@ -215,12 +217,14 @@ export default function FieldEngineTemplates() {
                 filteredTemplates.map((template) => {
                   const isPublished =
                     template.state === "published";
-
+                  const bloqueada = !isPublished && !permisos.editar;
                   return (
                     <button
                       key={template.id}
                       type="button"
                       className="fe-template-card"
+                      disabled={bloqueada}
+                      title={bloqueada ? "Solo el Administrador edita las plantillas." : undefined}
                       onClick={() =>
                         handleOpenTemplate(template)
                       }
@@ -255,7 +259,7 @@ export default function FieldEngineTemplates() {
 
                         <p>
                           {template.description ||
-                            "Plantilla dinámica de captura configurada en Field Engine."}
+                            "Plantilla dinámica de captura configurada en Formularios."}
                         </p>
 
                         <div className="fe-template-card__meta">
@@ -275,7 +279,9 @@ export default function FieldEngineTemplates() {
                           <span>
                             {isPublished
                               ? "Abrir formulario"
-                              : "Continuar edición"}
+                              : bloqueada
+                                ? "Edición solo para el Administrador"
+                                : "Continuar edición"}
                           </span>
                         </div>
                       </div>

@@ -40,10 +40,15 @@ import {
     getFieldEngineResponseById,
 } from "../services/fieldEngineResponseService";
 
+import { permisosDeSesion } from "../services/permissionGuard";
+
 import "../styles/inventario.css";
 
 
 export default function Inventario() {
+
+  // Registrar, editar y desactivar dependen del rol (el Dueño solo consulta).
+  const permisos = permisosDeSesion("Inventario");
 
   const [activos, setActivos] = useState(() => obtenerActivos());
 
@@ -333,6 +338,7 @@ const cancelarDesactivacion = () => {
           </div>
 
 
+          {permisos.crear && (
           <div className="inventarioHeaderAcciones">
           <button className="btnSecundarioInventario" type="button" onClick={() => setMostrarTaxonomia(true)}>
             <Network size={18} />
@@ -362,6 +368,7 @@ const cancelarDesactivacion = () => {
 
           </button>
           </div>
+          )}
 
         </header>
 
@@ -748,9 +755,8 @@ const cancelarDesactivacion = () => {
                             </button>
 
 
-                            <button
-                              type="button"
-                              className="accionEditar"
+                            {permisos.editar && (
+                            <button type="button" className="accionEditar"
                               title="Editar activo"
                               onClick={() =>
                                 abrirEdicion(activo)
@@ -760,11 +766,11 @@ const cancelarDesactivacion = () => {
                               <Pencil size={17} />
 
                             </button>
+                            )}
 
 
-                            <button
-                              type="button"
-                              className="accionDesactivar"
+                            {permisos.desactivar && (
+                            <button type="button" className="accionDesactivar"
                               title="Desactivar activo"
                               disabled={
                                 activo.estado === "Inactivo"
@@ -777,6 +783,7 @@ const cancelarDesactivacion = () => {
                               <Ban size={17} />
 
                             </button>
+                            )}
 
 
                           </div>
