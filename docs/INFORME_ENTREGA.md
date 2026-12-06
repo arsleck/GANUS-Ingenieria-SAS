@@ -1,0 +1,247 @@
+# Informe de entrega — GANUS v2.2
+
+Este informe resume el trabajo realizado sobre GANUS Frontend v2.0 para atender la revisión funcional de la plataforma. Fuentes:
+
+- *Hallazgos 15 ago 2026 ajustado* (Excel, una hoja por módulo).
+- *Documento de sustento funcional y técnico de hallazgos GANUS* (Word, identificadores OR, IN, FE, PL, SO, DT y GO, y casos de prueba CP-01 a CP-14).
+
+Para revisar un hallazgo puntual, la [matriz de trazabilidad](TRAZABILIDAD.md) dice dónde verlo, cómo comprobarlo y en qué commit quedó. Este documento da la visión completa: qué se entregó, qué cambió, qué se agregó, cómo se verificó y qué queda por mejorar.
+
+| Entregable | Ubicación |
+| --- | --- |
+| Aplicación web | https://ganus-ingenieria-sas.vercel.app |
+| API | https://ganus-ingenieria-sas.vercel.app/api/salud |
+| APK Android | `GANUS.apk` en la sección *Releases* del repositorio |
+| Código fuente | Este repositorio (rama `main`) |
+| Matriz de trazabilidad | [docs/TRAZABILIDAD.md](TRAZABILIDAD.md) |
+| Guía para el evaluador | [README](../README.md#guía-rápida-para-el-evaluador) |
+
+Acceso inicial: **Administrador1** / **123456**. La clave del dispositivo, necesaria para sincronizar con la API publicada, se entrega por correo y no está en el repositorio.
+
+---
+
+## 1. Cumplimiento de los hallazgos
+
+Todos los hallazgos del Excel y del Word están atendidos. Hay dos alcances acotados, que se explican abajo.
+
+| Módulo | Hallazgos | Estado |
+| --- | --- | --- |
+| Organización | OR-01 a OR-06, más filas del Excel | ✅ Completo |
+| Inventario | IN-01 a IN-06, más filtros con título y onboarding | ✅ Completo |
+| Formularios | FE-01 a FE-06, más los 14 formularios de campo publicados | ✅ Completo |
+| Planificación | PL-01 a PL-09, más buzón del recurso en el móvil | ✅ Completo |
+| Seguimiento Operativo | SO-01 a SO-03 | ✅ Completo |
+| Dashboard táctico | DT-01: indicadores definidos en el onboarding | ✅ Completo |
+| Dashboard estratégico / Knowledge | DT-01, segunda parte | ◐ Fase 2 según el propio documento |
+| GANUS Operativo | GO-01 a GO-05 | ✅ Completo |
+| Multiplataforma | Android, iOS y tabletas | ◐ APK Android entregado; iOS requiere compilar en macOS |
+| Casos de prueba | CP-01 a CP-14 | ✅ Todos ejecutables, con su procedimiento en la matriz |
+
+**Alcances acotados**
+
+- **Knowledge, Advisory y Reportes.** El documento de sustento ubica el dashboard estratégico y Knowledge en una segunda fase. Las pantallas heredadas siguen en el código, con sus rutas y permisos, pero no están en el menú, que tiene solo los siete módulos pedidos.
+- **iOS.** El proyecto es multiplataforma (Capacitor) y su diseño se adapta a celular y tableta. El paquete de iOS solo se puede compilar en un Mac con Xcode, así que se entrega el APK de Android.
+
+---
+
+## 2. Trabajo realizado por módulo
+
+### Organización
+- Grupo empresarial con código automático (`GRP-0000`). La relación Grupo–Finca es opcional y las fincas se filtran por grupo.
+- Departamento → Municipio dependientes, a partir de un catálogo territorial de Colombia.
+- Clasificación Industria → Sector → Negocio, visible en la lista de fincas.
+- Segmentación física jerárquica (lote, parcela, potrero, corral) que alimenta la ubicación de los activos.
+- Roles predefinidos y solo informativos. El Superusuario, rol interno, no se muestra al cliente.
+- Permisos aplicados en la interfaz: cada rol ve solo las acciones que puede ejecutar (ver la sección 3).
+- Entrega con un único Administrador1, que en su primer ingreso completa sus datos y cambia la contraseña, y luego crea los usuarios. Grupo, finca y rol quedan amarrados; la finca solo cambia dentro del mismo grupo.
+- Procesos ligados a Formularios, actividades que pueden pertenecer a varios procesos y ciclos de vida con nombre, tiempo y tratamiento.
+- Índice de secciones para navegar la pantalla.
+
+### Inventario
+- Código automático del activo, generado por secuencia.
+- Taxonomía parametrizable Dominio → Categoría → Tipo → Subtipo (por ejemplo, Maquinaria → Tractor).
+- Datos biológicos (sexo, raza, edad, fecha de nacimiento) y genealogía Padre/Madre/Hijo.
+- Varios identificadores por activo (RFID, chapeta, código); el activo se busca por cualquiera.
+- Finca derivada del usuario, como dato informativo. La ubicación se toma de la segmentación; sin ubicación, el activo queda en la finca.
+- Documentos adjuntos y carga masiva desde Excel o CSV con mapeo de columnas.
+- Filtros con título (Por dominio, Por estado).
+- **Etiqueta QR** en la ficha del activo, descargable para imprimir. El celular la lee para identificar al animal.
+
+### Formularios
+- El menú se llama **Formularios**. En los módulos del menú ningún texto dice ya "Field Engine" ni "MAKE Control".
+- Resumen Plantillas / Publicadas / Borradores. Una plantilla publicada no se modifica; solo admite una nueva versión.
+- Se eliminaron Registros dinámicos, Módulos consumidores, contexto funcional y asignación: la asignación se hace en Planificación.
+- Código del formulario automático y de solo lectura.
+- Claves de búsqueda (RFID, ID GANUS, chapeta, nombre) con lista desde la base de datos.
+- Precarga de datos del activo. Los campos de identidad quedan **bloqueados** y la fecha y hora de captura se llenan solas.
+- **Tipos de campo funcionales.** Antes algunos eran simulados:
+  - Ubicación GPS real del dispositivo, con su precisión.
+  - Documento adjunto.
+  - Firma manuscrita con el dedo o el mouse.
+  - Usuario y activo tomados de los catálogos reales.
+  - QR leído con la cámara.
+- El detalle de un registro muestra coordenadas, listas, imágenes y firmas de forma legible, no como JSON.
+- 14 formularios de campo GANUS publicados (pesaje, vacunación, parto, mortalidad, etc.) con sus catálogos.
+
+### Planificación
+- Un solo módulo para tareas unitarias y masivas, alertas de campo, reglas y calendario.
+- Asistente con los datos base: tipo, formulario, clave no editable, recurso, fechas, prioridad y descripción. El contexto (proceso, actividad, segmento) es opcional.
+- Tarea masiva por todos, por porcentaje o por filtros combinados, con el alcance estimado visible.
+- Consolidación obligatoria antes de publicar y **Probar tarea**, que simula lo que verá el operador.
+- Estados Borrador → Validada → Programada → Disponible → En ejecución → Completada / Cancelada, con historial de quién hizo cada paso.
+- Periodicidad separada de la segmentación. Cada repetición reevalúa la población.
+- Calendario de día, semana y mes, con las repeticiones futuras proyectadas.
+- Reglas que convierten una alerta de campo en tarea inmediata según su tipo y prioridad.
+- En el detalle de la tarea, cada animal registrado muestra los valores capturados, y **Ver registro** abre la captura completa.
+
+### Seguimiento Operativo
+- Totales: tareas, vencidas, en curso, pendientes y ejecutadas.
+- Cumplimiento y su tendencia semanal.
+- Tablero por estado.
+- Filtros por estado, tipo, vencimiento, recurso, prioridad y proceso.
+- Consulta de lo registrado en cada tarea.
+
+### Dashboard táctico
+- Indicadores del negocio elegidos en el onboarding del administrador, entre ellos inventario, peso, preñez, nacimientos, mortalidad, vacunación, leche, cumplimiento y alertas.
+- Cada indicador tiene meta opcional y semáforo verde/rojo, y se puede reconfigurar después.
+
+### GANUS Operativo (celular)
+- Buzón por prioridad y vencimiento, con el progreso del periodo.
+- Work package por tarea: el operario ve solo la población de su tarea, nunca todo el inventario.
+- Identificación del activo:
+  - **Tablero táctil** con pestañas pendientes, registrados y todos.
+  - Búsqueda por clave escrita.
+  - Lector RFID o de código de barras que actúe como teclado.
+  - **QR con la cámara**, o desde una foto si el navegador no da video.
+  - Voz.
+- **Guardar y siguiente** para recorrer tareas masivas.
+- Dictado por campo.
+- Botón **ALERTA** con foto, video o audio. La alerta llega a Planificación.
+- Funciona sin conexión. Al reconectar sincroniza con la hora real de cada edición.
+
+---
+
+## 3. Seguridad y control de acceso
+
+| Tema | Implementación |
+| --- | --- |
+| Contraseñas | Cifradas con PBKDF2-SHA256 con sal. La API rechaza usuarios con contraseña en texto plano. |
+| Primer ingreso | Administrador1 debe completar su perfil y cambiar la contraseña antes de usar la plataforma. |
+| Rutas protegidas | Sin sesión, toda ruta lleva al ingreso. Cada módulo exige su permiso, y la URL del editor de plantillas exige permiso de edición. |
+| Vencimiento de sesión | 30 minutos sin uso o 12 horas en total, aunque la app o el navegador se hayan cerrado. Una sesión de una versión anterior, sin marcas de tiempo, se descarta. |
+| Usuario vigente | En cada navegación, rol, finca y estado se leen del catálogo. Un usuario desactivado sale de inmediato. |
+| Personal de campo | El Operador entra siempre a su buzón. Si escribe la dirección del Dashboard o de Configuración, vuelve a GANUS Operativo. |
+| Permisos por rol | Matriz central y versionada. Si cambia en una actualización, los roles guardados en los dispositivos se reemplazan por la vigente. |
+| API | Exige la clave del dispositivo (`x-ganus-clave`), comparada en tiempo constante. Los errores internos no exponen detalles. |
+| Vinculación | QR con dirección y clave desde un equipo conectado, para no escribir la clave en cada celular. |
+| Secretos | Ni la clave de la API, ni la cadena de Neon, ni la llave de firma del APK están en el repositorio. |
+
+Permisos efectivos por rol:
+
+| Acción | Administrador | Dueño | Supervisor | Operador |
+| --- | :-: | :-: | :-: | :-: |
+| Crear y editar grupos, fincas, usuarios, segmentos | ✅ | ✅ | consulta | — |
+| Crear y editar plantillas de formulario | ✅ | ✅ | consulta y captura | — |
+| Activos del inventario | ✅ | ✅ | ✅ | — |
+| Crear tareas, reglas y convertir alertas | ✅ | ✅ | ✅ | — |
+| Seguimiento Operativo y Dashboard | ✅ | ✅ | ✅ | — |
+| GANUS Operativo y alertas de campo | ✅ | ✅ | ✅ | ✅ |
+| Roles | consulta | consulta | consulta | — |
+
+---
+
+## 4. Arquitectura
+
+```
+Web (Vercel) ─┐                         ┌─ PostgreSQL (Neon), esquema ganus
+              ├─ HTTPS + clave ── API ──┤
+APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dispositivos
+   │
+   └─ localStorage: todo se guarda primero en el dispositivo (offline)
+```
+
+- **Frontend:** React 19, Vite, React Router (HashRouter), Chart.js y Lucide. Cada módulo se descarga al abrirlo (React.lazy), así el ingreso carga rápido también en el celular.
+- **Móvil:** Capacitor 8.6, con reconocimiento de voz nativo, cámara y geolocalización.
+- **API:** Node.js y Express 5. Corre en Vercel como función serverless y localmente con `npm run api`. Hay un modo `--local` con PostgreSQL embebido (PGlite) para demos sin nube.
+- **Sincronización:**
+  - Cada dispositivo envía lo que cambió y descarga lo que enviaron los demás, con paginación por cursor.
+  - Por registro gana la edición más reciente, según la hora real de la edición.
+  - En las tareas se suman las capturas de todos los dispositivos.
+  - Las eliminaciones se propagan. Si una colección queda vacía de golpe, no se propaga, como protección.
+  - Un dispositivo nuevo adopta primero los datos del servidor.
+- **Esquema:** la API aplica `server/db/esquema.sql` antes de atender su primera petición, así que una versión nueva nunca encuentra tablas desactualizadas.
+
+---
+
+## 5. Mejoras adicionales (más allá de los hallazgos)
+
+- Backend en la nube compartido por web y celulares, con sincronización robusta y funcionamiento sin conexión.
+- Clave de dispositivo y vinculación por QR.
+- Etiquetas QR de los animales y lectura por cámara o por foto.
+- Tablero táctil para tareas masivas en el celular.
+- Tipos de campo reales: GPS, firma, documento, usuario y activo.
+- Sesiones que vencen, rutas protegidas y permisos aplicados en la interfaz.
+- Calendario de día, semana y mes con repeticiones proyectadas.
+- Corrección de fechas: las fechas sin hora se leían en UTC y en Colombia las alertas aparecían un día antes.
+- Limpieza del código heredado: 54 archivos que nada importaba (capas de dominio sin uso, grillas, gráficas y servicios antiguos).
+- Carga por módulo: el paquete inicial bajó a unos 236 kB.
+- Dependencias al día, sin vulnerabilidades en producción (`npm audit --omit=dev`). La CLI de Capacitor pasó a dependencias de desarrollo.
+- Pruebas automáticas e integración continua que también compila el APK.
+- APK de producción firmado con una llave guardada fuera del repositorio.
+
+---
+
+## 6. Verificación
+
+| Verificación | Resultado |
+| --- | --- |
+| `npm run lint` | Sin errores ni advertencias |
+| `npm test` (Vitest) | 40 pruebas en verde: ingreso, contraseñas, sesiones, permisos por rol, planificación, seguimiento, reglas de alerta, precarga, QR, fechas y sincronización |
+| `npm run test:api` | 15 pruebas en verde contra PostgreSQL en memoria: sincronización, conflictos, eliminaciones, paginación, clave de la API y validaciones |
+| `npm run build` | Build de producción correcto |
+| GitHub Actions | Lint, pruebas y build web en cada push, y compilación del APK de depuración como artefacto |
+| Pruebas manuales | Flujo oficina → campo → seguimiento en web y APK. Vinculación por QR. Lectura de etiquetas QR. Captura sin conexión. Vencimiento de sesión. Usuario desactivado. Operador que intenta abrir el Dashboard. Supervisor sin acceso a la edición de plantillas. Casos CP-01 a CP-14 |
+
+---
+
+## 7. Historial de cambios
+
+El historial completo está en `git log`, con commits pequeños y descriptivos. Por etapas:
+
+1. **Base y hallazgos funcionales.** Organización, Inventario, Formularios, Planificación, Seguimiento, Dashboard táctico y GANUS Operativo, según la matriz.
+2. **Backend y sincronización.** API Express, esquema PostgreSQL en Neon, modo local, sincronización de todas las colecciones, eliminaciones y hora real de edición.
+3. **Seguridad.** Contraseñas cifradas, clave de la API y conexión de un dispositivo nuevo desde el ingreso.
+4. **Calidad.** Pruebas con Vitest y node:test, integración continua y firma del APK de producción.
+5. **Campo.** Lector QR, vinculación por QR, tablero táctil, identidad bloqueada, fecha automática, etiqueta QR y revisión de capturas en Planificación.
+6. **Acceso.** Vencimiento de sesión, rutas protegidas, validación del usuario en cada navegación y permisos por rol en la interfaz.
+7. **Pulido final.** Tipos de campo reales, nombre "Formularios" en todos los textos, corrección de fechas, carga por módulo, limpieza de código sin uso, dependencias y documentación.
+
+---
+
+## 8. Limitaciones conocidas y trabajo futuro
+
+Se documentan con transparencia para priorizar una siguiente fase.
+
+### Seguridad
+- **Autorización en el cliente.** Permisos y sesiones se controlan en la aplicación. La API protege el acceso con la clave del dispositivo, pero no identifica al usuario en cada petición. Siguiente paso: autenticación en el servidor con tokens por usuario (por ejemplo, JWT con expiración) y permisos validados en la API.
+- **Clave del dispositivo.** Si se incorpora en el APK con `VITE_GANUS_API_KEY`, se puede extraer del paquete. Protege del acceso casual, no es un secreto fuerte. Por eso se entrega por correo y se vincula por QR.
+- **Cuenta interna de soporte.** El Superusuario de GANUS tiene credenciales fijas en el código del cliente. Antes de una operación comercial debe moverse al servidor o desactivarse en los builds de cliente.
+- **CORS abierto y sin límite de peticiones.** La API acepta cualquier origen y no limita la frecuencia de peticiones. Conviene restringir los orígenes a los dominios de la web y del APK y agregar *rate limiting*.
+
+### Datos
+- **Evidencias dentro del registro.** Fotos, audios, videos, documentos y firmas se guardan como data URL dentro del registro sincronizado. Funciona con volúmenes de prueba, pero en producción conviene un almacenamiento de objetos (S3, Vercel Blob) y guardar solo la referencia.
+- **Almacenamiento local.** El navegador y el APK usan `localStorage`, con un límite cercano a 5–10 MB. Para fincas grandes conviene migrar a IndexedDB o SQLite (Capacitor).
+- **Conflictos.** Gana la edición más reciente por registro, salvo las capturas de tareas, que se suman. Dos ediciones simultáneas del mismo registro de catálogo no se fusionan campo a campo.
+
+### Funcionalidad
+- **Fase 2:** dashboard estratégico, Knowledge, Advisory y Reportes, como plantea el documento.
+- **iOS:** compilar y publicar desde macOS con Xcode. El código ya es compatible con Capacitor.
+- **Notificaciones push** para avisar al operario de una tarea nueva sin abrir la app.
+- **RFID nativo** por Bluetooth Low Energy. Hoy se usan lectores que funcionan como teclado.
+- **Exportación** de seguimiento y capturas a Excel o PDF.
+
+### Mantenimiento
+- **Componentes grandes.** Algunos módulos heredados (Planificación, el constructor de formularios) concentran mucha lógica en un solo archivo. Conviene dividirlos al seguir creciendo.
+- **Pruebas de interfaz.** Las pruebas actuales cubren servicios y reglas de negocio. El siguiente paso son pruebas de extremo a extremo (Playwright) para los flujos CP-01 a CP-14.
+- **Avisos de dependencias de desarrollo.** `npm audit` todavía reporta avisos en herramientas de desarrollo (dependencias de ESLint). No afectan el build ni la aplicación publicada.
+- **Tipado.** Migrar gradualmente a TypeScript reduciría errores en los contratos entre la app y la API.

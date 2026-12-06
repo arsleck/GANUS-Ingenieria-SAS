@@ -6,6 +6,8 @@ Este repositorio parte de GANUS Frontend v2.0 e incorpora la corrección de los 
 
 **Matriz de trazabilidad:** [docs/TRAZABILIDAD.md](docs/TRAZABILIDAD.md) relaciona cada hallazgo (OR, IN, FE, PL, SO, DT, GO y los casos de prueba CP) con dónde verlo, cómo comprobarlo y su commit.
 
+**Informe de entrega:** [docs/INFORME_ENTREGA.md](docs/INFORME_ENTREGA.md) resume todo lo realizado: cumplimiento de los hallazgos, cambios, mejoras adicionales, verificación, limitaciones conocidas y trabajo futuro.
+
 - App web: https://ganus-ingenieria-sas.vercel.app
 - API: https://ganus-ingenieria-sas.vercel.app/api/salud
 
@@ -57,13 +59,26 @@ Rutas protegidas: sin sesión vigente toda ruta lleva al ingreso. La sesión ven
 
 Los operarios entran directamente a **GANUS Operativo** (`/operativo`), la vista móvil de campo. Administradores y supervisores también la tienen en el menú para ejecutar las tareas que se asignen a sí mismos.
 
+### Roles y permisos
+
+Los roles son predefinidos (OR-04) y en Organización solo se consultan. Sus permisos se aplican en toda la interfaz: cada usuario ve únicamente las acciones que su rol puede ejecutar.
+
+| Rol | Alcance |
+| --- | --- |
+| Administrador | Todos los módulos con creación, edición y desactivación: organización, usuarios, formularios, inventario y planificación. Los roles solo se consultan. |
+| Dueño | Igual que el Administrador, pero la configuración de la plataforma también es de solo consulta. |
+| Supervisor | Planifica y hace seguimiento, gestiona el inventario y alertas. Consulta Organización y usa los formularios publicados, sin crear ni editar plantillas. |
+| Operador | Solo GANUS Operativo: su buzón de tareas, la captura en campo y las alertas. |
+
+La matriz de permisos lleva un número de versión: si cambia en una actualización, los roles guardados en los dispositivos se reemplazan por la matriz vigente.
+
 ## Módulos
 
 | Módulo | Qué resuelve |
 | --- | --- |
 | Organización | Grupos empresariales y fincas con código automático, ubicación (departamento/municipio), clasificación de negocio, segmentación jerárquica (potreros, lotes, corrales), roles, procesos, actividades y ciclos de vida. |
 | Inventario | Activos con taxonomía controlada, varios identificadores (RFID, chapeta, código), datos biológicos y genealogía, documentos, contexto de finca y carga masiva desde Excel/CSV con mapeo de columnas. |
-| Formularios | Constructor de plantillas con claves de búsqueda y reglas de precarga. Incluye publicados los 14 formularios de campo GANUS (pesaje, vacunación, parto, mortalidad, etc.) con sus catálogos. |
+| Formularios | Constructor de plantillas con claves de búsqueda y reglas de precarga. Tipos de campo reales: texto, número, fecha y hora, listas, foto, video, audio, documento, ubicación GPS del dispositivo, firma manuscrita, QR, usuario y activo del catálogo. Incluye publicados los 14 formularios de campo GANUS (pesaje, vacunación, parto, mortalidad, etc.) con sus catálogos. |
 | Planificación | Tareas unitarias y masivas: formulario, clave de búsqueda (no editable), recurso, contexto, fechas y prioridad. Segmentación previa (todos, porcentaje o filtros), alcance estimado, vista previa, **Probar tarea**, estados Borrador → Validada → Programada → Disponible → En ejecución → Completada / Cancelada y periodicidad. Calendario con vistas de día, semana y mes (con las repeticiones futuras proyectadas), alertas de campo convertibles en tareas y **reglas automáticas** que convierten una alerta en tarea inmediata según su tipo y prioridad. |
 | Seguimiento Operativo | Totales (tareas, vencidas, en curso, pendientes), cumplimiento y su tendencia semanal, gráficas, tablero por estado, filtros (estado, tipo, vencimiento, recurso, prioridad, proceso) y consulta de lo registrado en cada tarea. |
 | Dashboard táctico | Resumen de la operación e **indicadores del negocio** elegidos en el onboarding (inventario, peso, preñez, nacimientos, mortalidad, vacunación, leche, capturas, cumplimiento, vencidas, alertas), cada uno con meta opcional y semáforo. |
@@ -161,13 +176,16 @@ La aplicación solicita los permisos de cámara (evidencia fotográfica y video)
 ```
 server/         API (Express), esquema de PostgreSQL y sus pruebas
 api/            Entrada serverless de la API (Vercel)
-docs/           Matriz de trazabilidad de los hallazgos
+docs/           Matriz de trazabilidad e informe de entrega
 .github/        Integración continua (GitHub Actions)
 src/
   pages/        Pantallas principales por módulo
   components/   Componentes por módulo y comunes
   services/     Lógica de negocio y persistencia
-  core/         Entidades y casos de uso del dominio
+  core/         Contexto de autenticación y entidades de la organización
+  routes/       Protección de rutas por sesión y permiso
+  layouts/      Menú lateral y barra superior
+  utils/        Utilidades compartidas (fechas)
   data/         Datos iniciales (dataset, formularios, procesos, territorio)
   styles/       Estilos por módulo y tema
 android/        Proyecto nativo generado por Capacitor
