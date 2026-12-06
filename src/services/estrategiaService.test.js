@@ -30,7 +30,7 @@ describe("objetivos estratégicos", () => {
     expect(() => guardarObjetivo({ nombre: "Peso", indicadorId: "peso", meta: "" })).toThrow(/meta/);
     const lista = guardarObjetivo({ nombre: "Subir el peso", indicadorId: "peso", meta: "450" });
     const nuevo = lista.at(-1);
-    expect(nuevo.id).toBe("OBJ-0005");
+    expect(nuevo.id).toBe("OBJ-0006");
     expect(nuevo.meta).toBe(450);
   });
 

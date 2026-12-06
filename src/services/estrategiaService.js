@@ -48,15 +48,23 @@ const objetivosIniciales = () => [
   { id: "OBJ-0002", nombre: "Mantener la mortalidad bajo control", indicadorId: "mortalidad", meta: 2, fechaLimite: finDeAno(), responsable: "Administrador", activo: true },
   { id: "OBJ-0003", nombre: "Cobertura sanitaria completa", indicadorId: "vacunacion", meta: 95, fechaLimite: finDeAno(), responsable: "Supervisor", activo: true },
   { id: "OBJ-0004", nombre: "Mejorar el peso del hato", indicadorId: "peso", meta: 420, fechaLimite: finDeAno(), responsable: "Supervisor", activo: true },
+  { id: "OBJ-0005", nombre: "Producción promedio de 15 litros", indicadorId: "leche", meta: 15, fechaLimite: finDeAno(), responsable: "Supervisor", activo: true },
 ];
 
+/**
+ * Reglas con las que arranca un cliente nuevo. Las cuatro primeras son
+ * las reglas de negocio del dataset de pruebas (R001 a R004).
+ */
 const reglasIniciales = () => [
-  { id: "RN-0001", nombre: "Tareas vencidas acumuladas", indicadorId: "vencidas", operador: ">", umbral: 3, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Reprograme o reasigne las tareas vencidas en Planificación antes de enviar nuevas tareas a campo.", activa: true },
-  { id: "RN-0002", nombre: "Alertas de campo sin gestionar", indicadorId: "alertas", operador: ">", umbral: 5, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Atienda las alertas abiertas en Planificación y cree reglas de alerta para que las críticas se conviertan solas en tareas.", activa: true },
-  { id: "RN-0003", nombre: "Cumplimiento operativo bajo", indicadorId: "cumplimiento", operador: "<", umbral: 70, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Revise en Seguimiento Operativo qué recursos concentran las tareas pendientes y equilibre la carga.", activa: true },
-  { id: "RN-0004", nombre: "Mortalidad elevada", indicadorId: "mortalidad", operador: ">", umbral: 3, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Programe una revisión sanitaria del hato y verifique el plan de vacunación.", activa: true },
-  { id: "RN-0005", nombre: "Cobertura de vacunación insuficiente", indicadorId: "vacunacion", operador: "<", umbral: 80, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Cree una tarea masiva de vacunación para los animales sin vacuna en el último año.", activa: true },
-  { id: "RN-0006", nombre: "Buena tasa de preñez", indicadorId: "prenez", operador: ">=", umbral: 80, tipo: TIPOS_HALLAZGO.OPORTUNIDAD, recomendacion: "Anticipe la planificación de partos y destete, y evalúe ampliar el pie de cría.", activa: true },
+  { id: "RN-0001", nombre: "R001 · Peso menor a 380 kg", indicadorId: "bajoPeso", operador: ">", umbral: 0, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Revise la alimentación y la sanidad de los animales bajo peso y programe un pesaje de control.", activa: true },
+  { id: "RN-0002", nombre: "R002 · Vacuna vencida", indicadorId: "vacunasVencidas", operador: ">", umbral: 0, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Cree una tarea masiva de Vacunación para los animales con la dosis vencida.", activa: true },
+  { id: "RN-0003", nombre: "R003 · Próximo parto", indicadorId: "partos", operador: ">", umbral: 0, tipo: TIPOS_HALLAZGO.OPORTUNIDAD, recomendacion: "Traslade las gestantes al potrero de maternidad y planifique la atención del parto y el registro de las crías.", activa: true },
+  { id: "RN-0004", nombre: "R004 · Producción baja", indicadorId: "produccionBaja", operador: ">", umbral: 0, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Revise la nutrición y la sanidad de ubre de los animales con baja producción y evalúe su permanencia en ordeño.", activa: true },
+  { id: "RN-0005", nombre: "Tareas vencidas acumuladas", indicadorId: "vencidas", operador: ">", umbral: 3, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Reprograme o reasigne las tareas vencidas en Planificación antes de enviar nuevas tareas a campo.", activa: true },
+  { id: "RN-0006", nombre: "Alertas de campo sin gestionar", indicadorId: "alertas", operador: ">", umbral: 5, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Atienda las alertas abiertas en Planificación y cree reglas de alerta para que las críticas se conviertan solas en tareas.", activa: true },
+  { id: "RN-0007", nombre: "Cumplimiento operativo bajo", indicadorId: "cumplimiento", operador: "<", umbral: 70, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Revise en Seguimiento Operativo qué recursos concentran las tareas pendientes y equilibre la carga.", activa: true },
+  { id: "RN-0008", nombre: "Mortalidad elevada", indicadorId: "mortalidad", operador: ">", umbral: 3, tipo: TIPOS_HALLAZGO.RIESGO, recomendacion: "Programe una revisión sanitaria del hato y verifique el plan de vacunación.", activa: true },
+  { id: "RN-0009", nombre: "Buena tasa de preñez", indicadorId: "prenez", operador: ">=", umbral: 80, tipo: TIPOS_HALLAZGO.OPORTUNIDAD, recomendacion: "Anticipe la planificación de partos y destete, y evalúe ampliar el pie de cría.", activa: true },
 ];
 
 const leer = (clave, iniciales) => {
@@ -200,6 +208,12 @@ export function evaluarRegla(regla, indicador) {
  * Diagnóstico
  * --------------------------------------------------------- */
 
+const SINGULAR = { animales: "animal", hembras: "hembra", tareas: "tarea", alertas: "alerta", registros: "registro", crías: "cría" };
+
+/** "1 animal", "30 animales", "54 %". */
+const valorConUnidad = (indicador) =>
+  `${indicador.texto} ${indicador.valor === 1 ? SINGULAR[indicador.unidad] ?? indicador.unidad : indicador.unidad}`;
+
 const PESO_TIPO = { [TIPOS_HALLAZGO.RIESGO]: 0, [TIPOS_HALLAZGO.OPORTUNIDAD]: 1 };
 
 /**
@@ -219,7 +233,7 @@ export function diagnosticoEstrategico({ indicadores = calcularCatalogoIndicador
         origen: "Regla de negocio",
         tipo: regla.tipo,
         titulo: regla.nombre,
-        evidencia: `${indicador.nombre}: ${indicador.texto} ${indicador.unidad} (condición: ${describirCondicion(regla, indicador)}).`,
+        evidencia: `${indicador.nombre}: ${valorConUnidad(indicador)}${indicador.detalle ? ` (${indicador.detalle})` : ""}. Condición: ${describirCondicion(regla, indicador)}.`,
         recomendacion: regla.recomendacion,
         indicadorId: regla.indicadorId,
       };
@@ -232,7 +246,7 @@ export function diagnosticoEstrategico({ indicadores = calcularCatalogoIndicador
       origen: "Objetivo estratégico",
       tipo: TIPOS_HALLAZGO.RIESGO,
       titulo: `${objetivo.estado === ESTADOS_OBJETIVO.VENCIDO ? "Objetivo vencido" : "Objetivo en riesgo"}: ${objetivo.nombre}`,
-      evidencia: `${objetivo.indicador.nombre}: ${objetivo.indicador.texto} ${objetivo.indicador.unidad} frente a una meta de ${formatearValorIndicador(objetivo.indicadorId, objetivo.meta)} ${objetivo.indicador.unidad} (avance ${objetivo.avance} %).`,
+      evidencia: `${objetivo.indicador.nombre}: ${valorConUnidad(objetivo.indicador)} frente a una meta de ${formatearValorIndicador(objetivo.indicadorId, objetivo.meta)} ${objetivo.indicador.unidad} (avance ${objetivo.avance} %).`,
       recomendacion: objetivo.estado === ESTADOS_OBJETIVO.VENCIDO
         ? "Revise la meta y su fecha límite con el responsable, o redefina el objetivo para el siguiente periodo."
         : `Planifique acciones sobre ${objetivo.indicador.nombre.toLowerCase()} y haga seguimiento semanal con ${objetivo.responsable || "el responsable"}.`,
@@ -246,7 +260,7 @@ export function diagnosticoEstrategico({ indicadores = calcularCatalogoIndicador
       origen: "Objetivo estratégico",
       tipo: TIPOS_HALLAZGO.OPORTUNIDAD,
       titulo: `Objetivo cumplido: ${objetivo.nombre}`,
-      evidencia: `${objetivo.indicador.nombre}: ${objetivo.indicador.texto} ${objetivo.indicador.unidad}, meta ${formatearValorIndicador(objetivo.indicadorId, objetivo.meta)} ${objetivo.indicador.unidad}.`,
+      evidencia: `${objetivo.indicador.nombre}: ${valorConUnidad(objetivo.indicador)}, meta ${formatearValorIndicador(objetivo.indicadorId, objetivo.meta)} ${objetivo.indicador.unidad}.`,
       recomendacion: "Mantenga la práctica actual y considere una meta más exigente para el siguiente periodo.",
       indicadorId: objetivo.indicadorId,
     }));
