@@ -38,7 +38,7 @@ export const CAMPOS_IMPORTACION = [
 const normalizar = (valor) =>
   String(valor ?? "")
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[_\-.]+/g, " ")
     .trim()
     .toLowerCase();

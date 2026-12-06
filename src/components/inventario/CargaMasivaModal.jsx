@@ -52,7 +52,7 @@ export default function CargaMasivaModal({ cerrar, alImportar }) {
   const validas = preparadas.filter((item) => !item.errores.length).length;
 
   const descargarPlantilla = () => {
-    const url = URL.createObjectURL(new Blob(["﻿" + plantillaCsv()], { type: "text/csv;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob(["\uFEFF" + plantillaCsv()], { type: "text/csv;charset=utf-8" }));
     const enlace = document.createElement("a");
     enlace.href = url;
     enlace.download = "plantilla_activos_ganus.csv";

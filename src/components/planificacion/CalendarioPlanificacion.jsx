@@ -13,7 +13,7 @@ const VISTAS = [
   { id: "mes", nombre: "Mes" },
 ];
 
-const claseEstado = (tarea) => (tarea.vencida ? "vencida" : tarea.estado.split(" ")[0].toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""));
+const claseEstado = (tarea) => (tarea.vencida ? "vencida" : tarea.estado.split(" ")[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
 const clave = (fecha) => fechaLocal(fecha).slice(0, 10);
 const sumarDias = (fecha, dias) => {
   const nueva = new Date(fecha);
