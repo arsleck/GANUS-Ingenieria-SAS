@@ -25,6 +25,7 @@ No hace falta instalar nada en el computador: la web y la API ya están publicad
    3. En el celular, ingrese con el operario: la tarea aparece en su buzón. Toque un animal en el tablero (o búsquelo por chapeta, voz o su etiqueta QR), capture el peso y use **Guardar y siguiente**. También funciona en modo avión; al reconectar se sincroniza sola.
    4. En la web, **Seguimiento Operativo** muestra el avance y las capturas de la tarea.
    5. En el celular, pulse **ALERTA** y reporte una novedad: llega a **Planificación**. Con una regla de alerta configurada, se convierte sola en una tarea.
+   6. **Knowledge** muestra los objetivos y riesgos con esos datos, **Advisory** prioriza lo pendiente y responde preguntas (por ejemplo, «¿Qué tareas están vencidas?»), y **Reportes** descarga a Excel el registro de peso con una columna por campo.
 4. **Cada hallazgo, uno por uno:** [docs/TRAZABILIDAD.md](docs/TRAZABILIDAD.md) indica dónde verlo y cómo comprobarlo, incluidos los casos de prueba CP-01 a CP-14.
 
 ## Tecnologías
@@ -66,8 +67,8 @@ Los roles son predefinidos (OR-04) y en Organización solo se consultan. Sus per
 | Rol | Alcance |
 | --- | --- |
 | Administrador | Todos los módulos con creación, edición y desactivación: organización, usuarios, formularios, inventario y planificación. Los roles solo se consultan. |
-| Dueño | Igual que el Administrador, pero la configuración de la plataforma también es de solo consulta. |
-| Supervisor | Planifica y hace seguimiento, gestiona el inventario y alertas. Consulta Organización y usa los formularios publicados, sin crear ni editar plantillas. |
+| Dueño | Consulta estratégica: ve toda la operación, Knowledge y Advisory, y descarga reportes, sin modificar nada. |
+| Supervisor | Planifica y hace seguimiento, gestiona el inventario y alertas. Consulta Organización, Knowledge y los formularios publicados, sin crear ni editar plantillas, objetivos ni reglas de negocio. |
 | Operador | Solo GANUS Operativo: su buzón de tareas, la captura en campo y las alertas. |
 
 La matriz de permisos lleva un número de versión: si cambia en una actualización, los roles guardados en los dispositivos se reemplazan por la matriz vigente.
@@ -82,6 +83,9 @@ La matriz de permisos lleva un número de versión: si cambia en una actualizaci
 | Planificación | Tareas unitarias y masivas: formulario, clave de búsqueda (no editable), recurso, contexto, fechas y prioridad. Segmentación previa (todos, porcentaje o filtros), alcance estimado, vista previa, **Probar tarea**, estados Borrador → Validada → Programada → Disponible → En ejecución → Completada / Cancelada y periodicidad. Calendario con vistas de día, semana y mes (con las repeticiones futuras proyectadas), alertas de campo convertibles en tareas y **reglas automáticas** que convierten una alerta en tarea inmediata según su tipo y prioridad. |
 | Seguimiento Operativo | Totales (tareas, vencidas, en curso, pendientes), cumplimiento y su tendencia semanal, gráficas, tablero por estado, filtros (estado, tipo, vencimiento, recurso, prioridad, proceso) y consulta de lo registrado en cada tarea. |
 | Dashboard táctico | Resumen de la operación e **indicadores del negocio** elegidos en el onboarding (inventario, peso, preñez, nacimientos, mortalidad, vacunación, leche, capturas, cumplimiento, vencidas, alertas), cada uno con meta opcional y semáforo. |
+| Knowledge | Dashboard estratégico (fase 2): objetivos con meta y fecha sobre los indicadores del onboarding, reglas de negocio que detectan riesgos y oportunidades con su recomendación, y el catálogo completo de indicadores con su valor real. |
+| Advisory | Asesor operativo (fase 2): prioriza lo que conviene atender (alertas críticas, vencidas, carga por recurso, hallazgos estratégicos) y responde consultas frecuentes con los datos actuales, sin conexión. |
+| Reportes | Seguimiento de tareas, registros de campo por formulario, inventario, alertas e indicadores y objetivos, con filtro por periodo, descarga a Excel (CSV) e impresión a PDF. |
 | GANUS Operativo | Buzón por prioridad, progreso del periodo, identificación del activo en un **tablero táctil** (pendientes / registrados / todos), por clave escrita (RFID, chapeta, código), lector RFID, **QR con la cámara** o voz dentro de la población de la tarea, datos precargados (la identidad del animal queda bloqueada y la fecha y hora se completan solas), **Guardar y siguiente**, dictado por campo, alertas con foto/video/audio e indicador de conexión y sincronización. |
 
 ## Datos y sincronización
@@ -90,7 +94,7 @@ Todo se guarda primero en el dispositivo, lo que permite trabajar sin conexión.
 
 Con un servidor configurado, la plataforma sincroniza entre el computador y los celulares: al abrir la app, al recuperar la conexión y cada minuto. El servidor se configura en **Configuración → Servidor y sincronización** o, en un dispositivo nuevo, desde **Conectar con el servidor** en la pantalla de ingreso. El APK y la web publicada ya vienen apuntando a la API publicada (`VITE_GANUS_API_URL` en `.env.production`).
 
-Se sincronizan activos, formularios, tareas, capturas, alertas, usuarios, grupos, fincas, roles, procesos, actividades, ciclos de vida, reglas de alerta e indicadores del negocio.
+Se sincronizan activos, formularios, tareas, capturas, alertas, usuarios, grupos, fincas, roles, procesos, actividades, ciclos de vida, reglas de alerta, indicadores del negocio, objetivos estratégicos y reglas de negocio.
 
 - Cada dispositivo envía los registros que cambió o eliminó y descarga lo que enviaron los demás.
 - Cada edición guarda su hora real: lo que se editó sin conexión viaja con esa hora, no con la de la reconexión.

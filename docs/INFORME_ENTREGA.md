@@ -22,7 +22,7 @@ Acceso inicial: **Administrador1** / **123456**. La clave del dispositivo, neces
 
 ## 1. Cumplimiento de los hallazgos
 
-Todos los hallazgos del Excel y del Word están atendidos. Hay dos alcances acotados, que se explican abajo.
+Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (dashboard estratégico, Knowledge, Advisory y Reportes). Solo queda acotado lo que no depende del código: el paquete de iOS.
 
 | Módulo | Hallazgos | Estado |
 | --- | --- | --- |
@@ -32,14 +32,14 @@ Todos los hallazgos del Excel y del Word están atendidos. Hay dos alcances acot
 | Planificación | PL-01 a PL-09, más buzón del recurso en el móvil | ✅ Completo |
 | Seguimiento Operativo | SO-01 a SO-03 | ✅ Completo |
 | Dashboard táctico | DT-01: indicadores definidos en el onboarding | ✅ Completo |
-| Dashboard estratégico / Knowledge | DT-01, segunda parte | ◐ Fase 2 según el propio documento |
+| Dashboard estratégico / Knowledge | DT-01, segunda parte (fase 2) | ✅ Completo: objetivos, reglas de negocio, riesgos y oportunidades |
+| Advisory y Reportes | Fase 2 | ✅ Completo: asesor con datos reales y reportes descargables |
 | GANUS Operativo | GO-01 a GO-05 | ✅ Completo |
 | Multiplataforma | Android, iOS y tabletas | ◐ APK Android entregado; iOS requiere compilar en macOS |
 | Casos de prueba | CP-01 a CP-14 | ✅ Todos ejecutables, con su procedimiento en la matriz |
 
-**Alcances acotados**
+**Alcance acotado**
 
-- **Knowledge, Advisory y Reportes.** El documento de sustento ubica el dashboard estratégico y Knowledge en una segunda fase. Las pantallas heredadas siguen en el código, con sus rutas y permisos, pero no están en el menú, que tiene solo los siete módulos pedidos.
 - **iOS.** El proyecto es multiplataforma (Capacitor) y su diseño se adapta a celular y tableta. El paquete de iOS solo se puede compilar en un Mac con Xcode, así que se entrega el APK de Android.
 
 ---
@@ -105,6 +105,31 @@ Todos los hallazgos del Excel y del Word están atendidos. Hay dos alcances acot
 - Indicadores del negocio elegidos en el onboarding del administrador, entre ellos inventario, peso, preñez, nacimientos, mortalidad, vacunación, leche, cumplimiento y alertas.
 - Cada indicador tiene meta opcional y semáforo verde/rojo, y se puede reconfigurar después.
 
+### Knowledge · Dashboard estratégico (fase 2)
+- Convierte los indicadores del onboarding en **objetivos estratégicos**: indicador, meta, fecha límite y responsable. Cada objetivo muestra su valor real, su avance y su estado (Cumplido, En curso, En riesgo, Vencido o Sin datos). En indicadores donde lo bueno es bajar, como mortalidad o tareas vencidas, el objetivo se cumple al quedar por debajo de la meta.
+- **Reglas de negocio**: una condición sobre un indicador (por ejemplo, tareas vencidas mayor que 3) que, al cumplirse, registra un riesgo o una oportunidad con su recomendación.
+- **Hallazgos**: riesgos y oportunidades vigentes, primero los riesgos. Se recalculan con cada tarea, captura, alerta o cambio de finca.
+- Catálogo completo de indicadores con su valor actual. Marca los que están en el Dashboard táctico.
+- Viene con 4 objetivos y 6 reglas sugeridos que el administrador puede editar o eliminar. Objetivos y reglas se sincronizan entre dispositivos.
+- El Dashboard táctico muestra el resumen estratégico: objetivos en riesgo, riesgos y oportunidades.
+
+### Advisory · Asesor operativo (fase 2)
+- **Qué atender primero**: lista priorizada a partir de alertas críticas, tareas vencidas, tareas que vencen en 3 días, recursos sobrecargados, alertas abiertas y hallazgos estratégicos. Cada asunto trae su evidencia y un enlace al módulo donde se resuelve.
+- **Consultas**: responde en lenguaje natural preguntas frecuentes (estado de la operación, tareas vencidas, alertas, objetivos, carga por recurso, peso del hato, registros de la semana, inventario), siempre con los datos actuales.
+- Todo se calcula en el dispositivo: funciona sin conexión y no envía datos a servicios externos.
+- El panel lateral del Dashboard usa el mismo asesor. Antes mostraba respuestas fijas con cifras de ejemplo.
+
+### Reportes (fase 2)
+- Cinco reportes con datos reales de la finca de trabajo:
+  - Seguimiento de tareas.
+  - Registros de campo: todos los formularios o uno solo, con una columna por campo.
+  - Inventario de activos.
+  - Alertas de campo.
+  - Indicadores y objetivos.
+- Filtro por periodo (desde y hasta) en los reportes que dependen de una fecha.
+- Vista previa en tabla, **descarga a Excel** (CSV con tildes y columnas correctas) e **impresión a PDF**.
+- La descarga depende del permiso de exportar del rol.
+
 ### GANUS Operativo (celular)
 - Buzón por prioridad y vencimiento, con el progreso del periodo.
 - Work package por tarea: el operario ve solo la población de su tarea, nunca todo el inventario.
@@ -140,13 +165,18 @@ Permisos efectivos por rol:
 
 | Acción | Administrador | Dueño | Supervisor | Operador |
 | --- | :-: | :-: | :-: | :-: |
-| Crear y editar grupos, fincas, usuarios, segmentos | ✅ | ✅ | consulta | — |
-| Crear y editar plantillas de formulario | ✅ | ✅ | consulta y captura | — |
-| Activos del inventario | ✅ | ✅ | ✅ | — |
-| Crear tareas, reglas y convertir alertas | ✅ | ✅ | ✅ | — |
-| Seguimiento Operativo y Dashboard | ✅ | ✅ | ✅ | — |
-| GANUS Operativo y alertas de campo | ✅ | ✅ | ✅ | ✅ |
-| Roles | consulta | consulta | consulta | — |
+| Crear y editar grupos, fincas, usuarios, segmentos | ✅ | consulta | consulta | — |
+| Crear y editar plantillas de formulario | ✅ | consulta | consulta y captura | — |
+| Activos del inventario | ✅ | consulta | ✅ | — |
+| Crear tareas, reglas de alerta y convertir alertas | ✅ | consulta | ✅ | — |
+| Objetivos y reglas de negocio (Knowledge) | ✅ | consulta | consulta | — |
+| Seguimiento Operativo, Dashboard y Advisory | ✅ | ✅ | ✅ | — |
+| Reportes | ✅ con descarga | ✅ con descarga | ✅ con descarga | — |
+| GANUS Operativo y alertas de campo | ✅ | consulta | ✅ | ✅ |
+| Roles | consulta | — | consulta | — |
+| Configuración del sistema | ✅ | — | ✅ | — |
+
+El Dueño tiene un perfil de consulta estratégica: ve toda la operación y descarga reportes, sin modificarla.
 
 ---
 
@@ -179,11 +209,12 @@ APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dis
 - Clave de dispositivo y vinculación por QR.
 - Etiquetas QR de los animales y lectura por cámara o por foto.
 - Tablero táctil para tareas masivas en el celular.
+- Fase 2 completa: dashboard estratégico (Knowledge), asesor operativo (Advisory) y reportes descargables, todos con datos reales.
 - Tipos de campo reales: GPS, firma, documento, usuario y activo.
 - Sesiones que vencen, rutas protegidas y permisos aplicados en la interfaz.
 - Calendario de día, semana y mes con repeticiones proyectadas.
 - Corrección de fechas: las fechas sin hora se leían en UTC y en Colombia las alertas aparecían un día antes.
-- Limpieza del código heredado: 54 archivos que nada importaba (capas de dominio sin uso, grillas, gráficas y servicios antiguos).
+- Limpieza del código heredado: 54 archivos que nada importaba (capas de dominio sin uso, grillas, gráficas y servicios antiguos). Después, otros 43 del motor de Knowledge y del Advisory simulado, reemplazados por los módulos de la fase 2: unas 18.000 líneas menos.
 - Carga por módulo: el ingreso descarga solo su paquete (unos 400 kB, 123 kB comprimido); cada módulo y librerías como el lector QR se descargan al abrirlos.
 - Dependencias al día, sin vulnerabilidades en producción (`npm audit --omit=dev`). La CLI de Capacitor pasó a dependencias de desarrollo.
 - Pruebas automáticas e integración continua que también compila el APK.
@@ -196,11 +227,11 @@ APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dis
 | Verificación | Resultado |
 | --- | --- |
 | `npm run lint` | Sin errores ni advertencias |
-| `npm test` (Vitest) | 40 pruebas en verde: ingreso, contraseñas, sesiones, permisos por rol, planificación, seguimiento, reglas de alerta, precarga, QR, fechas y sincronización |
+| `npm test` (Vitest) | 53 pruebas en verde: ingreso, contraseñas, sesiones, permisos por rol, planificación, seguimiento, reglas de alerta, precarga, QR, fechas, sincronización, objetivos y reglas de negocio, asesor y reportes |
 | `npm run test:api` | 15 pruebas en verde contra PostgreSQL en memoria: sincronización, conflictos, eliminaciones, paginación, clave de la API y validaciones |
 | `npm run build` | Build de producción correcto |
 | GitHub Actions | Lint, pruebas y build web en cada push, y compilación del APK de depuración como artefacto |
-| Pruebas manuales | Flujo oficina → campo → seguimiento en web y APK. Vinculación por QR. Lectura de etiquetas QR. Captura sin conexión. Vencimiento de sesión. Usuario desactivado. Operador que intenta abrir el Dashboard. Supervisor sin acceso a la edición de plantillas. Casos CP-01 a CP-14 |
+| Pruebas manuales | Flujo oficina → campo → seguimiento en web y APK. Vinculación por QR. Lectura de etiquetas QR. Captura sin conexión. Vencimiento de sesión. Usuario desactivado. Operador que intenta abrir el Dashboard. Supervisor sin acceso a la edición de plantillas. Knowledge: crear, evaluar y eliminar un objetivo. Advisory: prioridades y consultas. Reportes: los cinco tipos, el formulario con sus columnas y el periodo. Vistas de celular sin desbordes. Casos CP-01 a CP-14 |
 
 ---
 
@@ -215,6 +246,7 @@ El historial completo está en `git log`, con commits pequeños y descriptivos. 
 5. **Campo.** Lector QR, vinculación por QR, tablero táctil, identidad bloqueada, fecha automática, etiqueta QR y revisión de capturas en Planificación.
 6. **Acceso.** Vencimiento de sesión, rutas protegidas, validación del usuario en cada navegación y permisos por rol en la interfaz.
 7. **Pulido final.** Tipos de campo reales, nombre "Formularios" en todos los textos, corrección de fechas, carga por módulo, limpieza de código sin uso, dependencias y documentación.
+8. **Fase 2.** Dashboard estratégico con objetivos y reglas de negocio, asesor operativo, reportes descargables, panel del Dashboard con datos reales y retiro del motor de Knowledge heredado.
 
 ---
 
@@ -234,11 +266,12 @@ Se documentan con transparencia para priorizar una siguiente fase.
 - **Conflictos.** Gana la edición más reciente por registro, salvo las capturas de tareas, que se suman. Dos ediciones simultáneas del mismo registro de catálogo no se fusionan campo a campo.
 
 ### Funcionalidad
-- **Fase 2:** dashboard estratégico, Knowledge, Advisory y Reportes, como plantea el documento.
 - **iOS:** compilar y publicar desde macOS con Xcode. El código ya es compatible con Capacitor.
 - **Notificaciones push** para avisar al operario de una tarea nueva sin abrir la app.
 - **RFID nativo** por Bluetooth Low Energy. Hoy se usan lectores que funcionan como teclado.
-- **Exportación** de seguimiento y capturas a Excel o PDF.
+- **Asesor con IA.** Advisory responde con reglas y palabras clave sobre los datos del dispositivo. Un modelo de lenguaje permitiría preguntas abiertas, a cambio de requerir conexión y enviar datos a un servicio externo.
+- **Reportes en el APK.** En el celular los reportes se consultan en pantalla; la descarga a Excel y la impresión están en la versión web, porque el visor de Android no descarga archivos generados. Se puede agregar con el plugin de archivos de Capacitor.
+- **Históricos de indicadores.** Los indicadores se calculan con el estado actual; guardar una foto periódica permitiría ver su tendencia en el dashboard estratégico.
 
 ### Mantenimiento
 - **Componentes grandes.** Algunos módulos heredados (Planificación, el constructor de formularios) concentran mucha lógica en un solo archivo. Conviene dividirlos al seguir creciendo.
