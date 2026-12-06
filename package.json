@@ -19,9 +19,8 @@
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^8.0.0",
-    "@capacitor/android": "^8.4.1",
-    "@capacitor/cli": "^8.4.1",
-    "@capacitor/core": "^8.4.1",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
     "@neondatabase/serverless": "^1.2.2",
     "@noble/hashes": "^2.4.0",
     "chart.js": "^4.5.1",
@@ -37,6 +36,7 @@
     "read-excel-file": "^9.3.20"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.14",
