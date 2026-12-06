@@ -15,7 +15,7 @@ const permisosIniciales = [
   { modulo: "Control táctico", ver: true, crear: false, editar: false, desactivar: false, exportar: true },
   { modulo: "Alertas", ver: true, crear: true, editar: true, desactivar: true, exportar: true },
   { modulo: "Indicadores", ver: true, crear: false, editar: false, desactivar: false, exportar: true },
-  { modulo: "Knowledge", ver: true, crear: false, editar: false, desactivar: false, exportar: true },
+  { modulo: "Knowledge", ver: true, crear: true, editar: true, desactivar: true, exportar: true },
   { modulo: "Advisory", ver: true, crear: false, editar: false, desactivar: false, exportar: false },
   { modulo: "Reportes", ver: true, crear: false, editar: false, desactivar: false, exportar: true },
   { modulo: "Configuración", ver: true, crear: false, editar: true, desactivar: false, exportar: false },

@@ -27,6 +27,16 @@ describe("matriz de roles predefinidos", () => {
     expect(hasPermission("Operador", "Grupo Empresarial", "ver")).toBe(false);
   });
 
+  test("la estrategia la define el Administrador; Supervisor y Dueño la consultan", () => {
+    expect(hasPermission("Administrador", "Knowledge", "crear")).toBe(true);
+    expect(hasPermission("Supervisor", "Knowledge", "ver")).toBe(true);
+    expect(hasPermission("Supervisor", "Knowledge", "editar")).toBe(false);
+    expect(hasPermission("Dueño", "Knowledge", "editar")).toBe(false);
+    expect(hasPermission("Dueño", "Reportes", "exportar")).toBe(true);
+    expect(hasPermission("Operador", "Reportes", "ver")).toBe(false);
+    expect(hasPermission("Operador", "Advisory", "ver")).toBe(false);
+  });
+
   test("una matriz guardada con una versión anterior se actualiza a la vigente", () => {
     const organizacion = obtenerOrganizacion();
     const supervisor = organizacion.roles.find((rol) => rol.nombre === "Supervisor");
