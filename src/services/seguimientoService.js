@@ -35,6 +35,8 @@ export function filtrarTareas(tareas, filtros) {
     && (!filtros.recursoId || tarea.recursoId === filtros.recursoId)
     && (!filtros.prioridad || tarea.prioridad === filtros.prioridad)
     && (!filtros.procesoId || tarea.procesoId === filtros.procesoId)
+    && (!filtros.actividadId || tarea.actividadId === filtros.actividadId)
+    && (!filtros.segmentoId || tarea.segmentoId === filtros.segmentoId)
     && (!filtros.vencimiento
       || (filtros.vencimiento === VENCIMIENTOS.VENCIDAS && tarea.vencida)
       || (filtros.vencimiento === VENCIMIENTOS.POR_VENCER && porVencer(tarea))

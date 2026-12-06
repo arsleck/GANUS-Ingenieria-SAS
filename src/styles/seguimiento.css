@@ -43,3 +43,13 @@
 .seg-variacion { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
 .seg-variacion.sube { background: #ecfdf3; color: #027a48; }
 .seg-variacion.baja { background: #fdecec; color: #b42318; }
+
+/* Advisory operacional dentro de Seguimiento */
+.asesor-operacional > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.asesor-operacional > header h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.asesor-operacional > header a { font-size: 0.85rem; font-weight: 700; color: #2f7d32; text-decoration: none; }
+.asesor-operacional h4 { margin: 0 0 10px; font-size: 0.92rem; color: #1f2d3d; }
+.asesor-operacional__cuerpo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) {
+  .asesor-operacional__cuerpo { grid-template-columns: 1fr; }
+}

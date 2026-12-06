@@ -8,10 +8,12 @@ import DetalleTarea from "../components/planificacion/DetalleTarea";
 import FieldEngineResponseDetail from "../components/fieldengine/FieldEngineResponseDetail";
 import GraficasSeguimiento from "../components/seguimiento/GraficasSeguimiento";
 import TendenciaCumplimiento from "../components/seguimiento/TendenciaCumplimiento";
+import AsesorOperacional from "../components/seguimiento/AsesorOperacional";
 import { CumplimientoRecursos, KanbanTareas, TarjetasSeguimiento } from "../components/seguimiento/TableroSeguimiento";
 
 import { EVENTO_CONTEXTO, obtenerFincaContexto } from "../services/contextoService";
-import { obtenerProcesos } from "../services/organizationService";
+import { obtenerProcesos, obtenerTiposActividad } from "../services/organizationService";
+import { obtenerLotesPorFinca, rutaSegmento } from "../services/loteService";
 import { ESTADOS, EVENTO_PLANIFICACION, PRIORIDADES, TIPOS_TAREA, obtenerRecursos, obtenerTareasPlanificadas } from "../services/planificacionService";
 import {
   VENCIMIENTOS,
@@ -24,9 +26,10 @@ import {
 } from "../services/seguimientoService";
 
 import "../styles/planificacion.css";
+import "../styles/estrategia.css";
 import "../styles/seguimiento.css";
 
-const FILTROS_VACIOS = { estado: "", tipo: "", vencimiento: "", recursoId: "", prioridad: "", procesoId: "" };
+const FILTROS_VACIOS = { estado: "", tipo: "", vencimiento: "", recursoId: "", prioridad: "", procesoId: "", actividadId: "", segmentoId: "" };
 
 /**
  * Seguimiento operativo: consulta del administrador sobre el avance
@@ -58,6 +61,12 @@ export default function SeguimientoOperativo() {
   const visibles = useMemo(() => filtrarTareas(tareas, filtros), [tareas, filtros]);
   const recursos = useMemo(() => obtenerRecursos(), []);
   const procesos = useMemo(() => obtenerProcesos(), []);
+  const actividades = useMemo(
+    () => obtenerTiposActividad().filter((a) => a.active !== false && (!filtros.procesoId || (a.processIds ?? [a.processId]).includes(filtros.procesoId))),
+    [filtros.procesoId]
+  );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const segmentos = useMemo(() => obtenerLotesPorFinca(finca).filter((l) => l.estado === "Activo"), [finca, version]);
 
   const selector = (campo, etiqueta, opciones) => (
     <label>
@@ -86,6 +95,8 @@ export default function SeguimientoOperativo() {
           {selector("recursoId", "Recurso", recursos.map((r) => [r.id, r.nombre]))}
           {selector("prioridad", "Prioridad", PRIORIDADES.map((p) => [p, p]))}
           {selector("procesoId", "Proceso", procesos.map((p) => [p.id, p.name]))}
+          {selector("actividadId", "Actividad", actividades.map((a) => [a.id, a.name]))}
+          {selector("segmentoId", "Segmento geográfico", segmentos.map((s) => [s.id, rutaSegmento(s)]))}
           {Object.values(filtros).some(Boolean) && (
             <button type="button" className="plan-btn plan-btn--texto" onClick={() => setFiltros(FILTROS_VACIOS)}>Limpiar filtros</button>
           )}
@@ -96,6 +107,7 @@ export default function SeguimientoOperativo() {
         <GraficasSeguimiento datos={distribuciones(visibles)} />
         <KanbanTareas tareas={visibles} onSeleccionar={setSeleccionada} />
         <CumplimientoRecursos filas={cumplimientoPorRecurso(visibles)} />
+        <AsesorOperacional version={version} />
       </main>
 
       {seleccionada && (
