@@ -1,7 +1,7 @@
 const STORAGE_KEY = "ganus_organization";
 import gruposEmpresariales from "../data/gruposEmpresariales";
 import fincas from "../data/fincas";
-import roles from "../data/roles";
+import roles, { VERSION_PERMISOS } from "../data/roles";
 import permisos from "../data/permisos";
 import { procesosBase, actividadesBase, ciclosVidaBase } from "../data/procesosBase";
 import { formulariosPorProceso } from "../data/formulariosBase";
@@ -62,7 +62,10 @@ const normalize = (data) => {
     role.nombre = defaultRole.nombre;
     role.descripcion = existing?.descripcion || defaultRole.descripcion;
     role.estado = existing?.estado || defaultRole.estado;
-    role.permisosDetalle = mergeRolePermissions(existing, defaultRole);
+    // Una matriz guardada con una versión anterior se reemplaza por la vigente.
+    const vigente = existing?.versionPermisos === VERSION_PERMISOS;
+    role.permisosDetalle = vigente ? mergeRolePermissions(existing, defaultRole) : structuredClone(defaultRole.permisosDetalle);
+    role.versionPermisos = VERSION_PERMISOS;
     role.permisos = role.permisosDetalle.reduce((total, module) => total + Object.entries(module).filter(([key, value]) => key !== "modulo" && value === true).length, 0);
     return role;
   });

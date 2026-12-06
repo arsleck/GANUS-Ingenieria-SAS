@@ -4,6 +4,7 @@
  * es el unico rol que puede modificar la matriz de permisos.
  */
 import { obtenerOrganizacion, guardarOrganizacion } from "./organizationStorageService";
+import { VERSION_PERMISOS } from "../data/roles";
 
 const normalizeRoleId = (idOrName) => {
   if (idOrName == null || idOrName === "") return null;
@@ -51,6 +52,7 @@ export function guardarPermisosRol(idOrName, permisos) {
   }
   const role = organization.roles.find((item) => String(item.id) === String(roleId));
   role.permisosDetalle = structuredClone(permisos);
+  role.versionPermisos = VERSION_PERMISOS;
   role.permisos = contarPermisos(permisos);
   guardarOrganizacion(organization);
   return structuredClone(role);

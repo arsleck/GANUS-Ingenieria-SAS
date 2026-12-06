@@ -1,5 +1,12 @@
 import permisosBase from "./permisos";
 
+/**
+ * Versión de la matriz predefinida. Al cambiarla, los roles guardados en
+ * dispositivos y servidor se actualizan a esta matriz; los ajustes que
+ * haga después el Superusuario quedan marcados con la versión vigente.
+ */
+export const VERSION_PERMISOS = 2;
+
 const clone = () => structuredClone(permisosBase);
 const withoutWrite = (permissions, modules = []) => permissions.map((item) =>
   modules.includes(item.modulo)
@@ -41,10 +48,12 @@ const roles = [
   {
     id: 4,
     nombre: "Supervisor",
-    descripcion: "Supervisa planificación, seguimiento, alertas y ejecución operativa.",
+    descripcion: "Planifica y supervisa tareas, seguimiento, alertas y ejecución operativa. Consulta la organización y los formularios; no los modifica.",
     estado: "Activo",
     interno: false,
-    permisosDetalle: withoutWrite(clone(), ["Roles"]),
+    // Las plantillas y su publicación, y la organización (grupos, fincas,
+    // usuarios), corresponden al Administrador.
+    permisosDetalle: withoutWrite(clone(), ["Roles", "Formularios", "Grupo Empresarial", "Fincas", "Usuarios", "Lotes"]),
   },
   {
     id: 5,
@@ -63,6 +72,7 @@ const roles = [
 ];
 
 roles.forEach((role) => {
+  role.versionPermisos = VERSION_PERMISOS;
   role.permisos = role.permisosDetalle.reduce((total, module) =>
     total + Object.entries(module).filter(([key, value]) => key !== "modulo" && value === true).length, 0);
 });
