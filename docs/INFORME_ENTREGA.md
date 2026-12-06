@@ -60,7 +60,7 @@ Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (d
 ### Inventario
 - Código automático del activo, generado por secuencia.
 - Taxonomía parametrizable Dominio → Categoría → Tipo → Subtipo (por ejemplo, Maquinaria → Tractor).
-- Datos biológicos (sexo, raza, edad, fecha de nacimiento) y genealogía Padre/Madre/Hijo.
+- Datos biológicos (sexo, raza, edad, fecha de nacimiento) y genealogía Padre/Madre/Hijo. El dataset no trae fechas de nacimiento: los 30 animales tienen fechas de referencia (vacas de 2020 a 2023, búfalas de 2019 a 2022) para que la edad y el filtro por edad funcionen.
 - Varios identificadores por activo (RFID, chapeta, código); el activo se busca por cualquiera.
 - Finca derivada del usuario, como dato informativo. La ubicación se toma de la segmentación; sin ubicación, el activo queda en la finca.
 - Documentos adjuntos y carga masiva desde Excel o CSV con mapeo de columnas.
@@ -72,7 +72,7 @@ Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (d
 - Resumen Plantillas / Publicadas / Borradores. Una plantilla publicada no se modifica; solo admite una nueva versión.
 - Se eliminaron Registros dinámicos, Módulos consumidores, contexto funcional y asignación: la asignación se hace en Planificación.
 - Código del formulario automático y de solo lectura.
-- Claves de búsqueda (RFID, ID GANUS, chapeta, nombre) con lista desde la base de datos.
+- Claves de búsqueda (RFID, ID LoRa, ID GANUS, ID de animal, chapeta, nombre) con lista desde la base de datos.
 - Precarga de datos del activo. Los campos de identidad quedan **bloqueados** y la fecha y hora de captura se llenan solas.
 - **Tipos de campo funcionales.** Antes algunos eran simulados:
   - Ubicación GPS real del dispositivo, con su precisión.
@@ -102,7 +102,7 @@ Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (d
 - Consulta de lo registrado en cada tarea.
 
 ### Dashboard táctico
-- Indicadores del negocio elegidos en el onboarding del administrador, entre ellos inventario, peso, preñez, nacimientos, mortalidad, vacunación, leche, cumplimiento y alertas.
+- Indicadores del negocio elegidos en el onboarding del administrador, entre ellos inventario, peso, preñez, nacimientos, mortalidad, vacunación, producción de leche, cumplimiento y alertas. Incluye los tres del dataset: I001 peso promedio bovino, I002 peso promedio bufalino e I003 producción promedio.
 - Cada indicador tiene meta opcional y semáforo verde/rojo, y se puede reconfigurar después.
 
 ### Knowledge · Dashboard estratégico (fase 2)
@@ -110,12 +110,13 @@ Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (d
 - **Reglas de negocio**: una condición sobre un indicador (por ejemplo, tareas vencidas mayor que 3) que, al cumplirse, registra un riesgo o una oportunidad con su recomendación.
 - **Hallazgos**: riesgos y oportunidades vigentes, primero los riesgos. Se recalculan con cada tarea, captura, alerta o cambio de finca.
 - Catálogo completo de indicadores con su valor actual. Marca los que están en el Dashboard táctico.
-- Viene con 4 objetivos y 6 reglas sugeridos que el administrador puede editar o eliminar. Objetivos y reglas se sincronizan entre dispositivos.
+- Viene con 5 objetivos y 9 reglas sugeridos que el administrador puede editar o eliminar. Las cuatro primeras reglas son las del dataset: R001 peso menor a 380 kg, R002 vacuna vencida, R003 próximo parto y R004 producción baja. Objetivos y reglas se sincronizan entre dispositivos.
+- Usa el historial del dataset (hojas ACTIVIDAD y PRODUCCION_LECHE) junto con lo que se registra en campo. Con esos datos, R002 detecta 30 animales con la vacuna de aftosa vencida desde el 14 de julio de 2026 (aplicada el 15 de enero, vigencia de 180 días) y R004 detecta a Vaca 1, con 9 L/día. Una vacunación registrada en campo renueva la vigencia.
 - El Dashboard táctico muestra el resumen estratégico: objetivos en riesgo, riesgos y oportunidades.
 
 ### Advisory · Asesor operativo (fase 2)
 - **Qué atender primero**: lista priorizada a partir de alertas críticas, tareas vencidas, tareas que vencen en 3 días, recursos sobrecargados, alertas abiertas y hallazgos estratégicos. Cada asunto trae su evidencia y un enlace al módulo donde se resuelve.
-- **Consultas**: responde en lenguaje natural preguntas frecuentes (estado de la operación, tareas vencidas, alertas, objetivos, carga por recurso, peso del hato, registros de la semana, inventario), siempre con los datos actuales.
+- **Consultas**: responde en lenguaje natural las tres preguntas del dataset («¿Qué animales requieren atención?», «¿Qué vacunas están pendientes?», «¿Cuál es la producción promedio?») y otras frecuentes (estado de la operación, tareas vencidas, alertas, objetivos, carga por recurso, peso del hato, registros de la semana, inventario), siempre con los datos actuales. La producción promedio del dataset es 14,5 L por animal al día.
 - Todo se calcula en el dispositivo: funciona sin conexión y no envía datos a servicios externos.
 - El panel lateral del Dashboard usa el mismo asesor. Antes mostraba respuestas fijas con cifras de ejemplo.
 
@@ -227,11 +228,11 @@ APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dis
 | Verificación | Resultado |
 | --- | --- |
 | `npm run lint` | Sin errores ni advertencias |
-| `npm test` (Vitest) | 53 pruebas en verde: ingreso, contraseñas, sesiones, permisos por rol, planificación, seguimiento, reglas de alerta, precarga, QR, fechas, sincronización, objetivos y reglas de negocio, asesor y reportes |
+| `npm test` (Vitest) | 63 pruebas en verde: ingreso, contraseñas, sesiones, permisos por rol, planificación y filtro por edad, seguimiento, reglas de alerta, precarga y claves de búsqueda, QR, fechas, sincronización, historial del dataset, objetivos y reglas de negocio, asesor y reportes |
 | `npm run test:api` | 15 pruebas en verde contra PostgreSQL en memoria: sincronización, conflictos, eliminaciones, paginación, clave de la API y validaciones |
 | `npm run build` | Build de producción correcto |
 | GitHub Actions | Lint, pruebas y build web en cada push, y compilación del APK de depuración como artefacto |
-| Pruebas manuales | Flujo oficina → campo → seguimiento en web y APK. Vinculación por QR. Lectura de etiquetas QR. Captura sin conexión. Vencimiento de sesión. Usuario desactivado. Operador que intenta abrir el Dashboard. Supervisor sin acceso a la edición de plantillas. Knowledge: crear, evaluar y eliminar un objetivo. Advisory: prioridades y consultas. Reportes: los cinco tipos, el formulario con sus columnas y el periodo. Vistas de celular sin desbordes. Casos CP-01 a CP-14 |
+| Pruebas manuales | Flujo oficina → campo → seguimiento en web y APK. Vinculación por QR. Lectura de etiquetas QR. Captura sin conexión. Vencimiento de sesión. Usuario desactivado. Operador que intenta abrir el Dashboard. Supervisor sin acceso a la edición de plantillas. Knowledge: crear, evaluar y eliminar un objetivo; reglas R001 a R004 con el dataset. Advisory: prioridades, consultas y las tres preguntas del dataset. Reportes: los cinco tipos, el formulario con sus columnas y el periodo. Vistas de celular sin desbordes. Casos CP-01 a CP-14 |
 
 ---
 
@@ -247,6 +248,7 @@ El historial completo está en `git log`, con commits pequeños y descriptivos. 
 6. **Acceso.** Vencimiento de sesión, rutas protegidas, validación del usuario en cada navegación y permisos por rol en la interfaz.
 7. **Pulido final.** Tipos de campo reales, nombre "Formularios" en todos los textos, corrección de fechas, carga por módulo, limpieza de código sin uso, dependencias y documentación.
 8. **Fase 2.** Dashboard estratégico con objetivos y reglas de negocio, asesor operativo, reportes descargables, panel del Dashboard con datos reales y retiro del motor de Knowledge heredado.
+9. **Revisión final con el dataset.** Claves Chapeta e ID LoRa, fechas de nacimiento para el filtro por edad, historial de vacunas y producción, indicadores I001 a I003, reglas R001 a R004 y las preguntas del dataset en Advisory.
 
 ---
 
@@ -271,6 +273,7 @@ Se documentan con transparencia para priorizar una siguiente fase.
 - **RFID nativo** por Bluetooth Low Energy. Hoy se usan lectores que funcionan como teclado.
 - **Asesor con IA.** Advisory responde con reglas y palabras clave sobre los datos del dispositivo. Un modelo de lenguaje permitiría preguntas abiertas, a cambio de requerir conexión y enviar datos a un servicio externo.
 - **Reportes en el APK.** En el celular los reportes se consultan en pantalla; la descarga a Excel y la impresión están en la versión web, porque el visor de Android no descarga archivos generados. Se puede agregar con el plugin de archivos de Capacitor.
+- **Plan sanitario configurable.** La vigencia de cada vacuna (aftosa 180 días, las demás un año) y los umbrales de bajo peso (380 kg) y producción baja (10 L/día) están en el código. Conviene que el administrador los defina por finca.
 - **Históricos de indicadores.** Los indicadores se calculan con el estado actual; guardar una foto periódica permitiría ver su tendencia en el dashboard estratégico.
 
 ### Mantenimiento
