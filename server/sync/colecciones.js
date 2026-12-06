@@ -42,6 +42,7 @@ export function identificadoresDe(activo) {
 export const CATALOGOS = [
   "grupos", "fincas", "roles", "procesos", "tiposActividad",
   "ciclosVida", "perfilesNegocio", "reglasAlerta", "indicadores",
+  "objetivosEstrategicos", "reglasNegocio",
 ];
 
 const catalogo = (nombre) => ({

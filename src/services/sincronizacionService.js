@@ -52,6 +52,8 @@ const COLECCIONES = {
   perfilesNegocio: organizacion("businessProfiles"),
   reglasAlerta: { clave: "ganus_reglas_alerta", evento: "ganus-reglas-alerta-updated" },
   indicadores: { clave: "ganus_indicadores_negocio", evento: "ganus-indicadores-updated", unico: true },
+  objetivosEstrategicos: { clave: "ganus_objetivos_estrategicos", evento: "ganus-estrategia-updated" },
+  reglasNegocio: { clave: "ganus_reglas_negocio", evento: "ganus-estrategia-updated" },
 };
 
 /** Si una colección queda vacía de golpe no se propagan sus eliminaciones (protege ante datos borrados por error). */
