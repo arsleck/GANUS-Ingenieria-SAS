@@ -184,7 +184,7 @@ APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dis
 - Calendario de día, semana y mes con repeticiones proyectadas.
 - Corrección de fechas: las fechas sin hora se leían en UTC y en Colombia las alertas aparecían un día antes.
 - Limpieza del código heredado: 54 archivos que nada importaba (capas de dominio sin uso, grillas, gráficas y servicios antiguos).
-- Carga por módulo: el paquete inicial bajó a unos 236 kB.
+- Carga por módulo: el ingreso descarga solo su paquete (unos 400 kB, 123 kB comprimido); cada módulo y librerías como el lector QR se descargan al abrirlos.
 - Dependencias al día, sin vulnerabilidades en producción (`npm audit --omit=dev`). La CLI de Capacitor pasó a dependencias de desarrollo.
 - Pruebas automáticas e integración continua que también compila el APK.
 - APK de producción firmado con una llave guardada fuera del repositorio.
