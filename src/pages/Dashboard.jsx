@@ -193,7 +193,7 @@ return {
             <section className="inicio-seccion">
               <div className="inicio-seccion-titulo">
                 <div>
-                  <h2>Resumen Ejecutivo</h2>
+                  <h2>Resumen táctico</h2>
 
                   <p>
                     Estado general de la operación registrada.
@@ -231,7 +231,7 @@ return {
             <section className="inicio-seccion">
               <div className="inicio-seccion-titulo">
                 <div>
-                  <h2>Indicadores Clave</h2>
+                  <h2>Indicadores clave de negocio</h2>
 
                 <div className="dashboard-engine-info">
                   <span>Objetivos en riesgo: {diagnostico.resumen.enRiesgo}</span>
