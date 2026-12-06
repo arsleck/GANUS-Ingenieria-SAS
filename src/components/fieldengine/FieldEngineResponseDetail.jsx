@@ -98,11 +98,11 @@ const formatValue = (value) => {
         return "Registrado";
     }
 
-    if (typeof value === "string" && /^d{4}-d{2}-d{2}$/.test(value)) {
+    if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
         return formatearFecha(value);
     }
 
-    if (typeof value === "string" && /^d{4}-d{2}-d{2}Td{2}:d{2}/.test(value)) {
+    if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) {
         const date = new Date(value);
         if (!Number.isNaN(date.getTime())) return date.toLocaleString("es-CO");
     }
