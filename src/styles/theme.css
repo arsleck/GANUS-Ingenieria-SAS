@@ -126,3 +126,5 @@ html[data-ganus-theme="oscuro"] ::-webkit-scrollbar-thumb {
 html[data-ganus-theme="oscuro"] ::-webkit-scrollbar-thumb:hover {
   background: #405a75;
 }
+/* Mientras se descarga un módulo */
+.ganus-cargando { display: grid; place-items: center; min-height: 60vh; color: #5b6b7f; font-weight: 600; }
