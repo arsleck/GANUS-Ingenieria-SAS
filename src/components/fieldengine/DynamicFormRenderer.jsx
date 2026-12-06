@@ -241,8 +241,7 @@ export default function DynamicFormRenderer({
             <strong>Información validada</strong>
 
             <p>
-              El formulario fue procesado correctamente por
-              Field Engine.
+              El registro se guardó correctamente.
             </p>
           </div>
         </div>

@@ -213,7 +213,7 @@ const assetId = searchParams.get("assetId");
 
               <p>
                 La plantilla solicitada no existe o todavía
-                no ha sido publicada desde Field Engine.
+                no ha sido publicada desde Formularios.
               </p>
 
               <button
@@ -222,7 +222,7 @@ const assetId = searchParams.get("assetId");
               >
                 <ArrowLeft size={17} />
 
-                <span>Volver a Field Engine</span>
+                <span>Volver a Formularios</span>
               </button>
             </section>
           </main>
@@ -245,8 +245,8 @@ const assetId = searchParams.get("assetId");
                 type="button"
                 className="dynamic-capture-back"
                 onClick={() => navigate("/field-engine")}
-                aria-label="Volver a Field Engine"
-                title="Volver a Field Engine"
+                aria-label="Volver a Formularios"
+                title="Volver a Formularios"
               >
                 <ArrowLeft size={19} />
               </button>
@@ -260,7 +260,7 @@ const assetId = searchParams.get("assetId");
 
                 <p>
                   {template.description ||
-                    "Formulario operativo generado desde Field Engine."}
+                    "Formulario operativo de captura de GANUS."}
                 </p>
               </div>
             </div>
@@ -327,7 +327,7 @@ const assetId = searchParams.get("assetId");
 
                 <p>
                   Registra la información solicitada por la
-                  plantilla configurada en Field Engine.
+                  plantilla configurada en Formularios.
                 </p>
               </div>
             </div>

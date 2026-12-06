@@ -64,7 +64,7 @@ export default function FieldEngineHome() {
 
           <section className="fe-lifecycle">
             <div className="fe-section-head">
-              <div><span className="fe-section-kicker">FLUJO DEL MÓDULO</span><h2>Construir, revisar y publicar</h2><p>Field Engine define el formulario. Planificación decide cuándo, sobre quién y quién lo ejecuta.</p></div>
+              <div><span className="fe-section-kicker">FLUJO DEL MÓDULO</span><h2>Construir, revisar y publicar</h2><p>Formularios define qué se captura. Planificación decide cuándo, sobre quién y quién lo ejecuta.</p></div>
               <button className="fe-link-button" onClick={() => navigate("/field-engine/templates")}>Abrir constructor <ArrowRight size={16} /></button>
             </div>
             <div className="fe-lifecycle-grid">

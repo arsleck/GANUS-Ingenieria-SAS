@@ -527,7 +527,7 @@ export default function DynamicFormPreview({
             <p>
               Versión {template.version} ·{" "}
               {template.description ||
-                "Formulario generado desde Field Engine"}
+                "Formulario de captura de GANUS"}
             </p>
           </div>
 

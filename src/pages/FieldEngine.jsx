@@ -607,7 +607,7 @@ function FieldEngineEditor({ templateId }) {
       <div className="fe-loading">
         <div className="fe-loading__spinner" />
 
-        <span>Preparando Field Engine</span>
+        <span>Preparando el constructor de formularios</span>
       </div>
     );
   }

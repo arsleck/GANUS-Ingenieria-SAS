@@ -28,7 +28,7 @@ export default function FieldEngineStats({
       id: "templates",
       label: "Plantillas",
       value: templateCount,
-      detail: "Configuradas en Field Engine",
+      detail: "Configuradas en Formularios",
       icon: Layers3,
     },
     {
@@ -55,7 +55,7 @@ export default function FieldEngineStats({
   ];
 
   return (
-    <section className="fe-stats" aria-label="Resumen de Field Engine">
+    <section className="fe-stats" aria-label="Resumen de Formularios">
       {stats.map((stat) => {
         const Icon = stat.icon;
 

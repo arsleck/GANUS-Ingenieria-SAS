@@ -60,9 +60,9 @@ export default function FormularioProceso({
                 </div>
 
                 <div className="campo campo-completo">
-                    <label>Formularios vinculados (Field Engine)</label>
+                    <label>Formularios vinculados</label>
                     {plantillas.length === 0 ? (
-                        <small>Aún no hay formularios creados en Field Engine.</small>
+                        <small>Aún no hay formularios publicados.</small>
                     ) : (
                         <div className="lista-seleccion">
                             {plantillas.map((plantilla) => (
