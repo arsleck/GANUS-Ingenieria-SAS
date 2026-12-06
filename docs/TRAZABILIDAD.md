@@ -15,6 +15,8 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | OR-02 | Departamento → Municipio dependientes; Industria → Sector → Negocio, visibles en la lista | Organización → Fincas → Nueva finca | Al elegir un departamento solo aparecen sus municipios; la clasificación se ve en la lista de fincas | ✅ | `a67a191` |
 | OR-03 | Segmentación física de la finca (lote, parcela, potrero, corral) que alimenta la ubicación de los activos | Organización → Fincas → Segmentación | Crear un potrero y elegirlo como ubicación de un activo | ✅ | `bf82747`, `5dc3067` |
 | OR-04 | Roles predefinidos e informativos; el Superusuario no se muestra al cliente | Organización → Roles | Con Administrador1 los roles son solo consulta y no aparece Superusuario | ✅ | `42c14a3`, `9e4f201` |
+| OR-04 | Permisos definidos centralmente y aplicados en la interfaz: cada rol ve solo las acciones que puede ejecutar | Formularios, Organización, Planificación, Inventario | Con un Supervisor no aparece **Nueva plantilla**, los borradores no se abren para editar, Organización queda en modo consulta y la URL del editor redirige; el Administrador conserva todo | ✅ | `ac7ae9e`, `87b5add`, `459c42c` |
+| OR-05 | Rutas protegidas y sesión que vence: el operador no entra al menú de oficina | Cualquier ruta | Sin sesión toda ruta lleva al ingreso; tras 30 min sin uso o 12 h en total la sesión vence; un usuario desactivado sale de inmediato; un operador que escribe `#/` termina en su buzón | ✅ | `30f095c`, `089f6de` |
 | OR-05 | Entrega con un único Administrador1 que completa sus datos y crea los usuarios; Grupo, Finca y Rol amarrados; finca editable dentro del grupo | Login y Organización → Usuarios | Primer ingreso pide nombre, correo y nueva contraseña; en la edición de un usuario solo cambian finca (mismo grupo) y rol (predefinido) | ✅ | `839dfbc`, `64d8e41`, `9e4f201`, `0050a6a` |
 | OR-06 | Procesos ligados a Formularios, actividades en varios procesos, ciclos de vida (nombre, tiempo, tratamiento) | Organización → Procesos / Actividades / Ciclos de vida | Asignar una actividad a dos procesos; crear un ciclo "Destete" con tiempo y tratamiento | ✅ | `a37781e`, `61d1dc7` |
 
@@ -35,12 +37,13 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 
 | ID | Hallazgo | Dónde verlo | Cómo comprobarlo | Estado | Commits |
 | --- | --- | --- | --- | --- | --- |
-| FE-01 | El menú se llama Formularios: crear, previsualizar y publicar; una plantilla publicada es un formulario y no se modifica | Formularios | Publicar una plantilla: queda "Publicada" y solo admite una nueva versión | ✅ | `561aa7e`, versión base |
+| FE-01 | El menú se llama Formularios: crear, previsualizar y publicar; una plantilla publicada es un formulario y no se modifica | Formularios | Publicar una plantilla: queda "Publicada" y solo admite una nueva versión. En los módulos del menú ningún texto dice ya "Field Engine" ni "MAKE Control" | ✅ | `561aa7e`, `80063d1`, versión base |
 | FE-02 | Quitar Registros dinámicos, Módulos consumidores, contexto funcional y asignación (se hace en Planificación) | Formularios | Esas secciones ya no existen | ✅ | `adbe65c` |
 | FE-03 | Resumen Plantillas / Publicadas / Borradores; solo se editan las no publicadas | Formularios → Plantillas | Contadores por estado; las publicadas abren en modo consulta | ✅ | versión base, `adbe65c` |
 | FE-04 | Código del formulario automático y no editable | Formularios → Plantilla | El código aparece como dato de solo lectura | ✅ | `4b71559` |
 | FE-05 | Campos clave / claves de búsqueda (RFID, ID GANUS, ID animal, nombre) con lista desde la base de datos | Formularios → Plantilla → Claves de búsqueda | Una clave RFID despliega los activos existentes | ✅ | `4b71559` |
-| FE-06 | Precarga de datos relacionados (ID animal → nombre, raza, peso…) | Formularios → Capturar | Al identificar el activo se llenan sus datos | ✅ | `4b71559` |
+| FE-06 | Precarga de datos relacionados (ID animal → nombre, raza, peso…) | Formularios → Capturar | Al identificar el activo se llenan sus datos; los de identidad (nombre, código, RFID, chapeta) quedan bloqueados y la fecha y hora se completan solas | ✅ | `4b71559`, `f782564` |
+| Excel | Tipos de campo funcionales: ubicación GPS, documento, firma, usuario y activo | Formularios → Capturar | El GPS toma la posición del dispositivo con su precisión, la firma se dibuja con el dedo, usuario y activo listan el catálogo real; el detalle del registro los muestra legibles | ✅ | `684e0b6`, `5c8ac0e` |
 | Excel | Formularios de campo GANUS listos para usar | Formularios | Vienen publicados los 14 formularios (pesaje, vacunación, parto…) | ✅ | `7567166` |
 
 ## 4. Planificación
@@ -64,7 +67,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | --- | --- | --- | --- | --- | --- |
 | SO-01 | Tareas → Seguimiento Operativo: avance y estado (vencidas, en curso, pendientes, ejecutadas) | Seguimiento Operativo | Tablero por estado | ✅ | `f0af532`, `422cdd7` |
 | SO-02 | Totales y cumplimiento (ejecutadas / total) | Seguimiento Operativo | Tarjetas de totales e indicador de cumplimiento, más su tendencia semanal | ✅ | `f0af532`, `eef8497` |
-| SO-03 | Filtros por estado, tipo, vencimiento y recurso; consulta de lo registrado en una tarea | Seguimiento Operativo → detalle | Filtrar por recurso y abrir una tarea con sus capturas | ✅ | `422cdd7` |
+| SO-03 | Filtros por estado, tipo, vencimiento y recurso; consulta de lo registrado en una tarea | Seguimiento Operativo → detalle; Planificación → detalle → Población | Filtrar por recurso y abrir una tarea con sus capturas; cada animal registrado muestra sus valores y **Ver registro** abre la captura completa | ✅ | `422cdd7`, `c90f6cd` |
 
 ## 6. Dashboard táctico
 
@@ -78,7 +81,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | ID | Hallazgo | Dónde verlo | Cómo comprobarlo | Estado | Commits |
 | --- | --- | --- | --- | --- | --- |
 | GO-01 | Espacio de trabajo móvil: qué hacer, pocas acciones, buzón por criticidad o vencimiento | GANUS Operativo (APK) | Botones por prioridad y lista ordenada por vencimiento | ✅ | `4aa60a5` |
-| GO-02 | Identificación por clave (RFID, código) y por voz; dictado de campos | Ejecutar tarea | Buscar el activo diciendo su chapeta; dictar un valor | ✅ | `1ec433e`, `e79fa8e`, `3031bba`, `5fdd109` |
+| GO-02 | Identificación por clave (RFID, código), QR y voz; dictado de campos | Ejecutar tarea | Tocar el animal en el tablero (pendientes / registrados / todos), buscarlo por chapeta, decir su chapeta o escanear su etiqueta QR (Inventario → ficha → Etiqueta QR); dictar un valor | ✅ | `1ec433e`, `e79fa8e`, `3031bba`, `5fdd109`, `5dd74a6`, `3988e11`, `9c17ba4`, `5ef3c48` |
 | GO-03 | Alertas de campo (cercas, animal lesionado) que llegan a Planificación y se convierten en tareas según reglas | Botón **ALERTA**; Planificación → Reglas | Crear la regla Sanidad Crítica → formulario; reportar la alerta: la tarea llega al buzón del responsable | ✅ | `885b216`, `750e809`, `09f0d8e` |
 | GO-04 | Offline y dataset de formularios: datos locales y sincronización al recuperar conexión | Indicador de conexión; Configuración → Servidor | Capturar en modo avión y reconectar: se sincroniza con la hora real de la edición | ✅ | `f0337d4`, `f96650f`, `71d467b` |
 | GO-05 | Tareas masivas en el móvil con la población ya definida | GANUS Operativo | El móvil no segmenta: recorre la población con **Guardar y siguiente** | ✅ | `4aa60a5`, `e79fa8e` |
@@ -109,10 +112,13 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | --- | --- | --- |
 | API y base de datos en la nube (Express + PostgreSQL en Neon, publicada en Vercel) | Oficina y celulares comparten tareas, capturas, alertas, activos, formularios, usuarios y catálogos | `4394329`, `f96650f`, `5eb662b`, `71d467b` |
 | Sincronización robusta | Las capturas de dos dispositivos sobre la misma tarea se suman; las eliminaciones se propagan; las ediciones sin conexión viajan con su hora real | `b267303`, `5eb662b`, `71d467b` |
-| Seguridad | Contraseñas cifradas (PBKDF2 con sal) y clave opcional para la API | `4634682`, `4394329` |
+| Seguridad | Contraseñas cifradas (PBKDF2 con sal) y clave de dispositivo exigida por la API publicada (comparación en tiempo constante) | `4634682`, `4394329`, `6b317b2` |
+| Vinculación por QR | Un equipo conectado muestra un QR con dirección y clave; el celular lo escanea y queda sincronizado sin escribir nada | `6b317b2`, `5ef3c48` |
 | Dispositivo nuevo listo para usar | El APK viene apuntando al servidor publicado y el login muestra el estado de sincronización | `18d2981`, `ca3c502` |
 | Calendario Día / Semana / Mes | Vista de agenda y repeticiones proyectadas | `8c81b18` |
-| Calidad | 25 pruebas del frontend (Vitest), 15 de la API (PostgreSQL en memoria) e integración continua que también genera el APK | `984b196`, `753ca78`, `7536685` |
+| Calidad | 40 pruebas del frontend (Vitest), 15 de la API (PostgreSQL en memoria) e integración continua que también genera el APK | `984b196`, `753ca78`, `7536685` |
+| Código limpio | 54 archivos heredados que nada importaba se eliminaron; carga por módulo (React.lazy) para un ingreso más rápido; 0 vulnerabilidades en dependencias de producción | `0712ba3`, `459c42c`, `e035e73` |
+| Fechas correctas | Las fechas sin hora se leen como fecha local: antes las alertas aparecían un día antes en Colombia | `5c8ac0e` |
 | APK de producción | Firma release con llave fuera del repositorio | `f598d2f` |
 
 ## 10. Dónde quedó cada opción del menú anterior
@@ -129,6 +135,7 @@ El documento pide que el menú tenga solo los siete módulos administrativos. La
 | Operativo | GANUS Operativo |
 | Lotes | Organización → Segmentación física de la finca |
 | Formularios · Field Engine | Formularios |
+| Planificación · MAKE Control (botón en Formularios) | **Ir a Planificación** |
 | Knowledge, Advisory, Reportes | Fase 2: siguen en el código, fuera del menú |
 
 Los enlaces antiguos (`/calendario`, `/work-orders`, `/tareas`…) redirigen al módulo nuevo.
