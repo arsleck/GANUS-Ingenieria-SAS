@@ -7,47 +7,23 @@ import {
   Image,
   Lock,
   MapPin,
-  PenTool,
   QrCode,
   Upload,
   Video,
 } from "lucide-react";
 
 import EscanerQR from "../common/EscanerQR";
+import FirmaCampo from "./FirmaCampo";
+import { obtenerActivos } from "../../services/activosService";
+import { obtenerUsuarios } from "../../services/organizationService";
 import { escuchar, vozDisponible } from "../../services/vozService";
 import { prepararEvidencia } from "../../services/evidenciaService";
 
 const TIPOS_DICTABLES = ["short-text", "long-text", "number", "decimal"];
 
-const MOCK_USERS = [
-  {
-    id: "user-admin",
-    name: "Administrador GANUS",
-  },
-  {
-    id: "user-operator",
-    name: "Operador de campo",
-  },
-  {
-    id: "user-supervisor",
-    name: "Supervisor operativo",
-  },
-];
-
-const MOCK_ASSETS = [
-  {
-    id: "asset-001",
-    name: "Activo EQU-001",
-  },
-  {
-    id: "asset-002",
-    name: "Activo VEH-001",
-  },
-  {
-    id: "asset-003",
-    name: "Activo INF-001",
-  },
-];
+/** Usuarios activos y activos vigentes: opciones reales de los campos de referencia. */
+const usuariosDisponibles = () => obtenerUsuarios().filter((usuario) => usuario.estado !== "Inactivo");
+const activosDisponibles = () => obtenerActivos().filter((activo) => activo.estado !== "Inactivo");
 
 export default function DynamicFieldRenderer({
   field,
@@ -69,6 +45,33 @@ export default function DynamicFieldRenderer({
 
   const [escuchando, setEscuchando] = useState(false);
   const [escaneando, setEscaneando] = useState(false);
+  const [ubicando, setUbicando] = useState(false);
+
+  /** Ubicación real del dispositivo (GPS), con su precisión. */
+  const capturarUbicacion = () => {
+    if (!navigator.geolocation) {
+      setAvisoMedia("Este dispositivo no permite obtener la ubicación.");
+      return;
+    }
+    setUbicando(true);
+    setAvisoMedia("");
+    navigator.geolocation.getCurrentPosition(
+      (posicion) => {
+        setUbicando(false);
+        handleValueChange({
+          latitude: posicion.coords.latitude,
+          longitude: posicion.coords.longitude,
+          accuracy: posicion.coords.accuracy,
+          capturedAt: new Date().toISOString(),
+        });
+      },
+      (error) => {
+        setUbicando(false);
+        setAvisoMedia(error.code === 1 ? "Se negó el permiso de ubicación." : "No fue posible obtener la ubicación. Intente al aire libre.");
+      },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 },
+    );
+  };
   const [avisoMedia, setAvisoMedia] = useState("");
   const dictable = !bloqueado && TIPOS_DICTABLES.includes(field.type) && field.captureMethods?.includes("voice") && vozDisponible();
 
@@ -297,9 +300,9 @@ export default function DynamicFieldRenderer({
           >
             <option value="">Selecciona un usuario</option>
 
-            {MOCK_USERS.map((user) => (
-              <option key={user.id} value={user.id}>
-                {user.name}
+            {usuariosDisponibles().map((usuario) => (
+              <option key={usuario.id} value={usuario.nombre}>
+                {usuario.nombre}{usuario.rol ? ` · ${usuario.rol}` : ""}
               </option>
             ))}
           </select>
@@ -315,9 +318,9 @@ export default function DynamicFieldRenderer({
           >
             <option value="">Selecciona un activo</option>
 
-            {MOCK_ASSETS.map((asset) => (
-              <option key={asset.id} value={asset.id}>
-                {asset.name}
+            {activosDisponibles().map((activo) => (
+              <option key={activo.id} value={activo.codigo}>
+                {activo.codigo} · {activo.nombre}
               </option>
             ))}
           </select>
@@ -328,20 +331,17 @@ export default function DynamicFieldRenderer({
           <button
             type="button"
             className="dynamic-field__capture"
-            onClick={() =>
-              handleValueChange({
-                latitude: 4.5828,
-                longitude: -74.2167,
-                capturedAt: new Date().toISOString(),
-              })
-            }
+            onClick={capturarUbicacion}
+            disabled={ubicando}
           >
             <MapPin size={19} />
 
             <span>
-              {value
-                ? "Ubicación capturada"
-                : "Capturar ubicación"}
+              {ubicando
+                ? "Obteniendo ubicación…"
+                : value?.latitude !== undefined
+                  ? `${Number(value.latitude).toFixed(5)}, ${Number(value.longitude).toFixed(5)} (±${Math.round(value.accuracy ?? 0)} m)`
+                  : "Capturar ubicación"}
             </span>
           </button>
         );
@@ -400,36 +400,13 @@ export default function DynamicFieldRenderer({
 
             <input
               type="file"
-              onChange={(event) =>
-                handleValueChange(
-                  event.target.files?.[0] || null
-                )
-              }
+              onChange={(event) => adjuntarMedia(event.target.files?.[0], "documento")}
             />
           </label>
         );
 
       case "signature":
-        return (
-          <button
-            type="button"
-            className="dynamic-field__capture"
-            onClick={() =>
-              handleValueChange({
-                status: "captured",
-                capturedAt: new Date().toISOString(),
-              })
-            }
-          >
-            <PenTool size={19} />
-
-            <span>
-              {value
-                ? "Firma registrada"
-                : "Registrar firma"}
-            </span>
-          </button>
-        );
+        return <FirmaCampo value={value} onChange={handleValueChange} />;
 
       case "qr":
         return (
