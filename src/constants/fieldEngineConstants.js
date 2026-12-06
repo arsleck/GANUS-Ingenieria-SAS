@@ -78,6 +78,8 @@ export const SEARCH_KEYS = [
   { id: "rfid", name: "RFID", description: "Identificador RFID del activo o elemento." },
   { id: "ganusId", name: "ID GANUS", description: "Identificador interno automático de GANUS." },
   { id: "animalId", name: "ID de animal", description: "Identificador del activo biológico." },
+  { id: "chapeta", name: "Chapeta", description: "Número de la chapeta (arete visual) del animal." },
+  { id: "lora", name: "ID LoRa", description: "Identificador del dispositivo LoRa asociado al activo." },
   { id: "assetName", name: "Nombre de activo", description: "Nombre visible para localizar el activo." },
   { id: "farmCode", name: "Código de finca", description: "Clave para capturas asociadas a una finca." },
   { id: "processCode", name: "Proceso", description: "Clave contextual del proceso empresarial." },

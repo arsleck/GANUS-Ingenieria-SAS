@@ -27,6 +27,8 @@ const VALORES_POR_CLAVE = {
   animalId: (activo) => identificadoresDe(activo)
     .filter((item) => ["Chapeta", "Código operativo", "Identificación anterior"].includes(item.tipo))
     .map((item) => item.valor),
+  chapeta: (activo) => identificadoresDe(activo).filter((item) => item.tipo === "Chapeta").map((item) => item.valor),
+  lora: (activo) => identificadoresDe(activo).filter((item) => item.tipo === "LoRa").map((item) => item.valor),
   assetName: (activo) => [activo.nombre],
 };
 

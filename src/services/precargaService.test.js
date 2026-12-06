@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { camposDeIdentidad, precargarValores, valoresDelMomento } from "./precargaService";
+import { camposDeIdentidad, precargarValores, valoresDeClave, valoresDelMomento } from "./precargaService";
 
 const plantilla = {
   sections: [{
@@ -28,5 +28,20 @@ describe("precargaService · momento de la captura", () => {
     const formulario = { sections: [{ fields: [{ key: "fecha", type: "date" }, { key: "hora", type: "datetime" }, { key: "nacimiento", type: "date", prefillFrom: "fechaNacimiento" }] }] };
     const valores = valoresDelMomento(formulario, new Date(2026, 11, 5, 9, 7));
     expect(valores).toEqual({ fecha: "2026-12-05", hora: "2026-12-05T09:07" });
+  });
+});
+
+describe("precargaService · claves de búsqueda", () => {
+  test("encuentra el activo por su chapeta o por su ID LoRa", () => {
+    const activo = {
+      codigo: "GAN-0099",
+      nombre: "Vaca 99",
+      tipoIdentificador: "RFID",
+      identificador: "985000000099",
+      identificadores: [{ tipo: "Chapeta", valor: "GT-00099" }, { tipo: "LoRa", valor: "LORA-0099" }],
+    };
+    expect(valoresDeClave(activo, ["chapeta"])).toEqual(["GT-00099"]);
+    expect(valoresDeClave(activo, ["lora"])).toEqual(["LORA-0099"]);
+    expect(valoresDeClave(activo, ["rfid"])).toEqual(["985000000099"]);
   });
 });
