@@ -46,11 +46,17 @@ import "../styles/dashboard.css";
 const ICONOS_INDICADOR = {
   inventario: Activity,
   peso: Weight,
+  pesoBovino: Weight,
+  pesoBufalino: Weight,
+  bajoPeso: TrendingDown,
+  partos: HeartPulse,
   prenez: HeartPulse,
   nacimientos: CircleCheck,
   mortalidad: TrendingDown,
   vacunacion: Syringe,
+  vacunasVencidas: Syringe,
   leche: ChartNoAxesCombined,
+  produccionBaja: TrendingDown,
   capturas: ClipboardCheck,
   cumplimiento: CalendarCheck,
   vencidas: CircleAlert,
@@ -61,10 +67,10 @@ const ICONOS_INDICADOR = {
 const EVENTOS_DATOS = [EVENTO_ESTRATEGIA, EVENTO_INDICADORES, EVENTO_PLANIFICACION, EVENTO_SINCRONIZACION, "activos-updated", "field-engine-updated", "ganus-alertas-actualizadas"];
 
 const CONSULTAS_RAPIDAS = [
+  { etiqueta: "Requieren atención", texto: "¿Qué animales requieren atención?", icono: ShieldAlert },
+  { etiqueta: "Vacunas pendientes", texto: "¿Qué vacunas están pendientes?", icono: Syringe },
+  { etiqueta: "Producción promedio", texto: "¿Cuál es la producción promedio?", icono: ChartNoAxesCombined },
   { etiqueta: "Estado operativo", texto: "¿Cómo va la operación?", icono: ClipboardCheck },
-  { etiqueta: "Tareas vencidas", texto: "¿Qué tareas están vencidas?", icono: CalendarCheck },
-  { etiqueta: "Alertas abiertas", texto: "¿Qué alertas están abiertas?", icono: ShieldAlert },
-  { etiqueta: "Objetivos", texto: "¿Cómo van los objetivos?", icono: CircleAlert },
 ];
 
 export default function Dashboard() {

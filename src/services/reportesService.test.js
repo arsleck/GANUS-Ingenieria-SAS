@@ -41,3 +41,12 @@ describe("asesor", () => {
     expect(detectarIntencion("hola")).toBe("resumen");
   });
 });
+
+describe("preguntas del dataset al asesor", () => {
+  test("las tres preguntas de prueba tienen su propia respuesta", () => {
+    expect(detectarIntencion("¿Qué animales requieren atención?")).toBe("atencion");
+    expect(detectarIntencion("¿Qué vacunas están pendientes?")).toBe("vacunas");
+    expect(detectarIntencion("¿Cuál es la producción promedio?")).toBe("produccion");
+    expect(detectarIntencion("vacunas vencidas")).toBe("vacunas");
+  });
+});

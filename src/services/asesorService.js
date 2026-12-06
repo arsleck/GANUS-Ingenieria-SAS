@@ -22,6 +22,7 @@ import { obtenerAlertasPendientes } from "./alertasService";
 import { obtenerFincaContexto } from "./contextoService";
 import { diagnosticoEstrategico, ESTADOS_OBJETIVO, TIPOS_HALLAZGO } from "./estrategiaService";
 import { getFieldEngineResponses } from "./fieldEngineResponseService";
+import { UMBRAL_BAJO_PESO, UMBRAL_PRODUCCION_BAJA, estadoVacunas, produccionPromedio } from "./historialService";
 import { ESTADOS, obtenerTareasPlanificadas } from "./planificacionService";
 import { cumplimientoPorRecurso, indicadoresSeguimiento, tareasEnSeguimiento } from "./seguimientoService";
 import { formatearFecha } from "../utils/fecha";
@@ -151,6 +152,9 @@ export function estadoGeneral(lista) {
  * --------------------------------------------------------- */
 
 export const SUGERENCIAS = [
+  "¿Qué animales requieren atención?",
+  "¿Qué vacunas están pendientes?",
+  "¿Cuál es la producción promedio?",
   "¿Cómo va la operación?",
   "¿Qué tareas están vencidas?",
   "¿Qué alertas están abiertas?",
@@ -161,7 +165,11 @@ export const SUGERENCIAS = [
   "¿Cómo está el inventario?",
 ];
 
+// El orden importa: "vacunas vencidas" es de vacunas, no de tareas.
 const INTENCIONES = [
+  { id: "atencion", claves: ["atencion", "requier", "cuidado", "enferm", "problema"] },
+  { id: "vacunas", claves: ["vacun", "aftosa", "brucel", "sanitari"] },
+  { id: "produccion", claves: ["produccion", "leche", "litro", "ordeno"] },
   { id: "vencidas", claves: ["vencid", "atrasad", "retras"] },
   { id: "alertas", claves: ["alerta", "novedad", "incidente", "emergencia"] },
   { id: "objetivos", claves: ["objetivo", "meta", "estrateg", "riesgo", "oportunidad"] },
@@ -177,7 +185,79 @@ export function detectarIntencion(pregunta) {
   return INTENCIONES.find((intencion) => intencion.claves.some((clave) => texto.includes(clave)))?.id ?? "resumen";
 }
 
+const fechaCorta = (texto) => formatearFecha(texto, { day: "numeric", month: "short", year: "numeric" });
+const litros = (valor) => `${valor.toLocaleString("es-CO", { maximumFractionDigits: 1 })} L`;
+
+/** Motivos por los que cada animal necesita atención, con el más urgente primero. */
+export function animalesEnAtencion(d) {
+  const motivos = new Map();
+  const agregar = (activo, motivo) => {
+    if (!activo) return;
+    motivos.set(activo.id, { activo, motivos: [...(motivos.get(activo.id)?.motivos ?? []), motivo] });
+  };
+  d.alertas.forEach((alerta) => agregar(d.animales.find((a) => a.id === (alerta.activoId ?? alerta.activo?.id)), `alerta ${alerta.prioridad.toLowerCase()}: ${alerta.titulo}`));
+  d.animales.filter((a) => a.estadoSanitario && a.estadoSanitario !== "Sano").forEach((a) => agregar(a, `estado sanitario ${a.estadoSanitario.toLowerCase()}`));
+  d.animales.filter((a) => Number(a.peso) > 0 && Number(a.peso) < UMBRAL_BAJO_PESO).forEach((a) => agregar(a, `bajo peso (${a.peso} kg)`));
+  estadoVacunas(d.animales, { hoy: d.ahora, respuestas: d.capturas }).filter((v) => v.vencida).forEach((v) => agregar(v.activo, `vacuna ${v.vacuna} vencida desde ${fechaCorta(v.vence)}`));
+  produccionPromedio(d.animales, { respuestas: d.capturas })?.porAnimal
+    .filter((item) => item.promedio < UMBRAL_PRODUCCION_BAJA)
+    .forEach((item) => agregar(item.activo, `producción baja (${litros(item.promedio)}/día)`));
+  return [...motivos.values()].sort((a, b) => b.motivos.length - a.motivos.length || String(a.activo.codigo).localeCompare(String(b.activo.codigo)));
+}
+
 const respuestas = {
+  atencion: (d) => {
+    const lista = animalesEnAtencion(d);
+    return {
+      titulo: lista.length ? `${plural(lista.length, "animal requiere", "animales requieren")} atención` : "Ningún animal requiere atención",
+      texto: lista.length
+        ? `Según las alertas, el estado sanitario, el peso (menos de ${UMBRAL_BAJO_PESO} kg), las vacunas y la producción:`
+        : "No hay alertas, vacunas vencidas, bajo peso ni producción baja en los animales vigentes.",
+      items: [
+        ...lista.slice(0, 8).map(({ activo, motivos }) => `${activo.codigo} · ${activo.nombre}: ${motivos.join("; ")}`),
+        ...(lista.length > 8 ? [`Y ${plural(lista.length - 8, "animal más", "animales más")}.`] : []),
+      ],
+      accion: { texto: "Crear tarea", ruta: "/planificacion" },
+    };
+  },
+  vacunas: (d) => {
+    const estado = estadoVacunas(d.animales, { hoy: d.ahora, respuestas: d.capturas });
+    const vencidas = estado.filter((v) => v.vencida);
+    const proximas = estado.filter((v) => !v.vencida && v.diasParaVencer <= 30);
+    const sinVacuna = d.animales.filter((a) => !estado.some((v) => v.activoId === a.id));
+    const resumen = (lista) => [...new Set(lista.map((v) => v.vacuna))].map((vacuna) => {
+      const deLaVacuna = lista.filter((v) => v.vacuna === vacuna);
+      const desde = deLaVacuna.reduce((primera, v) => (v.vence < primera ? v.vence : primera), deLaVacuna[0].vence);
+      return { vacuna, total: deLaVacuna.length, desde, ultima: deLaVacuna.reduce((u, v) => (v.fecha > u ? v.fecha : u), "") };
+    });
+    const items = [
+      ...resumen(vencidas).map((r) => `${r.vacuna}: ${plural(r.total, "animal", "animales")} con la dosis vencida desde ${fechaCorta(r.desde)} (última aplicación ${fechaCorta(r.ultima)})`),
+      ...resumen(proximas).map((r) => `${r.vacuna}: ${plural(r.total, "animal", "animales")} con dosis por vencer el ${fechaCorta(r.desde)}`),
+      ...(sinVacuna.length ? [`${plural(sinVacuna.length, "animal", "animales")} sin vacunas registradas`] : []),
+    ];
+    return {
+      titulo: vencidas.length ? `${plural(new Set(vencidas.map((v) => v.activoId)).size, "animal tiene", "animales tienen")} vacunas pendientes` : "No hay vacunas pendientes",
+      texto: items.length ? "Plan sanitario frente a la vigencia de cada vacuna:" : "Todas las vacunas registradas están vigentes.",
+      items,
+      accion: { texto: "Programar vacunación", ruta: "/planificacion" },
+    };
+  },
+  produccion: (d) => {
+    const produccion = produccionPromedio(d.animales, { respuestas: d.capturas });
+    if (!produccion) return { titulo: "Producción promedio", texto: "No hay registros de producción de leche. Registre los litros con un formulario de ordeño.", items: [], accion: { texto: "Ver formularios", ruta: "/field-engine/templates" } };
+    const { porAnimal } = produccion;
+    const mayores = [...porAnimal].reverse().slice(0, 3);
+    return {
+      titulo: `Producción promedio: ${litros(produccion.promedio)} por animal al día`,
+      texto: `${plural(porAnimal.length, "animal", "animales")} en ordeño, ${plural(produccion.registros, "registro", "registros")} del ${fechaCorta(produccion.desde)} al ${fechaCorta(produccion.hasta)}.`,
+      items: [
+        `Mayor producción: ${mayores.map((item) => `${item.activo.nombre} (${litros(item.promedio)})`).join(", ")}`,
+        `Menor producción: ${porAnimal.slice(0, 3).map((item) => `${item.activo.nombre} (${litros(item.promedio)})`).join(", ")}`,
+        `Por debajo de ${UMBRAL_PRODUCCION_BAJA} L/día: ${porAnimal.filter((item) => item.promedio < UMBRAL_PRODUCCION_BAJA).length}`,
+      ],
+      accion: { texto: "Ver en Knowledge", ruta: "/knowledge" },
+    };
+  },
   resumen: (d) => {
     const seguimiento = indicadoresSeguimiento(d.tareas);
     const { resumen } = d.diagnostico;
