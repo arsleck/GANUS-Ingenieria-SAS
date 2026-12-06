@@ -78,8 +78,8 @@ export function crearApp({ db, claveApi = process.env.GANUS_API_KEY, preparar = 
 
   app.post("/api/sync/enviar", async (req, res, next) => {
     try {
-      const { dispositivo = {}, registros = [] } = req.body ?? {};
-      const aplicados = await recibirCambios(db, dispositivo, registros);
+      const { dispositivo, registros = [] } = req.body ?? {};
+      const aplicados = await recibirCambios(db, dispositivo ?? {}, registros);
       res.json({ recibidos: aplicados.length, aplicados });
     } catch (error) {
       next(error);
