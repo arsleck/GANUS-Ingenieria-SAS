@@ -67,6 +67,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | --- | --- | --- | --- | --- | --- |
 | SO-01 | Tareas → Seguimiento Operativo: avance y estado (vencidas, en curso, pendientes, ejecutadas) | Seguimiento Operativo | Tablero por estado | ✅ | `f0af532`, `422cdd7` |
 | SO-02 | Totales y cumplimiento (ejecutadas / total) | Seguimiento Operativo | Tarjetas de totales e indicador de cumplimiento, más su tendencia semanal | ✅ | `f0af532`, `eef8497` |
+| Excel | Diseño de referencia de Seguimiento (imagen de la hoja): filtros por prioridad, proceso-actividad, segmento geográfico y responsable; Advisory operacional con "¿Qué desea saber?" | Seguimiento Operativo | Filtrar por segmento geográfico; en Advisory operacional preguntar "¿Qué tareas están vencidas?" | ✅ | `af07c24` |
 | SO-03 | Filtros por estado, tipo, vencimiento y recurso; consulta de lo registrado en una tarea | Seguimiento Operativo → detalle; Planificación → detalle → Población | Filtrar por recurso y abrir una tarea con sus capturas; cada animal registrado muestra sus valores y **Ver registro** abre la captura completa | ✅ | `422cdd7`, `c90f6cd` |
 
 ## 6. Dashboard táctico
@@ -74,6 +75,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | ID | Hallazgo | Dónde verlo | Cómo comprobarlo | Estado | Commits |
 | --- | --- | --- | --- | --- | --- |
 | DT-01 | Los indicadores del negocio se definen en el onboarding y alimentan el dashboard | Primer ingreso del administrador; Dashboard → Configurar; Organización → Indicadores | Elegir 4 indicadores con meta; el Dashboard muestra solo esos, en verde o rojo | ✅ | `5744bf9`, `0ff66a7`, `9d9e5d6` |
+| Excel | Diseño de referencia del Dashboard (imagen de la hoja): "Resumen táctico", "Indicadores clave de negocio" y panel GANUS Advisory con consultas sugeridas | Dashboard táctico | Los títulos y el panel del asesor coinciden con la imagen | ✅ | `7044fff`, `fab56ea` |
 | DT-01 | Dashboard estratégico y Knowledge (fase 2): los indicadores del onboarding alimentan objetivos con meta y reglas de negocio | Knowledge | Crear el objetivo "Reducir alertas abiertas" con meta ≤ 3: aparece En riesgo con el valor real; una regla "Tareas vencidas mayor que 3" registra el riesgo y su recomendación | ✅ | `278dc6e`, `be54e85`, `d14ac7e` |
 | DT-01 | Reglas, indicadores y preguntas del dataset de pruebas: R001 peso < 380, R002 vacuna vencida, R003 próximo parto, R004 producción baja; I001 a I003 | Knowledge, Advisory, Dashboard | Knowledge muestra R002 (30 animales con aftosa vencida desde el 14 jul 2026) y R004 (Vaca 1, 9 L/día); Advisory responde las tres preguntas del dataset (producción promedio: 14,5 L por animal al día) | ✅ | `a3b0059`, `fec9806`, `3bfef47`, `8e454b3` |
 | DT-01 | Asesor y reportes de la fase 2 | Advisory, Reportes y panel del Dashboard | Advisory prioriza vencidas, alertas y riesgos y responde "¿Qué tareas están vencidas?" con la lista real; Reportes descarga a Excel el registro de peso con una columna por campo | ✅ | `417017e`, `a18b81c`, `fab56ea` |
@@ -87,6 +89,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | GO-03 | Alertas de campo (cercas, animal lesionado) que llegan a Planificación y se convierten en tareas según reglas | Botón **ALERTA**; Planificación → Reglas | Crear la regla Sanidad Crítica → formulario; reportar la alerta: la tarea llega al buzón del responsable | ✅ | `885b216`, `750e809`, `09f0d8e` |
 | GO-04 | Offline y dataset de formularios: datos locales y sincronización al recuperar conexión | Indicador de conexión; Configuración → Servidor | Capturar en modo avión y reconectar: se sincroniza con la hora real de la edición | ✅ | `f0337d4`, `f96650f`, `71d467b` |
 | GO-05 | Tareas masivas en el móvil con la población ya definida | GANUS Operativo | El móvil no segmenta: recorre la población con **Guardar y siguiente** | ✅ | `4aa60a5`, `e79fa8e` |
+| Excel | Diseño de referencia de GANUS Operativo (imágenes de la hoja): buzón por botones de criticidad, progreso del periodo, botón ALERTA, búsqueda por clave o voz, cobertura de la tarea y **Guardar y siguiente** | GANUS Operativo en un celular | Las pantallas siguen las dos imágenes; el encabezado cabe en 375 px aun sin conexión | ✅ | `e79fa8e`, `6494848` |
 | Excel | Funcionar en celulares Android e iOS y tabletas | APK Android | Diseño adaptable a celular y tableta. Se entrega el APK de Android; iOS necesita compilarse en macOS con Xcode | ◐ Android | `7b58bf6` |
 
 ## 8. Casos mínimos de prueba (sección 6 del documento)

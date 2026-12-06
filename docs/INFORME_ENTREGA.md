@@ -98,12 +98,14 @@ Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (d
 - Totales: tareas, vencidas, en curso, pendientes y ejecutadas.
 - Cumplimiento y su tendencia semanal.
 - Tablero por estado.
-- Filtros por estado, tipo, vencimiento, recurso, prioridad y proceso.
+- Filtros por estado, tipo, vencimiento, recurso, prioridad, proceso, actividad y segmento geográfico.
 - Consulta de lo registrado en cada tarea.
+- **Advisory operacional**: lo que conviene atender primero y la caja «¿Qué desea saber?», como en el diseño de referencia del Excel.
 
 ### Dashboard táctico
 - Indicadores del negocio elegidos en el onboarding del administrador, entre ellos inventario, peso, preñez, nacimientos, mortalidad, vacunación, producción de leche, cumplimiento y alertas. Incluye los tres del dataset: I001 peso promedio bovino, I002 peso promedio bufalino e I003 producción promedio.
 - Cada indicador tiene meta opcional y semáforo verde/rojo, y se puede reconfigurar después.
+- Secciones «Resumen táctico» e «Indicadores clave de negocio» y panel GANUS Advisory, como en el diseño de referencia del Excel.
 
 ### Knowledge · Dashboard estratégico (fase 2)
 - Convierte los indicadores del onboarding en **objetivos estratégicos**: indicador, meta, fecha límite y responsable. Cada objetivo muestra su valor real, su avance y su estado (Cumplido, En curso, En riesgo, Vencido o Sin datos). En indicadores donde lo bueno es bajar, como mortalidad o tareas vencidas, el objetivo se cumple al quedar por debajo de la meta.
@@ -228,7 +230,7 @@ APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dis
 | Verificación | Resultado |
 | --- | --- |
 | `npm run lint` | Sin errores ni advertencias |
-| `npm test` (Vitest) | 67 pruebas en verde: ingreso y acceso admin, contraseñas, sesiones, permisos por rol, planificación y filtro por edad, seguimiento, reglas de alerta, precarga y claves de búsqueda, QR, fechas, sincronización, historial del dataset, objetivos y reglas de negocio, asesor y reportes |
+| `npm test` (Vitest) | 68 pruebas en verde: ingreso y acceso admin, validación de fechas de tareas, contraseñas, sesiones, permisos por rol, planificación y filtro por edad, seguimiento, reglas de alerta, precarga y claves de búsqueda, QR, fechas, sincronización, historial del dataset, objetivos y reglas de negocio, asesor y reportes |
 | `npm run test:api` | 15 pruebas en verde contra PostgreSQL en memoria: sincronización, conflictos, eliminaciones, paginación, clave de la API y validaciones |
 | `npm run build` | Build de producción correcto |
 | GitHub Actions | Lint, pruebas y build web en cada push, y compilación del APK de depuración como artefacto |
@@ -248,7 +250,7 @@ El historial completo está en `git log`, con commits pequeños y descriptivos. 
 6. **Acceso.** Vencimiento de sesión, rutas protegidas, validación del usuario en cada navegación y permisos por rol en la interfaz.
 7. **Pulido final.** Tipos de campo reales, nombre "Formularios" en todos los textos, corrección de fechas, carga por módulo, limpieza de código sin uso, dependencias y documentación.
 8. **Fase 2.** Dashboard estratégico con objetivos y reglas de negocio, asesor operativo, reportes descargables, panel del Dashboard con datos reales y retiro del motor de Knowledge heredado.
-9. **Revisión final con el dataset.** Claves Chapeta e ID LoRa, fechas de nacimiento para el filtro por edad, historial de vacunas y producción, indicadores I001 a I003, reglas R001 a R004 y las preguntas del dataset en Advisory.
+9. **Revisión final con el dataset y los diseños del Excel.** Comparación de cada pantalla con las imágenes de referencia de Planificación, Seguimiento, Dashboard y GANUS Operativo: filtros por actividad y segmento, Advisory operacional en Seguimiento, títulos del Dashboard, encabezado móvil y validación de fechas de las tareas. Además: claves Chapeta e ID LoRa, fechas de nacimiento para el filtro por edad, historial de vacunas y producción, indicadores I001 a I003, reglas R001 a R004 y las preguntas del dataset en Advisory.
 
 ---
 
