@@ -15,6 +15,7 @@ import {
 import permisos from "../data/permisos";
 import rolesCatalogo from "../data/roles";
 import { cifrarPassword } from "./passwordService";
+import { USUARIOS_RESERVADOS } from "./authService";
 
 import { CreateOrganizationGroup } from "../core/organization/usecases/CreateOrganizationGroup";
 import { CreateFarm } from "../core/organization/usecases/CreateFarm";
@@ -350,6 +351,7 @@ export function crearUsuario(datosFormulario) {
     if (!rolesCatalogo.some((role) => role.nombre === datosFormulario.rol)) throw new Error("Debe seleccionar un rol predefinido.");
     const acceso = datosFormulario.usuario?.trim();
     if (!acceso) throw new Error("Debe definir el usuario de acceso.");
+    if (USUARIOS_RESERVADOS.includes(acceso.toLowerCase())) throw new Error(`"${acceso}" es un usuario reservado de GANUS; elija otro.`);
     if (organizacion.users.some((item) => (item.usuario ?? item.nombre)?.toLowerCase() === acceso.toLowerCase())) throw new Error("El usuario de acceso ya existe.");
     if ((datosFormulario.password ?? "").length < 6) throw new Error("La contraseña inicial debe tener al menos 6 caracteres.");
     if (datosFormulario.grupoEmpresarial && !organizacion.groups.some((group) => group.name === datosFormulario.grupoEmpresarial)) throw new Error("El Grupo Empresarial seleccionado no existe.");

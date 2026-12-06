@@ -11,8 +11,12 @@
  * - La plataforma se entrega con un único usuario cliente:
  *   "Administrador1" (rol Administrador). Ese usuario completa
  *   sus datos en el primer ingreso y crea los demás usuarios.
- * - "admin" es la cuenta interna de soporte GANUS (Superusuario).
- *   No aparece en el catálogo de usuarios del cliente.
+ * - "admin" es otro nombre de acceso para "Administrador1", con su
+ *   misma contraseña: 123456 hasta que complete el perfil y después
+ *   la que él defina. Es el acceso de la plataforma base.
+ * - "superusuario" es la cuenta interna de soporte GANUS. No aparece
+ *   en el catálogo de usuarios del cliente.
+ * - Ninguno de los dos nombres se puede usar para un usuario nuevo.
  * ---------------------------------------------------------
  */
 
@@ -21,9 +25,15 @@ import { registrarEvento } from "./auditService";
 import { verificarPassword } from "./passwordService";
 
 const SUPERUSUARIO_INTERNO = {
-    usuario: "admin",
+    usuario: "superusuario",
     password: "123456",
 };
+
+/** Nombres de acceso alternos: "admin" entra a la cuenta Administrador1. */
+const ALIAS_DE_ACCESO = { admin: "administrador1" };
+
+/** Nombres que no pueden asignarse a un usuario del cliente. */
+export const USUARIOS_RESERVADOS = [...Object.keys(ALIAS_DE_ACCESO), SUPERUSUARIO_INTERNO.usuario];
 
 const normalizar = (valor) => String(valor ?? "").trim().toLowerCase();
 
@@ -54,7 +64,7 @@ export function iniciarSesion(usuario, password) {
         registrarIngreso("Soporte GANUS", "Superusuario");
         return {
             id: 0,
-            usuario: "admin",
+            usuario: SUPERUSUARIO_INTERNO.usuario,
             nombre: "Soporte GANUS",
             rol: "Superusuario",
             interno: true,
@@ -62,9 +72,10 @@ export function iniciarSesion(usuario, password) {
     }
 
     const { users = [] } = obtenerOrganizacion();
+    const acceso = ALIAS_DE_ACCESO[normalizar(usuario)] ?? normalizar(usuario);
 
     const encontrado = users.find((item) =>
-        normalizar(item.usuario ?? item.nombre) === normalizar(usuario)
+        normalizar(item.usuario ?? item.nombre) === acceso
     );
 
     if (!encontrado || encontrado.estado === "Inactivo") {
