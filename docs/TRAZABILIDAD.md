@@ -27,7 +27,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | Excel | Títulos en los filtros: Por dominio, Por estado | Inventario | Los dos filtros muestran su título | ✅ | `e765ac9` |
 | IN-01 | Código automático del activo | Inventario → Nuevo activo | El código no se digita: se asigna con la secuencia | ✅ | `15a88aa` |
 | IN-02 | Taxonomía Dominio → Categoría → Tipo → Subtipo parametrizable (p. ej. un tractor) | Inventario → Taxonomía | Crear la categoría "Maquinaria" y el tipo "Tractor" y registrar un tractor | ✅ | `6d79be3` |
-| IN-03 | Sexo, raza, edad y fecha para activos biológicos; relación Padre/Hijo | Inventario → Nuevo activo (biológico) → Relaciones | Registrar una cría y relacionarla con su madre | ✅ | `400f929` |
+| IN-03 | Sexo, raza, edad y fecha para activos biológicos; relación Padre/Hijo | Inventario → Nuevo activo (biológico) → Relaciones | Registrar una cría y relacionarla con su madre; los 30 animales del dataset muestran su edad | ✅ | `400f929`, `1f77cca`, `174d2f8` |
 | IN-04 | Varios identificadores por activo | Inventario → Nuevo activo → Identificadores | Agregar RFID y chapeta; buscar el activo por cualquiera de los dos | ✅ | `15a88aa` |
 | IN-05 | Finca derivada del usuario (informativa) y ubicación desde Organización; por defecto, la finca | Inventario → Nuevo activo | La finca no es editable; sin ubicación el activo queda en la finca | ✅ | `5dc3067` |
 | IN-06 | Documentos del activo y carga masiva desde Excel con mapeo de columnas | Inventario → Ficha del activo / Carga masiva | Adjuntar un documento; importar un Excel asignando sus columnas | ✅ | `82c9e8b`, `f83dbf0` |
@@ -41,7 +41,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | FE-02 | Quitar Registros dinámicos, Módulos consumidores, contexto funcional y asignación (se hace en Planificación) | Formularios | Esas secciones ya no existen | ✅ | `adbe65c` |
 | FE-03 | Resumen Plantillas / Publicadas / Borradores; solo se editan las no publicadas | Formularios → Plantillas | Contadores por estado; las publicadas abren en modo consulta | ✅ | versión base, `adbe65c` |
 | FE-04 | Código del formulario automático y no editable | Formularios → Plantilla | El código aparece como dato de solo lectura | ✅ | `4b71559` |
-| FE-05 | Campos clave / claves de búsqueda (RFID, ID GANUS, ID animal, nombre) con lista desde la base de datos | Formularios → Plantilla → Claves de búsqueda | Una clave RFID despliega los activos existentes | ✅ | `4b71559` |
+| FE-05 | Campos clave / claves de búsqueda (RFID, ID LoRa, ID GANUS, ID animal, chapeta, nombre) con lista desde la base de datos | Formularios → Plantilla → Claves de búsqueda | Una clave RFID o Chapeta despliega los activos existentes | ✅ | `4b71559`, `7ed45d1` |
 | FE-06 | Precarga de datos relacionados (ID animal → nombre, raza, peso…) | Formularios → Capturar | Al identificar el activo se llenan sus datos; los de identidad (nombre, código, RFID, chapeta) quedan bloqueados y la fecha y hora se completan solas | ✅ | `4b71559`, `f782564` |
 | Excel | Tipos de campo funcionales: ubicación GPS, documento, firma, usuario y activo | Formularios → Capturar | El GPS toma la posición del dispositivo con su precisión, la firma se dibuja con el dedo, usuario y activo listan el catálogo real; el detalle del registro los muestra legibles | ✅ | `684e0b6`, `5c8ac0e` |
 | Excel | Formularios de campo GANUS listos para usar | Formularios | Vienen publicados los 14 formularios (pesaje, vacunación, parto…) | ✅ | `7567166` |
@@ -53,7 +53,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | PL-01 | El menú se llama Planificación y concentra tareas unitarias y masivas con formularios, recursos, contexto y calendario | Planificación | Calendario con todas las tareas por recurso y filtros | ✅ | `e2d6ba8`, `ba1d23b`, `8c81b18` |
 | PL-02 | Datos base de toda tarea: tipo, formulario, clave (no editable), recurso, fechas, prioridad, descripción; contexto opcional | Planificación → Nueva tarea | El asistente exige los obligatorios; proceso, actividad y segmento son opcionales | ✅ | `6dc3555` |
 | PL-03 | Tarea unitaria: un formulario → un activo → un recurso → una captura | Planificación → Nueva tarea → Unitaria | El activo se elige por su clave y llega identificado al móvil | ✅ | `e2d6ba8`, `6dc3555` |
-| PL-04 | Tarea masiva: todos, porcentaje o filtros combinados | Planificación → Nueva tarea → Masiva | Filtrar Especie = Bovino y Edad 3–12 meses; o tomar el 20 % | ✅ | `e2d6ba8` |
+| PL-04 | Tarea masiva: todos, porcentaje o filtros combinados | Planificación → Nueva tarea → Masiva | Filtrar Especie = Bovino y Edad 3–12 meses; o tomar el 20 % | ✅ | `e2d6ba8`, `1f77cca` |
 | PL-05 | Vista previa obligatoria (población, muestra, condiciones, recurso, formulario, fechas, prioridad) | Paso "Consolidación" | No se publica sin ver el alcance | ✅ | `6dc3555` |
 | PL-06 | Probar tarea: simular lo que recibe el operador | Botón **Probar tarea** | Muestra activo de ejemplo, clave, datos precargados y campos | ✅ | `6dc3555` |
 | PL-07 | Estados Borrador → Validada → Programada → Disponible → En ejecución → Completada / Cancelada | Planificación y Seguimiento | Guardar no envía al campo; publicar sí | ✅ | `e2d6ba8`, `ba1d23b` |
@@ -75,6 +75,7 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | --- | --- | --- | --- | --- | --- |
 | DT-01 | Los indicadores del negocio se definen en el onboarding y alimentan el dashboard | Primer ingreso del administrador; Dashboard → Configurar; Organización → Indicadores | Elegir 4 indicadores con meta; el Dashboard muestra solo esos, en verde o rojo | ✅ | `5744bf9`, `0ff66a7`, `9d9e5d6` |
 | DT-01 | Dashboard estratégico y Knowledge (fase 2): los indicadores del onboarding alimentan objetivos con meta y reglas de negocio | Knowledge | Crear el objetivo "Reducir alertas abiertas" con meta ≤ 3: aparece En riesgo con el valor real; una regla "Tareas vencidas mayor que 3" registra el riesgo y su recomendación | ✅ | `278dc6e`, `be54e85`, `d14ac7e` |
+| DT-01 | Reglas, indicadores y preguntas del dataset de pruebas: R001 peso < 380, R002 vacuna vencida, R003 próximo parto, R004 producción baja; I001 a I003 | Knowledge, Advisory, Dashboard | Knowledge muestra R002 (30 animales con aftosa vencida desde el 14 jul 2026) y R004 (Vaca 1, 9 L/día); Advisory responde las tres preguntas del dataset (producción promedio: 14,5 L por animal al día) | ✅ | `a3b0059`, `fec9806`, `3bfef47`, `8e454b3` |
 | DT-01 | Asesor y reportes de la fase 2 | Advisory, Reportes y panel del Dashboard | Advisory prioriza vencidas, alertas y riesgos y responde "¿Qué tareas están vencidas?" con la lista real; Reportes descarga a Excel el registro de peso con una columna por campo | ✅ | `417017e`, `a18b81c`, `fab56ea` |
 
 ## 7. Gestión operativa del operador (GANUS Operativo)
