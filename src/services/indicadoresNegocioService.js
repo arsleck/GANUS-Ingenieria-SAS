@@ -10,7 +10,9 @@
  *
  * Cada indicador se calcula con los datos que ya registra la
  * plataforma (inventario, capturas de formularios, tareas y
- * alertas) de la finca de trabajo seleccionada.
+ * alertas) y con el historial del dataset de pruebas (vacunas y
+ * producción de leche) de la finca de trabajo seleccionada.
+ * I001, I002 e I003 son los indicadores del dataset.
  * ---------------------------------------------------------
  */
 
@@ -18,8 +20,10 @@ import { obtenerActivos } from "./activosService";
 import { obtenerAlertasPendientes } from "./alertasService";
 import { obtenerFincaContexto } from "./contextoService";
 import { getFieldEngineResponses } from "./fieldEngineResponseService";
+import { UMBRAL_BAJO_PESO, UMBRAL_PRODUCCION_BAJA, estadoVacunas, produccionPromedio } from "./historialService";
 import { obtenerTareasPlanificadas } from "./planificacionService";
 import { indicadoresSeguimiento, tareasEnSeguimiento } from "./seguimientoService";
+import { formatearFecha } from "../utils/fecha";
 
 const CLAVE = "ganus_indicadores_negocio";
 export const EVENTO_INDICADORES = "ganus-indicadores-updated";
@@ -41,7 +45,14 @@ function contextoDeCalculo() {
   const recientes = (dias, patron) => respuestas.filter((respuesta) =>
     Date.now() - new Date(respuesta.createdAt).getTime() <= dias * DIA && (!patron || patron.test(respuesta.templateName ?? "")));
   const tareas = tareasEnSeguimiento(obtenerTareasPlanificadas().filter((tarea) => !finca || tarea.finca === finca));
-  return { finca, animales, vigentes: animales.filter((activo) => activo.estado !== "Inactivo"), recientes, tareas };
+  const vigentes = animales.filter((activo) => activo.estado !== "Inactivo");
+  return { finca, animales, vigentes, recientes, tareas, respuestas };
+}
+
+function pesoPromedio(animales) {
+  const conPeso = animales.filter((activo) => Number(activo.peso) > 0);
+  if (!conPeso.length) return { valor: null };
+  return { valor: Math.round(conPeso.reduce((suma, activo) => suma + Number(activo.peso), 0) / conPeso.length), detalle: `${conPeso.length} animales con peso registrado` };
 }
 
 /**
@@ -67,10 +78,50 @@ export const CATALOGO_INDICADORES = [
     unidad: "kg",
     mejor: "alto",
     descripcion: "Peso promedio de los animales con peso registrado.",
+    calcular: ({ vigentes }) => pesoPromedio(vigentes),
+  },
+  {
+    id: "pesoBovino",
+    nombre: "Peso promedio bovino",
+    categoria: "Producción",
+    unidad: "kg",
+    mejor: "alto",
+    descripcion: "I001 · Peso promedio de los bovinos con peso registrado.",
+    calcular: ({ vigentes }) => pesoPromedio(vigentes.filter((activo) => activo.tipo === "Bovino")),
+  },
+  {
+    id: "pesoBufalino",
+    nombre: "Peso promedio bufalino",
+    categoria: "Producción",
+    unidad: "kg",
+    mejor: "alto",
+    descripcion: "I002 · Peso promedio de los bufalinos con peso registrado.",
+    calcular: ({ vigentes }) => pesoPromedio(vigentes.filter((activo) => activo.tipo === "Bufalino")),
+  },
+  {
+    id: "bajoPeso",
+    nombre: "Animales bajo peso",
+    categoria: "Producción",
+    unidad: "animales",
+    mejor: "bajo",
+    descripcion: `Animales con peso registrado menor a ${UMBRAL_BAJO_PESO} kg.`,
     calcular: ({ vigentes }) => {
       const conPeso = vigentes.filter((activo) => Number(activo.peso) > 0);
       if (!conPeso.length) return { valor: null };
-      return { valor: Math.round(conPeso.reduce((suma, activo) => suma + Number(activo.peso), 0) / conPeso.length), detalle: `${conPeso.length} animales con peso registrado` };
+      const bajos = conPeso.filter((activo) => Number(activo.peso) < UMBRAL_BAJO_PESO);
+      return { valor: bajos.length, detalle: bajos.length ? bajos.slice(0, 3).map((activo) => `${activo.nombre} (${activo.peso} kg)`).join(", ") : `Todos sobre ${UMBRAL_BAJO_PESO} kg` };
+    },
+  },
+  {
+    id: "partos",
+    nombre: "Partos próximos",
+    categoria: "Reproducción",
+    unidad: "hembras",
+    mejor: "alto",
+    descripcion: "Hembras gestantes que requieren preparar la atención del parto.",
+    calcular: ({ vigentes }) => {
+      const gestantes = vigentes.filter((activo) => activo.sexo === "Hembra" && ["Gestante", "Preñada"].includes(activo.estadoReproductivo));
+      return { valor: gestantes.length, detalle: gestantes.length ? `${gestantes.slice(0, 3).map((activo) => activo.nombre).join(", ")}${gestantes.length > 3 ? ` y ${gestantes.length - 3} más` : ""}` : "No hay hembras gestantes" };
     },
   },
   {
@@ -120,30 +171,57 @@ export const CATALOGO_INDICADORES = [
     categoria: "Sanidad",
     unidad: "%",
     mejor: "alto",
-    descripcion: "Animales vigentes con al menos una vacuna registrada en el último año.",
-    calcular: ({ vigentes, recientes }) => {
+    descripcion: "Animales vigentes vacunados y con todas sus vacunas al día.",
+    calcular: ({ vigentes, respuestas }) => {
       if (!vigentes.length) return { valor: null };
-      const vacunados = new Set(recientes(365, /vacun/i).map((respuesta) => idActivo(respuesta.context?.primaryAsset)).filter(Boolean));
-      const cubiertos = vigentes.filter((activo) => vacunados.has(activo.id)).length;
-      return { valor: Math.round((cubiertos / vigentes.length) * 100), detalle: `${cubiertos} de ${vigentes.length} animales vacunados` };
+      const vacunas = estadoVacunas(vigentes, { respuestas });
+      const vacunados = new Set(vacunas.map((item) => item.activoId));
+      const conVencidas = new Set(vacunas.filter((item) => item.vencida).map((item) => item.activoId));
+      const alDia = vigentes.filter((activo) => vacunados.has(activo.id) && !conVencidas.has(activo.id)).length;
+      return { valor: Math.round((alDia / vigentes.length) * 100), detalle: `${alDia} de ${vigentes.length} animales al día` };
+    },
+  },
+  {
+    id: "vacunasVencidas",
+    nombre: "Animales con vacuna vencida",
+    categoria: "Sanidad",
+    unidad: "animales",
+    mejor: "bajo",
+    descripcion: "Animales con al menos una vacuna cuya vigencia terminó y requiere nueva dosis.",
+    calcular: ({ vigentes, respuestas }) => {
+      if (!vigentes.length) return { valor: null };
+      const vencidas = estadoVacunas(vigentes, { respuestas }).filter((item) => item.vencida);
+      const animales = new Set(vencidas.map((item) => item.activoId));
+      const porVacuna = [...new Set(vencidas.map((item) => item.vacuna))].map((vacuna) => `${vacuna}: ${vencidas.filter((item) => item.vacuna === vacuna).length}`);
+      return { valor: animales.size, detalle: animales.size ? porVacuna.join(" · ") : "Todas las vacunas registradas están vigentes" };
     },
   },
   {
     id: "leche",
-    nombre: "Producción de leche",
+    nombre: "Producción promedio",
     categoria: "Producción",
-    unidad: "L/día",
+    unidad: "L/animal/día",
     mejor: "alto",
     decimales: 1,
-    descripcion: "Promedio diario de litros registrados en formularios de ordeño (últimos 30 días).",
-    calcular: ({ recientes }) => {
-      const litros = recientes(30)
-        .flatMap((respuesta) => Object.entries(respuesta.values ?? {}))
-        .filter(([clave]) => /leche|litros|ordeno|ordeño/i.test(clave))
-        .map(([, valor]) => Number(valor))
-        .filter((valor) => valor > 0);
-      if (!litros.length) return { valor: null, detalle: "Cree un formulario de ordeño con un campo de litros para medirlo" };
-      return { valor: litros.reduce((suma, valor) => suma + valor, 0) / 30, detalle: `${litros.length} registros de ordeño` };
+    descripcion: "I003 · Litros por animal y día en los 30 días que terminan en el último registro de ordeño.",
+    calcular: ({ vigentes, respuestas }) => {
+      const produccion = produccionPromedio(vigentes, { respuestas });
+      if (!produccion) return { valor: null, detalle: "Registre la producción con un formulario que tenga un campo de litros" };
+      return { valor: produccion.promedio, detalle: `${produccion.porAnimal.length} animales · ${formatearFecha(produccion.desde)} a ${formatearFecha(produccion.hasta)}` };
+    },
+  },
+  {
+    id: "produccionBaja",
+    nombre: "Animales con producción baja",
+    categoria: "Producción",
+    unidad: "animales",
+    mejor: "bajo",
+    descripcion: `Animales en ordeño con promedio menor a ${UMBRAL_PRODUCCION_BAJA} L/día.`,
+    calcular: ({ vigentes, respuestas }) => {
+      const produccion = produccionPromedio(vigentes, { respuestas });
+      if (!produccion) return { valor: null };
+      const bajos = produccion.porAnimal.filter((item) => item.promedio < UMBRAL_PRODUCCION_BAJA);
+      return { valor: bajos.length, detalle: bajos.length ? bajos.slice(0, 3).map((item) => `${item.activo.nombre} (${formato(item.promedio, 1)} L)`).join(", ") : `Todos sobre ${UMBRAL_PRODUCCION_BAJA} L/día` };
     },
   },
   {
