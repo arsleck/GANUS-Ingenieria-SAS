@@ -15,7 +15,7 @@
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
@@ -38,7 +38,8 @@
 .movil-sync {
   justify-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
   border: none; border-radius: 99px; background: rgba(143, 209, 79, 0.18); color: #c8f0a0;
-  font: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+  min-width: 0; max-width: 100%; white-space: normal; text-align: center; line-height: 1.25;
 }
 .movil-sync--offline { background: rgba(253, 176, 34, 0.2); color: #fedf89; }
 
