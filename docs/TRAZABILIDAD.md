@@ -74,7 +74,8 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | ID | Hallazgo | Dónde verlo | Cómo comprobarlo | Estado | Commits |
 | --- | --- | --- | --- | --- | --- |
 | DT-01 | Los indicadores del negocio se definen en el onboarding y alimentan el dashboard | Primer ingreso del administrador; Dashboard → Configurar; Organización → Indicadores | Elegir 4 indicadores con meta; el Dashboard muestra solo esos, en verde o rojo | ✅ | `5744bf9`, `0ff66a7`, `9d9e5d6` |
-| DT-01 | Dashboard estratégico y Knowledge | — | El documento lo ubica en la fase 2 (Knowledge). Las pantallas Knowledge, Advisory y Reportes siguen en el código, fuera del menú | ◐ fase 2 | `561aa7e` |
+| DT-01 | Dashboard estratégico y Knowledge (fase 2): los indicadores del onboarding alimentan objetivos con meta y reglas de negocio | Knowledge | Crear el objetivo "Reducir alertas abiertas" con meta ≤ 3: aparece En riesgo con el valor real; una regla "Tareas vencidas mayor que 3" registra el riesgo y su recomendación | ✅ | `278dc6e`, `be54e85`, `d14ac7e` |
+| DT-01 | Asesor y reportes de la fase 2 | Advisory, Reportes y panel del Dashboard | Advisory prioriza vencidas, alertas y riesgos y responde "¿Qué tareas están vencidas?" con la lista real; Reportes descarga a Excel el registro de peso con una columna por campo | ✅ | `417017e`, `a18b81c`, `fab56ea` |
 
 ## 7. Gestión operativa del operador (GANUS Operativo)
 
@@ -116,14 +117,14 @@ Relaciona cada hallazgo de la revisión funcional con su implementación en GANU
 | Vinculación por QR | Un equipo conectado muestra un QR con dirección y clave; el celular lo escanea y queda sincronizado sin escribir nada | `6b317b2`, `5ef3c48` |
 | Dispositivo nuevo listo para usar | El APK viene apuntando al servidor publicado y el login muestra el estado de sincronización | `18d2981`, `ca3c502` |
 | Calendario Día / Semana / Mes | Vista de agenda y repeticiones proyectadas | `8c81b18` |
-| Calidad | 40 pruebas del frontend (Vitest), 15 de la API (PostgreSQL en memoria) e integración continua que también genera el APK | `984b196`, `753ca78`, `7536685` |
-| Código limpio | 54 archivos heredados que nada importaba se eliminaron; carga por módulo (React.lazy) para un ingreso más rápido; 0 vulnerabilidades en dependencias de producción | `0712ba3`, `459c42c`, `e035e73` |
+| Calidad | 53 pruebas del frontend (Vitest), 15 de la API (PostgreSQL en memoria) e integración continua que también genera el APK | `984b196`, `753ca78`, `7536685` |
+| Código limpio | 97 archivos heredados se eliminaron (los que nada importaba y el motor de Knowledge simulado); carga por módulo (React.lazy) para un ingreso más rápido; 0 vulnerabilidades en dependencias de producción | `0712ba3`, `faa5286`, `459c42c`, `e035e73` |
 | Fechas correctas | Las fechas sin hora se leen como fecha local: antes las alertas aparecían un día antes en Colombia | `5c8ac0e` |
 | APK de producción | Firma release con llave fuera del repositorio | `f598d2f` |
 
 ## 10. Dónde quedó cada opción del menú anterior
 
-El documento pide que el menú tenga solo los siete módulos administrativos. Las opciones de la versión 2.0 quedaron dentro de ellos:
+El menú tiene los siete módulos administrativos que pide el documento, más los tres de la fase 2 (Knowledge, Advisory y Reportes). Las opciones de la versión 2.0 quedaron así:
 
 | Antes (v2.0) | Ahora |
 | --- | --- |
@@ -136,6 +137,6 @@ El documento pide que el menú tenga solo los siete módulos administrativos. La
 | Lotes | Organización → Segmentación física de la finca |
 | Formularios · Field Engine | Formularios |
 | Planificación · MAKE Control (botón en Formularios) | **Ir a Planificación** |
-| Knowledge, Advisory, Reportes | Fase 2: siguen en el código, fuera del menú |
+| Knowledge, Advisory, Reportes | Reconstruidos con datos reales (fase 2) y de nuevo en el menú |
 
 Los enlaces antiguos (`/calendario`, `/work-orders`, `/tareas`…) redirigen al módulo nuevo.
