@@ -17,7 +17,7 @@ No hace falta instalar nada en el computador: la web y la API ya están publicad
 
 > **Clave del dispositivo:** la API está protegida y solo sincroniza con dispositivos que tengan la clave. Por seguridad no se publica en este repositorio: se entrega en el correo de la prueba.
 
-1. **Web:** abra https://ganus-ingenieria-sas.vercel.app. En la pantalla de ingreso pulse **Falta la clave del servidor**, pegue la clave recibida y pulse **Guardar y sincronizar**. Luego ingrese con **Administrador1** / **123456**. El sistema pide completar el perfil (nombre, correo y nueva contraseña), como exige el hallazgo OR-05. Luego elija los indicadores del negocio que mostrará el Dashboard.
+1. **Web:** abra https://ganus-ingenieria-sas.vercel.app. En la pantalla de ingreso pulse **Falta la clave del servidor**, pegue la clave recibida y pulse **Guardar y sincronizar**. Luego ingrese con **Administrador1** / **123456** (o **admin** / **123456**, como en la plataforma base: es la misma cuenta). El sistema pide completar el perfil (nombre, correo y nueva contraseña), como exige el hallazgo OR-05. Luego elija los indicadores del negocio que mostrará el Dashboard.
 2. **APK:** descargue `GANUS.apk` desde [Releases](../../releases) e instálelo en un Android (permita instalar apps de origen desconocido). Para vincularlo sin escribir: en la web, **Configuración → Servidor y sincronización → Mostrar QR de vinculación**; en el celular, **Conectar con el servidor → Vincular escaneando un QR**. Debe quedar *Conectado al servidor de GANUS*.
 3. **Prueba de 5 minutos** (oficina → campo → seguimiento):
    1. En la web, **Organización → Usuarios → Nuevo Usuario**: cree un operario con rol *Operador*.

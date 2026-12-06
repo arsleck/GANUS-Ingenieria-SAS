@@ -16,7 +16,7 @@ Para revisar un hallazgo puntual, la [matriz de trazabilidad](TRAZABILIDAD.md) d
 | Matriz de trazabilidad | [docs/TRAZABILIDAD.md](TRAZABILIDAD.md) |
 | Guía para el evaluador | [README](../README.md#guía-rápida-para-el-evaluador) |
 
-Acceso inicial: **Administrador1** / **123456**. La clave del dispositivo, necesaria para sincronizar con la API publicada, se entrega por correo y no está en el repositorio.
+Acceso inicial: **Administrador1** / **123456**. También se puede entrar como en la plataforma base, con **admin** / **123456**: es otro nombre de acceso para la misma cuenta Administrador1 y, tras completar el perfil, usa la nueva contraseña. La clave del dispositivo, necesaria para sincronizar con la API publicada, se entrega por correo y no está en el repositorio.
 
 ---
 
@@ -53,7 +53,7 @@ Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (d
 - Segmentación física jerárquica (lote, parcela, potrero, corral) que alimenta la ubicación de los activos.
 - Roles predefinidos y solo informativos. El Superusuario, rol interno, no se muestra al cliente.
 - Permisos aplicados en la interfaz: cada rol ve solo las acciones que puede ejecutar (ver la sección 3).
-- Entrega con un único Administrador1, que en su primer ingreso completa sus datos y cambia la contraseña, y luego crea los usuarios. Grupo, finca y rol quedan amarrados; la finca solo cambia dentro del mismo grupo.
+- Entrega con un único Administrador1, que en su primer ingreso completa sus datos y cambia la contraseña, y luego crea los usuarios. El acceso de la plataforma base, **admin**, entra a esa misma cuenta. El soporte interno usa su propia cuenta, **superusuario**, y ambos nombres quedan reservados. Grupo, finca y rol quedan amarrados; la finca solo cambia dentro del mismo grupo.
 - Procesos ligados a Formularios, actividades que pueden pertenecer a varios procesos y ciclos de vida con nombre, tiempo y tratamiento.
 - Índice de secciones para navegar la pantalla.
 
@@ -152,7 +152,7 @@ Todos los hallazgos del Excel y del Word están atendidos, incluida la fase 2 (d
 | Tema | Implementación |
 | --- | --- |
 | Contraseñas | Cifradas con PBKDF2-SHA256 con sal. La API rechaza usuarios con contraseña en texto plano. |
-| Primer ingreso | Administrador1 debe completar su perfil y cambiar la contraseña antes de usar la plataforma. |
+| Primer ingreso | Administrador1 (o admin, que entra a la misma cuenta) debe completar su perfil y cambiar la contraseña antes de usar la plataforma. |
 | Rutas protegidas | Sin sesión, toda ruta lleva al ingreso. Cada módulo exige su permiso, y la URL del editor de plantillas exige permiso de edición. |
 | Vencimiento de sesión | 30 minutos sin uso o 12 horas en total, aunque la app o el navegador se hayan cerrado. Una sesión de una versión anterior, sin marcas de tiempo, se descarta. |
 | Usuario vigente | En cada navegación, rol, finca y estado se leen del catálogo. Un usuario desactivado sale de inmediato. |
@@ -228,7 +228,7 @@ APK Android ──┘   (Express en Vercel)   └─ tablas por colección + dis
 | Verificación | Resultado |
 | --- | --- |
 | `npm run lint` | Sin errores ni advertencias |
-| `npm test` (Vitest) | 63 pruebas en verde: ingreso, contraseñas, sesiones, permisos por rol, planificación y filtro por edad, seguimiento, reglas de alerta, precarga y claves de búsqueda, QR, fechas, sincronización, historial del dataset, objetivos y reglas de negocio, asesor y reportes |
+| `npm test` (Vitest) | 67 pruebas en verde: ingreso y acceso admin, contraseñas, sesiones, permisos por rol, planificación y filtro por edad, seguimiento, reglas de alerta, precarga y claves de búsqueda, QR, fechas, sincronización, historial del dataset, objetivos y reglas de negocio, asesor y reportes |
 | `npm run test:api` | 15 pruebas en verde contra PostgreSQL en memoria: sincronización, conflictos, eliminaciones, paginación, clave de la API y validaciones |
 | `npm run build` | Build de producción correcto |
 | GitHub Actions | Lint, pruebas y build web en cada push, y compilación del APK de depuración como artefacto |
