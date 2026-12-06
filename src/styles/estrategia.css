@@ -1,0 +1,160 @@
+/* ==========================================================
+ * GANUS · Knowledge, Advisory y Reportes (fase 2)
+ * Reutiliza las piezas visuales de Planificación (plan-*).
+ * ========================================================== */
+
+.estrategia .plan-card { margin-bottom: 18px; }
+.estrategia .page-header__actions { flex-shrink: 0; gap: 8px; }
+.estrategia .page-header__actions .plan-btn { white-space: nowrap; }
+
+/* Tarjetas de resumen */
+.estrategia-resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.estrategia-resumen .plan-card { margin: 0; }
+.estrategia-tarjeta { display: flex; align-items: center; gap: 14px; }
+.estrategia-tarjeta > svg { flex: 0 0 auto; padding: 10px; border-radius: 12px; background: #eef4fb; color: #163a67; box-sizing: content-box; }
+.estrategia-tarjeta span { display: block; font-size: 0.76rem; color: #718096; }
+.estrategia-tarjeta strong { display: block; font-size: 1.6rem; color: #082c54; line-height: 1.2; }
+.estrategia-tarjeta small { color: #718096; font-size: 0.74rem; }
+.estrategia-tarjeta--ok > svg { background: #ecfdf3; color: #027a48; }
+.estrategia-tarjeta--riesgo > svg { background: #fdecec; color: #b42318; }
+
+/* Chips de estado */
+.estrategia-chip { display: inline-flex; padding: 2px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.estrategia-chip--ok { background: #ecfdf3; color: #027a48; }
+.estrategia-chip--curso { background: #eef4fb; color: #163a67; }
+.estrategia-chip--riesgo { background: #fdecec; color: #b42318; }
+.estrategia-chip--neutro { background: #f1f3f5; color: #4a5568; }
+
+/* Objetivos */
+.estrategia-objetivos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.estrategia-objetivo { display: grid; gap: 8px; padding: 14px; border: 1px solid #e5e7eb; border-left: 4px solid #cbd5e1; border-radius: 14px; background: #fff; }
+.estrategia-objetivo--ok { border-left-color: #12b76a; }
+.estrategia-objetivo--curso { border-left-color: #2e90fa; }
+.estrategia-objetivo--riesgo { border-left-color: #f04438; }
+.estrategia-objetivo__cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.estrategia-objetivo__cabecera strong { color: #082c54; font-size: 0.9rem; }
+.estrategia-objetivo p { margin: 0; color: #4a5568; font-size: 0.8rem; }
+.estrategia-objetivo__valores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.estrategia-objetivo__valores span { font-weight: 800; color: #082c54; }
+.estrategia-objetivo__valores small { display: block; font-weight: 500; color: #718096; font-size: 0.7rem; }
+.estrategia-objetivo footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.estrategia-objetivo footer small { color: #718096; font-size: 0.72rem; }
+
+.estrategia-acciones { display: inline-flex; gap: 4px; }
+.estrategia-acciones button { display: inline-flex; padding: 5px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; color: #4a5568; cursor: pointer; }
+.estrategia-acciones button:hover { background: #f1f3f5; }
+.plan-tabla tbody tr.estrategia-fila { cursor: default; }
+.estrategia-dispara { color: #b42318; }
+
+/* Hallazgos */
+.estrategia-hallazgos { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.estrategia-hallazgos li { display: flex; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #fafbfc; border: 1px solid #e5e7eb; }
+.estrategia-hallazgos li > svg { flex: 0 0 auto; margin-top: 2px; }
+.estrategia-hallazgos li.riesgo { background: #fffbfa; border-color: #fecdca; }
+.estrategia-hallazgos li.riesgo > svg { color: #b42318; }
+.estrategia-hallazgos li.ok > svg { color: #027a48; }
+.estrategia-hallazgos strong { color: #082c54; font-size: 0.88rem; }
+.estrategia-hallazgos p { margin: 4px 0 0; color: #4a5568; font-size: 0.82rem; }
+.estrategia-hallazgos small { display: block; margin-top: 6px; color: #98a2b3; font-size: 0.72rem; }
+.estrategia-recomendacion { color: #2f6b1f !important; font-weight: 600; }
+
+/* Indicadores */
+.estrategia-indicadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.estrategia-indicadores article { display: grid; gap: 2px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.estrategia-indicadores article small { color: #718096; font-size: 0.7rem; }
+.estrategia-indicadores article strong { color: #082c54; font-size: 1.3rem; }
+.estrategia-indicadores article strong span { font-size: 0.75rem; color: #718096; font-weight: 600; }
+.estrategia-indicadores article p { margin: 0; font-size: 0.8rem; color: #4a5568; font-weight: 600; }
+.estrategia-indicadores .estrategia-indicador--ok { border-color: #abefc6; }
+.estrategia-indicadores .estrategia-indicador--alerta { border-color: #fecdca; }
+
+/* Formularios en modal */
+.estrategia-form { display: grid; gap: 12px; min-width: min(460px, 80vw); }
+.estrategia-form label { display: grid; gap: 4px; font-size: 0.8rem; font-weight: 600; color: #4a5568; }
+.estrategia-form input, .estrategia-form select, .estrategia-form textarea { padding: 9px 10px; border: 1px solid #d8dee6; border-radius: 10px; font: inherit; font-weight: 400; color: #172033; background: #fff; }
+.estrategia-form__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.estrategia-form__check { display: flex !important; align-items: center; gap: 8px; }
+.estrategia-form__ayuda { color: #718096; font-size: 0.76rem; }
+.estrategia-form__error { margin: 0; padding: 8px 10px; border-radius: 10px; background: #fdecec; color: #b42318; font-size: 0.8rem; }
+.estrategia-form__acciones { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Advisory */
+.asesor { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.asesor .plan-card { margin: 0; }
+.asesor-prioridades { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; counter-reset: prioridad; }
+.asesor-prioridades li { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 14px; }
+.asesor-prioridades li::before { counter-increment: prioridad; content: counter(prioridad); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eef4fb; color: #163a67; font-weight: 800; font-size: 0.8rem; }
+.asesor-prioridades li.alta { border-color: #fecdca; background: #fffbfa; }
+.asesor-prioridades li.alta::before { background: #fdecec; color: #b42318; }
+.asesor-prioridades li.oportunidad::before { background: #ecfdf3; color: #027a48; }
+.asesor-prioridades strong { color: #082c54; font-size: 0.88rem; }
+.asesor-prioridades p { margin: 4px 0 0; color: #4a5568; font-size: 0.82rem; }
+.asesor-prioridades a { display: inline-flex; margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: #3f6f12; }
+.asesor-estado { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; margin-bottom: 14px; background: #ecfdf3; color: #027a48; }
+.asesor-estado.atencion { background: #fffaeb; color: #b54708; }
+.asesor-estado.critico { background: #fdecec; color: #b42318; }
+.asesor-estado strong { display: block; font-size: 0.95rem; }
+.asesor-estado span { font-size: 0.8rem; }
+
+.asesor-chat { display: grid; gap: 12px; }
+.asesor-sugerencias { display: flex; flex-wrap: wrap; gap: 6px; }
+.asesor-sugerencias button { padding: 5px 10px; border: 1px solid #dcedc8; border-radius: 99px; background: #fff; color: #3f6f12; font: inherit; font-size: 0.76rem; cursor: pointer; }
+.asesor-sugerencias button:hover { background: #eef6e4; }
+.asesor-pregunta { display: flex; gap: 8px; }
+.asesor-pregunta input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #d8dee6; border-radius: 12px; font: inherit; }
+.asesor-respuestas { display: grid; gap: 10px; max-height: 520px; overflow-y: auto; }
+.asesor-respuesta { padding: 12px 14px; border-radius: 14px; background: #fafbfc; border: 1px solid #e5e7eb; }
+.asesor-respuesta > small { display: block; color: #718096; font-size: 0.74rem; margin-bottom: 4px; }
+.asesor-respuesta strong { color: #082c54; font-size: 0.88rem; }
+.asesor-respuesta p { margin: 6px 0 0; color: #4a5568; font-size: 0.82rem; }
+.asesor-respuesta ul { margin: 6px 0 0; padding-left: 18px; color: #4a5568; font-size: 0.8rem; }
+.asesor-respuesta a { display: inline-flex; margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: #3f6f12; }
+
+/* Reportes */
+.reporte-tipos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.reporte-tipo { display: grid; gap: 4px; text-align: left; padding: 14px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; font: inherit; cursor: pointer; }
+.reporte-tipo svg { color: #3f6f12; }
+.reporte-tipo strong { color: #082c54; font-size: 0.88rem; }
+.reporte-tipo small { color: #718096; font-size: 0.74rem; }
+.reporte-tipo.activo { border-color: #76b82a; box-shadow: 0 0 0 2px #dcedc8; }
+.reporte-barra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.reporte-barra label { display: grid; gap: 4px; font-size: 0.76rem; font-weight: 600; color: #4a5568; }
+.reporte-barra input, .reporte-barra select { padding: 8px 10px; border: 1px solid #d8dee6; border-radius: 10px; font: inherit; background: #fff; }
+.reporte-barra .reporte-acciones { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.reporte-resumen { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.reporte-resumen span { padding: 4px 12px; border-radius: 99px; background: #eef4fb; color: #163a67; font-size: 0.78rem; font-weight: 600; }
+.reporte-tabla table { font-size: 0.8rem; }
+.reporte-tabla tbody tr { cursor: default; }
+.reporte-tabla td { white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+.reporte-nota { color: #718096; font-size: 0.76rem; margin: 10px 0 0; }
+.reporte-impresion { display: none; }
+
+@media (max-width: 1100px) {
+  .estrategia-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .asesor { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .estrategia .page-header { flex-direction: column; gap: 12px; }
+  .estrategia .page-header__actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .estrategia-resumen { grid-template-columns: 1fr; }
+  .estrategia-form__fila { grid-template-columns: 1fr; }
+  .reporte-barra .reporte-acciones { margin-left: 0; }
+}
+
+/* Al imprimir un reporte solo sale el reporte. */
+@media print {
+  body.imprimiendo-reporte .sidebar,
+  body.imprimiendo-reporte .menuBtn,
+  body.imprimiendo-reporte .navbar,
+  body.imprimiendo-reporte .page-header__actions,
+  body.imprimiendo-reporte .reporte-tipos,
+  body.imprimiendo-reporte .reporte-barra { display: none !important; }
+  body.imprimiendo-reporte main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+  body.imprimiendo-reporte .reporte-impresion { display: block; margin-bottom: 12px; }
+  body.imprimiendo-reporte .reporte-tabla td { white-space: normal; max-width: none; }
+  body.imprimiendo-reporte .plan-tabla__scroll { overflow: visible; }
+}
